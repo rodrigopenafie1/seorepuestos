@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Composición y recorte de Atacama_location_map.svg y Coquimbo_location_map.svg.
+     Autores originales: NordNordWest y GrandEscogriffe.
+     Fuente: Wikimedia Commons. Licencia: CC BY-SA 4.0.
+     Modificación: unión georreferenciada y recorte para SEO Repuestos. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="940" height="880" viewBox="0 160 235 220">
+  <rect x="0" y="160" width="235" height="220" fill="#f7f4e8"/>
+  <image x="15" y="0" width="220" height="280" href="atacama-original.svg" xlink:href="atacama-original.svg"/>
+  <image x="0" y="239" width="155" height="215" href="coquimbo-original.svg" xlink:href="coquimbo-original.svg"/>
+</svg>
