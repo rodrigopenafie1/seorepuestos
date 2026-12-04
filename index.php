@@ -12,17 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-s="0" class="intro-running">
+<body data-s="0">
   <a class="skip-link" href="#dock">Ir a la navegación</a>
-
-  <div class="intro" id="intro" aria-label="Presentación de SEO Repuestos">
-    <div class="intro-inner">
-      <img class="intro-logo" src="img/logo_seo_header.webp" alt="SEO Repuestos" width="480" height="165">
-      <img class="intro-fox" src="img/zorro.png" alt="" width="1024" height="1024">
-      <p class="intro-message">¡Hola! Soy SEO, tu copiloto en ruta.<span>Preparando todo para tu flota…</span></p>
-    </div>
-    <button class="intro-skip" id="introSkip" type="button">Saltar introducción <svg><use href="#arrow"/></svg></button>
-  </div>
 
   <svg class="svg-defs" aria-hidden="true">
     <defs>
@@ -54,8 +45,9 @@
       <img src="img/logo_seo_header.webp" alt="SEO Repuestos" width="480" height="165">
     </a>
     <div class="top-actions">
-      <span class="region-chip"><i></i> III + IV Región</span>
-      <a class="btn sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span></a>
+      <a class="btn sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span>
+      </a>
     </div>
   </header>
 
@@ -65,15 +57,17 @@
       <div class="scene-inner hero-inner">
         <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
         <div class="hero-copy">
-          <div class="eyebrow st" style="--d:1"><span class="live-dot"></span> Stock real · despacho en terreno</div>
-          <h1 class="h1" id="hero-title" aria-label="Tu flota no se detiene.">
-            <span class="ln split" aria-hidden="true">Tu flota</span>
-            <span class="ln split" aria-hidden="true">no se</span>
-            <span class="ln split outline" aria-hidden="true">detiene.</span>
+          <div class="eyebrow st" style="--d:1"><span class="live-dot"></span> III + IV Región · Despacho en terreno</div>
+          <h1 class="h1" id="hero-title">
+            <span class="ln split">Tu flota</span>
+            <span class="ln split">no se</span>
+            <span class="ln split outline">detiene.</span>
           </h1>
           <p class="lead st" style="--d:5">Neumáticos y repuestos para transporte de carga y pasajeros. <strong>Vamos a tu faena, empresa o carretera.</strong></p>
           <div class="cta st" style="--d:6">
-            <a class="btn primary" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn primary" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#wa"/></svg>Cotizar por WhatsApp<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
             <button class="btn line" type="button" data-go="2">Explorar neumáticos<svg aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
           <div class="trust-row st" style="--d:7" aria-label="Nuestra experiencia y cobertura">
@@ -84,7 +78,10 @@
         </div>
         <div class="hero-seal st" style="--d:8" aria-hidden="true"><span>TU FLOTA</span><b>SIEMPRE<br>EN RUTA</b><svg><use href="#tire-icon"/></svg></div>
       </div>
-      <div class="hint st" style="--d:9"><span class="hint-desktop"><i></i>Desliza o usa las flechas</span><span class="hint-mobile">Desliza verticalmente para explorar <svg><use href="#arrow"/></svg></span></div>
+      <div class="hint st" style="--d:9">
+        <span class="hint-desktop"><i></i>Desliza o usa las flechas</span>
+        <span class="hint-mobile">Desliza para explorar <svg><use href="#arrow"/></svg></span>
+      </div>
     </section>
 
     <!-- 1 PRODUCTOS -->
@@ -95,32 +92,32 @@
             <div class="eyebrow st" style="--d:1">Soluciones para tu flota</div>
             <h2 class="t split" id="products-title">Todo en un solo lugar</h2>
           </div>
-          <p class="sub st" style="--d:3">Más de 10 años abasteciendo transporte de carga y pasajeros.</p>
+          <p class="sub st" style="--d:3">Stock real para transporte de carga, buses y maquinaria.</p>
         </div>
         <div class="cards" id="cards" data-no-swipe tabindex="0" role="region" aria-label="Categorías de productos, desliza para ver todas">
-          <article class="card st" style="--d:4">
+          <article class="card st" data-card-idx="0" style="--d:4">
             <div class="card-top"><span class="card-number">01</span><span class="card-icon"><svg><use href="#tire-icon"/></svg></span></div>
-            <div><p class="card-kicker">Carretera · tracción · faena</p><h3>Neumáticos<br>y cámaras</h3><p>Medidas para buses, camiones, maquinaria y vehículos comerciales.</p></div>
-            <div class="card-bottom"><span>Haida · Maxwind · Copartner</span><button class="round-link" type="button" data-go="2" aria-label="Ver catálogo de neumáticos"><svg><use href="#arrow"/></svg></button></div>
+            <div><p class="card-kicker">Carretera · tracción · faena</p><h3>Neumáticos<br>y cámaras</h3><p>Medidas para buses, camiones, maquinaria y comerciales.</p></div>
+            <div class="card-bottom"><span>Bridgestone · Goodyear · Haida</span><button class="round-link" type="button" data-go="2" aria-label="Ver catálogo de neumáticos"><svg><use href="#arrow"/></svg></button></div>
           </article>
-          <article class="card st" style="--d:5">
+          <article class="card st" data-card-idx="1" style="--d:5">
             <div class="card-top"><span class="card-number">02</span><span class="card-icon"><svg><use href="#drop"/></svg></span></div>
-            <div><p class="card-kicker">Protección y rendimiento</p><h3>Lubricantes</h3><p>Línea completa para motor, transmisión e hidráulica.</p></div>
+            <div><p class="card-kicker">Protección y rendimiento</p><h3>Lubricantes</h3><p>Aceites para motor, transmisión y sistemas hidráulicos.</p></div>
             <div class="card-bottom"><span>Mobil · Esso</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20lubricantes" target="_blank" rel="noopener" aria-label="Cotizar lubricantes"><svg><use href="#arrow"/></svg></a></div>
           </article>
-          <article class="card st" style="--d:6">
+          <article class="card st" data-card-idx="2" style="--d:6">
             <div class="card-top"><span class="card-number">03</span><span class="card-icon"><svg><use href="#wrench"/></svg></span></div>
-            <div><p class="card-kicker">Repuestos de confianza</p><h3>Repuestos</h3><p>Alternativas para mantener tus vehículos siempre operativos.</p></div>
+            <div><p class="card-kicker">Stock inmediato</p><h3>Repuestos</h3><p>Componentes clave para camiones y buses de trabajo pesado.</p></div>
             <div class="card-bottom"><span>Mercedes Benz · Volvo · Scania</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20repuestos" target="_blank" rel="noopener" aria-label="Cotizar repuestos"><svg><use href="#arrow"/></svg></a></div>
           </article>
-          <article class="card st" style="--d:7">
+          <article class="card st" data-card-idx="3" style="--d:7">
             <div class="card-top"><span class="card-number">04</span><span class="card-icon"><svg><use href="#filter"/></svg></span></div>
-            <div><p class="card-kicker">Aire · aceite · combustible</p><h3>Filtros</h3><p>Filtración confiable para exigentes jornadas de trabajo.</p></div>
+            <div><p class="card-kicker">Aire · aceite · combustible</p><h3>Filtros</h3><p>Filtración de alto rendimiento para faena y carretera.</p></div>
             <div class="card-bottom"><span>Tecfil · Fleetguard · Donaldson</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20filtros" target="_blank" rel="noopener" aria-label="Cotizar filtros"><svg><use href="#arrow"/></svg></a></div>
           </article>
-          <article class="card st" style="--d:8">
+          <article class="card st" data-card-idx="4" style="--d:8">
             <div class="card-top"><span class="card-number">05</span><span class="card-icon"><svg><use href="#brake"/></svg></span></div>
-            <div><p class="card-kicker">Seguridad en cada frenada</p><h3>Frenos</h3><p>Pastillas y balatas para responder cuando más importa.</p></div>
+            <div><p class="card-kicker">Seguridad en ruta</p><h3>Frenos</h3><p>Pastillas y balatas certificadas para frenado exigente.</p></div>
             <div class="card-bottom"><span>Frasle · Cobreq</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20frenos" target="_blank" rel="noopener" aria-label="Cotizar frenos"><svg><use href="#arrow"/></svg></a></div>
           </article>
         </div>
@@ -137,69 +134,88 @@
             <h2 class="t st" style="--d:2" id="tires-title"><span id="tireStepTitle">Nuestras marcas</span></h2>
           </div>
           <div class="tire-stepper st" style="--d:3" aria-label="Progreso dentro de neumáticos">
-            <span class="active" id="stepLabelBrands"><b>01</b> Marcas</span><i></i><span id="stepLabelCatalog"><b>02</b> Catálogo</span>
+            <button type="button" class="active" id="stepLabelBrands"><b>01</b> Marcas</button><i></i><button type="button" id="stepLabelCatalog"><b>02</b> Catálogo</button>
           </div>
         </div>
 
         <div class="tire-steps" id="tireSteps">
-        <div id="brandsStep" class="tire-step brands-step active" aria-label="Paso 1 de 2: marcas">
-          <div class="brands-grid">
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="Armour" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="BKT" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="Bridgestone" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="Firestone" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="Goodride" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="Goodyear" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="Kumho Tires" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="Pirelli" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-            <a class="brand-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="Triangle" loading="lazy" width="300" height="120"><span>Cotizar marca <svg><use href="#arrow"/></svg></span></a>
-          </div>
-          <p class="brands-note">¿Buscas otra marca? <a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20busco%20una%20marca%20de%20neum%C3%A1ticos" target="_blank" rel="noopener">Consúltanos por disponibilidad <svg><use href="#arrow"/></svg></a></p>
-          <button class="step-next" id="toCatalog" type="button"><span><b>Continuar al catálogo</b><small>Desliza para el segundo paso</small></span><svg><use href="#arrow"/></svg></button>
-        </div>
+          <div id="brandsStep" class="tire-step brands-step active" aria-label="Paso 1 de 2: marcas">
+            <div class="brands-marquee" data-no-swipe aria-label="Marcas con las que trabajamos">
+              <div class="marquee-row">
+                <div class="marquee-track">
+                  <div class="brand-pill"><img src="img/marcas/armour.webp" alt="Armour" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/bkt.webp" alt="BKT" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/bridgestone.webp" alt="Bridgestone" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/firestone.webp" alt="Firestone" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/goodride.webp" alt="Goodride" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/armour.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/bkt.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/bridgestone.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/firestone.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/goodride.webp" alt="" width="300" height="120"></div>
+                </div>
+              </div>
 
-        <div id="catalogStep" class="tire-step catalog-step" aria-label="Paso 2 de 2: catálogo" hidden>
-          <div class="tire-showcase" id="tireShowcase" tabindex="0" role="region" aria-label="Un neumático por pantalla. Usa las flechas o desliza para cambiar de modelo">
-            <a class="tire-card active" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20SUPERMEALLIR%20SM994%20295%2F80R22.5" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/carretera.webp" alt="Neumático de carretera visto de frente" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">01 / 08</span></figure>
-              <div class="tire-info"><small>SUPERMEALLIR</small><h3>SM994</h3><b>295/80R22.5 · 18PR</b><p>Direccional · rodado libre</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20MAXWIND%20MAX99%20295%2F80R22.5" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/detalle.webp" alt="Detalle del dibujo de un neumático de carretera" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">02 / 08</span></figure>
-              <div class="tire-info"><small>MAXWIND</small><h3>MAX99</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20HAIDA%20HD776" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/traccion.webp" alt="Neumático de tracción con dibujo reforzado" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">03 / 08</span></figure>
-              <div class="tire-info"><small>HAIDA</small><h3>HD776</h3><b>11R22.5 y 12R22.5</b><p>Uso mixto · faena</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20COPARTNER%20CP776" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/copartner-cp776.webp" alt="Neumáticos Copartner CP776 apilados en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">04 / 08</span></figure>
-              <div class="tire-info"><small>COPARTNER</small><h3>CP776</h3><b>1200R24 · 22PR</b><p>Tracción · faena</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20COPARTNER%20CP585%20385%2F65R22.5" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/copartner-cp585.webp" alt="Neumáticos Copartner CP585 en stock" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">05 / 08</span></figure>
-              <div class="tire-info"><small>COPARTNER</small><h3>CP585</h3><b>385/65R22.5 · 24PR</b><p>Carretera · alta carga</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20SEO%20HD589%20385%2F65R22.5" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/seo-hd589.webp" alt="Neumáticos SEO HD589 con dibujo de tracción" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">06 / 08</span></figure>
-              <div class="tire-info"><small>SEO</small><h3>HD589</h3><b>385/65R22.5 · 24PR</b><p>Tracción · uso mixto</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20AEOLUS%20ASR69" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/bodega.webp" alt="Neumáticos de carretera disponibles en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">07 / 08</span></figure>
-              <div class="tire-info"><small>AEOLUS</small><h3>ASR69</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
-            <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20TOTAL%20TRUST%20R4" target="_blank" rel="noopener">
-              <figure><img src="img/catalogo/industrial.webp" alt="Neumático industrial para maquinaria" loading="lazy" width="900" height="900"><span class="tire-tag">Industrial</span><span class="photo-count">08 / 08</span></figure>
-              <div class="tire-info"><small>TOTAL TRUST</small><h3>R4-1 / R4-2</h3><b>12.5/80-18 y 19.5L24</b><p>R4 · industrial</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
-            </a>
+              <div class="marquee-row reverse">
+                <div class="marquee-track">
+                  <div class="brand-pill"><img src="img/marcas/goodyear.webp" alt="Goodyear" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/kumho.webp" alt="Kumho Tires" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/pirelli.webp" alt="Pirelli" width="300" height="120"></div>
+                  <div class="brand-pill"><img src="img/marcas/triangle.webp" alt="Triangle" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/goodyear.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/kumho.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/pirelli.webp" alt="" width="300" height="120"></div>
+                  <div class="brand-pill" aria-hidden="true"><img src="img/marcas/triangle.webp" alt="" width="300" height="120"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="brands-note">¿Buscas otra marca? <a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20busco%20una%20marca%20de%20neum%C3%A1ticos" target="_blank" rel="noopener">Consúltanos disponibilidad <svg><use href="#arrow"/></svg></a></p>
+            <button class="step-next" id="toCatalog" type="button"><span><b>Ver catálogo en stock</b><small>Fotos reales y medidas disponibles</small></span><svg><use href="#arrow"/></svg></button>
           </div>
-          <div class="catalog-controls">
-            <button class="step-back" id="backToBrands" type="button"><svg><use href="#chevron"/></svg><span>Marcas</span></button>
-            <div class="model-progress"><b id="catalogCounter">01 / 08</b><div id="catalogDots" aria-label="Modelos del catálogo"><button class="active" type="button" data-model="0" aria-label="Modelo 1"></button><button type="button" data-model="1" aria-label="Modelo 2"></button><button type="button" data-model="2" aria-label="Modelo 3"></button><button type="button" data-model="3" aria-label="Modelo 4"></button><button type="button" data-model="4" aria-label="Modelo 5"></button><button type="button" data-model="5" aria-label="Modelo 6"></button><button type="button" data-model="6" aria-label="Modelo 7"></button><button type="button" data-model="7" aria-label="Modelo 8"></button></div></div>
-            <div class="catalog-nav" id="catalogNav"><button type="button" id="catalogPrev" aria-label="Ver neumático anterior"><svg><use href="#chevron"/></svg></button><button type="button" id="catalogNext" aria-label="Ver siguiente neumático"><svg><use href="#chevron"/></svg></button></div>
+
+          <div id="catalogStep" class="tire-step catalog-step" aria-label="Paso 2 de 2: catálogo" hidden>
+            <div class="tire-showcase" id="tireShowcase" data-no-swipe tabindex="0" role="region" aria-label="Catálogo de neumáticos. Usa las flechas o desliza para cambiar de modelo">
+              <a class="tire-card active" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20SUPERMEALLIR%20SM994%20295%2F80R22.5" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/carretera.webp" alt="Neumático de carretera visto de frente" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">01 / 08</span></figure>
+                <div class="tire-info"><small>SUPERMEALLIR</small><h3>SM994</h3><b>295/80R22.5 · 18PR</b><p>Direccional · rodado libre</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20MAXWIND%20MAX99%20295%2F80R22.5" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/detalle.webp" alt="Detalle del dibujo de un neumático de carretera" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">02 / 08</span></figure>
+                <div class="tire-info"><small>MAXWIND</small><h3>MAX99</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20HAIDA%20HD776" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/traccion.webp" alt="Neumático de tracción con dibujo reforzado" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">03 / 08</span></figure>
+                <div class="tire-info"><small>HAIDA</small><h3>HD776</h3><b>11R22.5 y 12R22.5</b><p>Uso mixto · faena</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20COPARTNER%20CP776" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/copartner-cp776.webp" alt="Neumáticos Copartner CP776 apilados en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">04 / 08</span></figure>
+                <div class="tire-info"><small>COPARTNER</small><h3>CP776</h3><b>1200R24 · 22PR</b><p>Tracción · faena</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20COPARTNER%20CP585%20385%2F65R22.5" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/copartner-cp585.webp" alt="Neumáticos Copartner CP585 en stock" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">05 / 08</span></figure>
+                <div class="tire-info"><small>COPARTNER</small><h3>CP585</h3><b>385/65R22.5 · 24PR</b><p>Carretera · alta carga</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20SEO%20HD589%20385%2F65R22.5" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/seo-hd589.webp" alt="Neumáticos SEO HD589 con dibujo de tracción" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">06 / 08</span></figure>
+                <div class="tire-info"><small>SEO</small><h3>HD589</h3><b>385/65R22.5 · 24PR</b><p>Tracción · uso mixto</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20AEOLUS%20ASR69" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/bodega.webp" alt="Neumáticos de carretera disponibles en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">07 / 08</span></figure>
+                <div class="tire-info"><small>AEOLUS</small><h3>ASR69</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+              <a class="tire-card" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar%20TOTAL%20TRUST%20R4" target="_blank" rel="noopener">
+                <figure><img src="img/catalogo/industrial.webp" alt="Neumático industrial para maquinaria" loading="lazy" width="900" height="900"><span class="tire-tag">Industrial</span><span class="photo-count">08 / 08</span></figure>
+                <div class="tire-info"><small>TOTAL TRUST</small><h3>R4-1 / R4-2</h3><b>12.5/80-18 y 19.5L24</b><p>R4 · industrial</p><span class="quote-link">Cotizar este modelo <svg><use href="#arrow"/></svg></span></div>
+              </a>
+            </div>
+            <div class="catalog-controls">
+              <button class="step-back" id="backToBrands" type="button"><svg><use href="#chevron"/></svg><span>Marcas</span></button>
+              <div class="model-progress"><b id="catalogCounter">01 / 08</b><div id="catalogDots" aria-label="Modelos del catálogo"><button class="active" type="button" data-model="0" aria-label="Modelo 1"></button><button type="button" data-model="1" aria-label="Modelo 2"></button><button type="button" data-model="2" aria-label="Modelo 3"></button><button type="button" data-model="3" aria-label="Modelo 4"></button><button type="button" data-model="4" aria-label="Modelo 5"></button><button type="button" data-model="5" aria-label="Modelo 6"></button><button type="button" data-model="6" aria-label="Modelo 7"></button><button type="button" data-model="7" aria-label="Modelo 8"></button></div></div>
+              <div class="catalog-nav" id="catalogNav"><button type="button" id="catalogPrev" aria-label="Ver neumático anterior"><svg><use href="#chevron"/></svg></button><button type="button" id="catalogNext" aria-label="Ver siguiente neumático"><svg><use href="#chevron"/></svg></button></div>
+            </div>
+            <div class="rail-footer"><span><i></i> Fotos reales de nuestro stock</span><a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20necesito%20otra%20medida%20de%20neum%C3%A1tico" target="_blank" rel="noopener">¿Otra medida? Consulta aquí <svg><use href="#arrow"/></svg></a></div>
           </div>
-          <div class="rail-footer"><span><i></i> Fotos reales de nuestro stock</span><a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20necesito%20otra%20medida%20de%20neum%C3%A1tico" target="_blank" rel="noopener">¿Otra medida? Consulta aquí <svg><use href="#arrow"/></svg></a></div>
-        </div>
         </div>
       </div>
     </section>
@@ -211,35 +227,64 @@
           <div class="eyebrow st" style="--d:1">Atacama + Coquimbo</div>
           <h2 class="t split" id="coverage-title">Rodamos contigo</h2>
           <h3 class="coverage-route st" style="--d:2">De Huasco a Ovalle<span></span></h3>
-          <p class="sub st" style="--d:3">Llevamos lo que necesitas a tu faena, empresa o ruta. Una cobertura regional, con atención directa y cercana.</p>
+          <p class="sub st" style="--d:3">Llevamos lo que necesitas a tu faena, empresa o ruta. Cobertura regional con atención directa.</p>
           <div class="region-badges st" style="--d:4"><span><b>III</b> Región de Atacama</span><span><b>IV</b> Región de Coquimbo</span></div>
-          <div class="cities st" style="--d:5"><span>Huasco</span><span>Freirina</span><span>Vallenar</span><span>Vicuña</span><span>La Serena</span><span>Coquimbo</span><span>Ovalle</span></div>
+          <div class="cities st" id="cityButtons" style="--d:5" role="group" aria-label="Ciudades de cobertura">
+            <button type="button" data-stop="0">Huasco</button>
+            <button type="button" data-stop="1">Freirina</button>
+            <button type="button" data-stop="2">Vallenar</button>
+            <button type="button" data-stop="3">La Serena</button>
+            <button type="button" data-stop="4">Vicuña</button>
+            <button type="button" data-stop="5" class="main-city">Coquimbo ★</button>
+            <button type="button" data-stop="6">Ovalle</button>
+          </div>
           <div class="coverage-note st" style="--d:6"><svg><use href="#route-icon"/></svg><span><b>Entrega en terreno</b>Consulta disponibilidad para tu ubicación.</span></div>
         </div>
 
         <div class="map-card st" style="--d:3">
-          <div class="map-topline"><span><i></i> Ruta SEO en movimiento</span><button id="routeToggle" type="button" aria-label="Pausar recorrido de la rueda" aria-pressed="false"><svg><use href="#pause"/></svg><span>Pausar</span></button></div>
+          <div class="map-topline">
+            <span><i></i> Ruta SEO · <strong id="currentStopName">Huasco</strong></span>
+            <button id="routeToggle" type="button" aria-label="Pausar recorrido de la rueda" aria-pressed="false"><svg><use href="#pause"/></svg><span>Pausar</span></button>
+          </div>
           <div class="map-viewport">
             <img class="real-map" src="img/mapa-regiones.webp" alt="" width="800" height="900">
             <div class="map-stage" id="mapStage">
               <svg class="map" id="coverageMap" viewBox="0 0 800 900" role="img" aria-labelledby="map-title map-desc">
                 <title id="map-title">Mapa real de cobertura entre Atacama y Coquimbo</title>
-                <desc id="map-desc">Una rueda recorre la ruta principal desde Huasco hasta Ovalle, con Freirina, Vallenar, La Serena y Coquimbo. Vicuña aparece como desvío.</desc>
-                <defs><filter id="pinShadow" x="-100%" y="-100%" width="300%" height="300%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".28"/></filter></defs>
-                <path class="route-branch" d="M264.4 512.2Q326 500 397.1 543.6"/>
-                <path class="route-shadow" d="M272 158.6C285 162 296 165 307.1 169.4S366 179 385.5 186.1C374 285 342 400 264.4 512.2C255 518 249 521 241.8 524.5C248 580 267 628 277.1 682.9"/>
-                <path id="rt" class="route" d="M272 158.6C285 162 296 165 307.1 169.4S366 179 385.5 186.1C374 285 342 400 264.4 512.2C255 518 249 521 241.8 524.5C248 580 267 628 277.1 682.9"/>
-                <g class="map-pin" data-stop="0" transform="translate(272 158.6)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-19" y="-16" text-anchor="end">Huasco</text></g>
-                <g class="map-pin" data-stop="1" transform="translate(307.1 169.4)"><circle class="pulse" r="18"/><circle class="pin" r="10"/><text x="-20" y="32" text-anchor="end">Freirina</text></g>
-                <g class="map-pin" data-stop="2" transform="translate(385.5 186.1)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="22" y="32">Vallenar</text></g>
-                <g class="map-pin" data-stop="3" transform="translate(264.4 512.2)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-20" y="-14" text-anchor="end">La Serena</text></g>
-                <g class="map-pin main" data-stop="4" transform="translate(241.8 524.5)"><circle class="pulse" r="21"/><circle class="pin" r="14"/><text x="-21" y="34" text-anchor="end">Coquimbo ★</text></g>
-                <g class="map-pin" data-stop="5" transform="translate(277.1 682.9)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="20" y="28">Ovalle</text></g>
-                <g class="branch-pin" transform="translate(397.1 543.6)"><circle class="pin" r="10"/><text x="19" y="5">Vicuña</text></g>
+                <desc id="map-desc">Una rueda recorre la ruta desde Huasco hasta Ovalle, pasando por Freirina, Vallenar, La Serena, Vicuña y Coquimbo.</desc>
+                <defs>
+                  <filter id="pinShadow" x="-100%" y="-100%" width="300%" height="300%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".28"/>
+                  </filter>
+                </defs>
+                <path class="route-shadow" d="M272 158.6 C285 162 296 165 307.1 169.4 S366 179 385.5 186.1 C374 285 342 400 264.4 512.2 Q330 508 397.1 543.6 Q320 545 241.8 524.5 C248 580 267 628 277.1 682.9"/>
+                <path id="rt" class="route" d="M272 158.6 C285 162 296 165 307.1 169.4 S366 179 385.5 186.1 C374 285 342 400 264.4 512.2 Q330 508 397.1 543.6 Q320 545 241.8 524.5 C248 580 267 628 277.1 682.9"/>
+                <g class="map-pin" data-stop="0" data-city="Huasco" transform="translate(272 158.6)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-19" y="-16" text-anchor="end">Huasco</text></g>
+                <g class="map-pin" data-stop="1" data-city="Freirina" transform="translate(307.1 169.4)"><circle class="pulse" r="18"/><circle class="pin" r="10"/><text x="-20" y="32" text-anchor="end">Freirina</text></g>
+                <g class="map-pin" data-stop="2" data-city="Vallenar" transform="translate(385.5 186.1)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="22" y="32">Vallenar</text></g>
+                <g class="map-pin" data-stop="3" data-city="La Serena" transform="translate(264.4 512.2)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-20" y="-14" text-anchor="end">La Serena</text></g>
+                <g class="map-pin" data-stop="4" data-city="Vicuña" transform="translate(397.1 543.6)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="19" y="5">Vicuña</text></g>
+                <g class="map-pin main" data-stop="5" data-city="Coquimbo" transform="translate(241.8 524.5)"><circle class="pulse" r="21"/><circle class="pin" r="14"/><text x="-21" y="34" text-anchor="end">Coquimbo ★</text></g>
+                <g class="map-pin" data-stop="6" data-city="Ovalle" transform="translate(277.1 682.9)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="20" y="28">Ovalle</text></g>
               </svg>
+
               <div class="route-wheel" id="routeWheel" aria-hidden="true">
-                <div class="wheel-shadow"></div>
-                <div class="wheel-tilt"><div class="wheel-spin"><div class="wheel-face"><div class="wheel-rim"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><b></b></div></div></div></div>
+                <div class="wheel-ground-shadow"></div>
+                <div class="wheel-suspension">
+                  <svg class="wheel-svg" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="29" fill="#141414" stroke="#000" stroke-width="2"/>
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-dasharray="5 3"/>
+                    <circle cx="32" cy="32" r="20" fill="#1e1e1e" stroke="#383838" stroke-width="1.5"/>
+                    <circle cx="32" cy="32" r="14" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+                    <circle cx="32" cy="32" r="11" fill="#f5f5f5"/>
+                    <g stroke="#222" stroke-width="2.6" stroke-linecap="round">
+                      <line x1="32" y1="21" x2="32" y2="43"/>
+                      <line x1="22.5" y1="26.5" x2="41.5" y2="37.5"/>
+                      <line x1="41.5" y1="26.5" x2="22.5" y2="37.5"/>
+                    </g>
+                    <circle cx="32" cy="32" r="5" fill="#ffd400" stroke="#111" stroke-width="1.8"/>
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -254,9 +299,15 @@
         <div class="contact-badge st" style="--d:1"><span class="live-dot"></span> Hablemos de lo que necesita tu flota</div>
         <h2 class="t split" id="contact-title">Cotiza hoy mismo</h2>
         <p class="sub st" style="--d:3">Cuéntanos la medida, el repuesto o la marca que buscas. Sergio te responderá directamente.</p>
-        <a class="num st" style="--d:4" href="tel:+56992550408"><small>Llama o escribe al</small>+56 9 9255 0408</a>
-        <div class="contact-cta st" style="--d:5"><a class="btn y big" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Iniciar cotización<svg class="arrow"><use href="#arrow"/></svg></a><span>Atención directa, sin vueltas.</span></div>
-        <div class="data st" style="--d:6">
+        <div class="contact-cta st" style="--d:4">
+          <a class="btn y big" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%2C%20quiero%20cotizar" target="_blank" rel="noopener">
+            <svg><use href="#wa"/></svg>Cotizar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg>
+          </a>
+          <a class="btn line big" href="tel:+56992550408">
+            <svg><use href="#phone"/></svg>+56 9 9255 0408
+          </a>
+        </div>
+        <div class="data st" style="--d:5">
           <div class="data-item"><span class="data-icon"><svg><use href="#chat"/></svg></span><span><small>Ejecutivo de ventas</small><b>Sergio Enrique Olmedo</b></span></div>
           <a class="data-item" href="mailto:solmedo@seorepuestos.cl"><span class="data-icon"><svg><use href="#mail"/></svg></span><span><small>Cotizaciones</small><b>solmedo@seorepuestos.cl</b></span></a>
           <a class="data-item" href="https://www.google.com/maps/search/?api=1&query=Andr%C3%A9s+Juli%C3%A1+118%2C+Coquimbo" target="_blank" rel="noopener"><span class="data-icon"><svg><use href="#pin"/></svg></span><span><small>Casa matriz</small><b>Andrés Juliá 118, Coquimbo</b></span></a>
@@ -266,19 +317,19 @@
     </section>
   </main>
 
-  <!-- Mascota y mensajes -->
+  <!-- Mascota y accesos rápidos -->
   <aside class="fox" id="fox" aria-label="SEO, tu copiloto en ruta">
     <div class="ring" aria-label="Accesos rápidos">
       <button class="chip" style="--a:0deg" type="button" data-go="2"><span>Neumáticos</span></button>
-      <button class="chip" style="--a:60deg" type="button" data-go="1"><span>Lubricantes</span></button>
-      <button class="chip" style="--a:120deg" type="button" data-go="1"><span>Repuestos</span></button>
-      <button class="chip" style="--a:180deg" type="button" data-go="1"><span>Filtros</span></button>
-      <button class="chip" style="--a:240deg" type="button" data-go="1"><span>Frenos</span></button>
+      <button class="chip" style="--a:60deg" type="button" data-go="1" data-card="1"><span>Lubricantes</span></button>
+      <button class="chip" style="--a:120deg" type="button" data-go="1" data-card="2"><span>Repuestos</span></button>
+      <button class="chip" style="--a:180deg" type="button" data-go="1" data-card="3"><span>Filtros</span></button>
+      <button class="chip" style="--a:240deg" type="button" data-go="1" data-card="4"><span>Frenos</span></button>
       <button class="chip" style="--a:300deg" type="button" data-go="3"><span>Cobertura</span></button>
     </div>
     <div class="bub" id="bub" role="status" aria-live="polite"><span id="bubbleText">¡Hola! Soy tu copiloto en ruta.</span><i aria-hidden="true"></i></div>
     <button class="par" id="mascotButton" type="button" aria-label="Saludar a SEO, la mascota">
-      <img src="img/zorro.png" alt="Zorro mecánico, mascota de SEO Repuestos" width="1024" height="1024" fetchpriority="high">
+      <img src="img/zorro.png" alt="Zorro mecánico, mascota de SEO Repuestos" width="400" height="400" loading="lazy">
     </button>
     <div class="mascot-sparks" id="mascotSparks" aria-hidden="true"></div>
   </aside>
