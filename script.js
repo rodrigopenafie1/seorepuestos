@@ -6,7 +6,7 @@
   var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduced = reducedQuery.matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var names = ['inicio', 'productos', 'neumaticos', 'cobertura', 'contacto'];
+  var names = ['inicio', 'productos', 'marcas', 'neumaticos', 'cobertura', 'contacto'];
   var scenes = $$('.scene');
   var dockButtons = $$('#dock button');
   var wipe = $('#wipe');
@@ -21,13 +21,14 @@
   var bubbleQueueTimer;
 
   var mascotMessages = [
-    ['¡Hola! Soy tu copiloto en ruta.', 'Tu flota no se detiene. ¡Yo te ayudo!', 'Desliza verticalmente para explorar.'],
-    ['Todo lo que necesita tu flota, en un solo lugar.', 'Desliza las tarjetas. ¡Hay más soluciones!', 'Repuestos, filtros, frenos y mucho más.'],
-    ['Primero elige una marca; después veremos el stock.', 'Un modelo por pantalla para elegir sin apuros.', '¿Otra medida? ¡Pregúntale a Sergio!'],
-    ['De Huasco a Ovalle, pasando por Vicuña.', 'III y IV Región conectadas. ¡Rueda que rueda!', 'Toca cualquier ciudad para ver la ruta.'],
-    ['Sergio está a un mensaje. ¡Hablemos!', 'Ten a mano la medida o el repuesto que buscas.', '¡Un mensaje y tu flota vuelve a rodar!']
+    ['¡Hola! En SEO Repuestos te ayudamos a cotizar rápido.', 'Desde 2016 manteniendo tu flota en marcha.', 'Desliza verticalmente para explorar.'],
+    ['Mercedes-Benz, Volvo, Scania, Mobil, Frasle y más.', 'También contamos con Arriendo de Maquinaria.', 'Desliza las tarjetas para ver todas las líneas.'],
+    ['Toca cualquier marca para cotizar directo por WhatsApp.', 'Tenemos 18 marcas de neumáticos disponibles.', 'Copartner y Maxwind son algunas de nuestras marcas destacadas.'],
+    ['Filtra por carretera, tracción o industrial.', 'Usa las flechas para recorrer el catálogo.', '¿Otra medida? ¡Pregúntale a Sergio!'],
+    ['Presencia diaria en terreno en la III y IV Región.', 'De Huasco a Ovalle, pasando por Vicuña.', 'Toca cualquier ciudad para ver la ruta.'],
+    ['Sergio Olmedo te responderá directamente.', 'Puedes copiar nuestro RUT con un toque.', '¡Un mensaje y tu flota vuelve a rodar!']
   ];
-  var messageIndexes = [0, 0, 0, 0, 0];
+  var messageIndexes = [0, 0, 0, 0, 0, 0];
 
   /* Títulos animados letra por letra */
   $$('.split').forEach(function (element) {
@@ -74,12 +75,13 @@
 
   function queueBubble(text, delay) {
     window.clearTimeout(bubbleQueueTimer);
+    if (document.body.classList.contains('is-loading')) return;
     hideBubble();
     bubbleQueueTimer = window.setTimeout(function () { showBubble(text, true); }, delay);
   }
 
   function updateTheme(index) {
-    var dark = index === 2 || index === 4;
+    var dark = index === 2 || index === 3 || index === 5;
     themeMeta.setAttribute('content', dark ? '#111111' : (index === 1 ? '#ffffff' : '#ffd400'));
   }
 
@@ -109,7 +111,7 @@
 
     pageProgress.style.transform = 'scaleX(' + ((index + 1) / scenes.length) + ')';
     messageIndexes[index] = 0;
-    if (index === 2) setTireStep(0, false);
+    if (index === 3) renderCatalog(0);
 
     if (index === 1 && typeof cardIndex === 'number') {
       window.setTimeout(function () { scrollToProductCard(cardIndex); }, 120);
@@ -117,8 +119,9 @@
 
     queueBubble(mascotMessages[index][0], index === 0 ? 350 : 650);
 
-    if (index === 3) {
+    if (index === 4) {
       window.requestAnimationFrame(function () {
+        cacheMapMetrics();
         renderRoute();
         startRouteLoop();
       });
@@ -126,7 +129,7 @@
   }
 
   function go(index, cardIndex) {
-    if (index < 0 || index >= scenes.length || busy) return;
+    if (document.body.classList.contains('is-loading') || index < 0 || index >= scenes.length || busy) return;
     if (index === current) {
       if (index === 1 && typeof cardIndex === 'number') scrollToProductCard(cardIndex);
       return;
@@ -172,81 +175,120 @@
     window.setTimeout(function () { wheelLocked = false; }, 950);
   }, { passive: true });
 
-  /* Pasos de Neumáticos */
-  var tirePanels = [$('#brandsStep'), $('#catalogStep')];
-  var tireStep = 0;
-  var tireStepTitle = $('#tireStepTitle');
-  var tireEyebrow = $('#tireEyebrow');
-  var stepLabels = [$('#stepLabelBrands'), $('#stepLabelCatalog')];
-  var stepper = $('.tire-stepper');
-
-  function setTireStep(index, animate) {
-    var previous = tireStep;
-    tireStep = index;
-    tirePanels.forEach(function (panel, panelIndex) {
-      var active = panelIndex === index;
-      panel.hidden = !active;
-      panel.inert = !active;
-      panel.classList.toggle('active', active);
-      panel.classList.remove('step-forward', 'step-backward');
-      if (active && animate !== false) {
-        void panel.offsetWidth;
-        panel.classList.add(index >= previous ? 'step-forward' : 'step-backward');
-      }
-    });
-    stepLabels.forEach(function (label, labelIndex) { label.classList.toggle('active', labelIndex === index); });
-    stepper.style.setProperty('--step', index);
-    tireEyebrow.textContent = index === 0 ? 'Paso 01 · Nuestras marcas' : 'Paso 02 · Stock disponible';
-    tireStepTitle.textContent = index === 0 ? 'Nuestras marcas' : 'Catálogo en stock';
-    $('.scene-tires').dataset.step = index;
+  /* Copiar al portapapeles + Toast */
+  var toast = $('#toast');
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.hidden = true; }, 2400);
   }
 
-  $('#toCatalog').addEventListener('click', function () { setTireStep(1, true); });
-  $('#backToBrands').addEventListener('click', function () { setTireStep(0, true); });
-  $('#stepLabelBrands').addEventListener('click', function () { if (tireStep !== 0) setTireStep(0, true); });
-  $('#stepLabelCatalog').addEventListener('click', function () { if (tireStep !== 1) setTireStep(1, true); });
+  $$('.copy-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      var msg = btn.dataset.msg || 'Copiado al portapapeles';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(msg); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
 
-  var tireCards = $$('#tireShowcase .tire-card');
-  var catalogDots = $$('#catalogDots button');
+  /* Catálogo de neumáticos multipantalla con filtros */
+  var allTireCards = $$('#tireShowcase .tire-card');
+  var filterButtons = $$('#catalogFilters button');
+  var catalogDotsWrap = $('#catalogDots');
   var catalogCounter = $('#catalogCounter');
   var previousCatalog = $('#catalogPrev');
   var nextCatalog = $('#catalogNext');
   var showcase = $('#tireShowcase');
-  var catalogIndex = 0;
+  var activeFilter = 'all';
+  var catalogPage = 0;
 
-  function showCatalogModel(index, direction) {
-    var nextIndex = Math.max(0, Math.min(tireCards.length - 1, index));
-    var movement = typeof direction === 'number' ? direction : (nextIndex >= catalogIndex ? 1 : -1);
-    catalogIndex = nextIndex;
-    tireCards.forEach(function (card, cardIndex) {
-      var active = cardIndex === catalogIndex;
-      card.hidden = !active;
-      card.inert = !active;
-      card.classList.toggle('active', active);
-      card.classList.remove('model-next', 'model-previous');
-      if (active) {
-        void card.offsetWidth;
-        card.classList.add(movement >= 0 ? 'model-next' : 'model-previous');
-      }
-    });
-    catalogDots.forEach(function (dot, dotIndex) {
-      var active = dotIndex === catalogIndex;
-      dot.classList.toggle('active', active);
-      if (active) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
-    catalogCounter.textContent = String(catalogIndex + 1).padStart(2, '0') + ' / ' + String(tireCards.length).padStart(2, '0');
-    previousCatalog.disabled = catalogIndex === 0;
-    nextCatalog.disabled = catalogIndex === tireCards.length - 1;
-    var model = $('h3', tireCards[catalogIndex]).textContent;
-    showcase.setAttribute('aria-label', 'Modelo ' + (catalogIndex + 1) + ' de ' + tireCards.length + ': ' + model);
+  function getPerPage() {
+    var w = window.innerWidth;
+    if (w >= 1150) return 4;
+    if (w >= 900) return 3;
+    if (w >= 600) return 2;
+    return 1;
   }
 
-  function moveCatalog(direction) { showCatalogModel(catalogIndex + direction, direction); }
+  function getFilteredCards() {
+    return allTireCards.filter(function (card) {
+      return activeFilter === 'all' || card.dataset.cat === activeFilter;
+    });
+  }
+
+  function renderCatalog(direction) {
+    var filtered = getFilteredCards();
+    var perPage = getPerPage();
+    var totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    catalogPage = Math.max(0, Math.min(totalPages - 1, catalogPage));
+
+    var startIdx = catalogPage * perPage;
+    var visibleCards = filtered.slice(startIdx, startIdx + perPage);
+    showcase.style.setProperty('--cols', Math.min(perPage, Math.max(1, visibleCards.length)));
+
+    allTireCards.forEach(function (card) {
+      var show = visibleCards.indexOf(card) !== -1;
+      card.hidden = !show;
+      card.inert = !show;
+      card.classList.remove('model-next', 'model-previous');
+      if (show && direction) {
+        void card.offsetWidth;
+        card.classList.add(direction > 0 ? 'model-next' : 'model-previous');
+      }
+    });
+
+    catalogCounter.textContent = String(catalogPage + 1).padStart(2, '0') + ' / ' + String(totalPages).padStart(2, '0');
+    previousCatalog.disabled = catalogPage === 0;
+    nextCatalog.disabled = catalogPage >= totalPages - 1;
+
+    catalogDotsWrap.textContent = '';
+    for (var p = 0; p < totalPages; p++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.dataset.page = p;
+      dot.setAttribute('aria-label', 'Página ' + (p + 1));
+      if (p === catalogPage) {
+        dot.classList.add('active');
+        dot.setAttribute('aria-current', 'true');
+      }
+      dot.addEventListener('click', function () {
+        var target = Number(this.dataset.page);
+        var dir = target >= catalogPage ? 1 : -1;
+        catalogPage = target;
+        renderCatalog(dir);
+      });
+      catalogDotsWrap.appendChild(dot);
+    }
+  }
+
+  function moveCatalog(direction) {
+    catalogPage += direction;
+    renderCatalog(direction);
+  }
+
   previousCatalog.addEventListener('click', function () { moveCatalog(-1); });
   nextCatalog.addEventListener('click', function () { moveCatalog(1); });
-  catalogDots.forEach(function (dot) {
-    dot.addEventListener('click', function () { showCatalogModel(Number(dot.dataset.model)); });
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.dataset.filter;
+      catalogPage = 0;
+      filterButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderCatalog(1);
+    });
   });
 
   /* Gestos táctiles */
@@ -267,9 +309,10 @@
     var vertical = Math.abs(deltaY) > 58 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2;
     var nativeRail = event.target.closest('[data-no-swipe]');
 
-    if (horizontal && current === 2 && tireStep === 1 && event.target.closest('#tireShowcase')) {
-      if (deltaX > 0 && catalogIndex < tireCards.length - 1) moveCatalog(1);
-      else if (deltaX < 0 && catalogIndex > 0) moveCatalog(-1);
+    if (horizontal && current === 3 && event.target.closest('#tireShowcase')) {
+      var totalPages = Math.max(1, Math.ceil(getFilteredCards().length / getPerPage()));
+      if (deltaX > 0 && catalogPage < totalPages - 1) moveCatalog(1);
+      else if (deltaX < 0 && catalogPage > 0) moveCatalog(-1);
       return;
     }
 
@@ -291,15 +334,12 @@
       go(current - 1);
     } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       var direction = event.key === 'ArrowRight' ? 1 : -1;
-      if (current === 2) {
+      if (current === 3) {
         event.preventDefault();
-        if (tireStep === 0) {
-          if (direction > 0) setTireStep(1, true);
-          else go(1);
-        } else if (direction > 0 && catalogIndex < tireCards.length - 1) moveCatalog(1);
-        else if (direction < 0 && catalogIndex > 0) moveCatalog(-1);
-        else if (direction < 0) setTireStep(0, true);
-        else go(3);
+        var totalPages = Math.max(1, Math.ceil(getFilteredCards().length / getPerPage()));
+        if (direction > 0 && catalogPage < totalPages - 1) moveCatalog(1);
+        else if (direction < 0 && catalogPage > 0) moveCatalog(-1);
+        else go(current + direction);
       } else {
         event.preventDefault();
         go(current + direction);
@@ -353,7 +393,7 @@
     }, { passive: true });
   }
 
-  /* Ruta 2.5D con Vicuña incluida y paradas exactas */
+  /* Ruta optimizada */
   var route = $('#rt');
   var map = $('#coverageMap');
   var mapStage = $('#mapStage');
@@ -369,8 +409,15 @@
   var routeFrame = null;
   var routeLastTime = 0;
   var routeDuration = 22000;
+  var cachedCTM = null;
+  var cachedBounds = null;
 
-  /* Calcula el % exacto de la curva donde está cada ciudad */
+  function cacheMapMetrics() {
+    if (!map || !mapStage) return;
+    cachedCTM = map.getScreenCTM();
+    cachedBounds = mapStage.getBoundingClientRect();
+  }
+
   var stopProgress = mapPins.map(function (pin) {
     var match = /translate\(([^,\s]+)[\s,]+([^)]+)\)/.exec(pin.getAttribute('transform'));
     var tx = match ? parseFloat(match[1]) : 0;
@@ -389,33 +436,28 @@
   });
 
   function renderRoute() {
-    if (!route || current !== 3 || !map.getScreenCTM()) return;
+    if (!route || current !== 4) return;
+    if (!cachedCTM || !cachedBounds) cacheMapMetrics();
+    if (!cachedCTM || !cachedBounds) return;
+
     var phase = (routeElapsed % routeDuration) / routeDuration;
     var goingForward = phase < .5;
     var progress = goingForward ? phase * 2 : (1 - phase) * 2;
     var dist = progress * routeLength;
     var point = route.getPointAtLength(dist);
-    var aheadDist = Math.min(routeLength, Math.max(0, dist + (goingForward ? 6 : -6)));
-    var ahead = route.getPointAtLength(aheadDist);
 
     var svgPoint = map.createSVGPoint();
     svgPoint.x = point.x;
     svgPoint.y = point.y;
-    var screenPoint = svgPoint.matrixTransform(map.getScreenCTM());
-    var bounds = mapStage.getBoundingClientRect();
+    var screenPoint = svgPoint.matrixTransform(cachedCTM);
 
-    routeWheel.style.left = (screenPoint.x - bounds.left) + 'px';
-    routeWheel.style.top = (screenPoint.y - bounds.top) + 'px';
+    routeWheel.style.left = (screenPoint.x - cachedBounds.left) + 'px';
+    routeWheel.style.top = (screenPoint.y - cachedBounds.top) + 'px';
     routeProgress.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
 
-    /* Inclinación 2.5D según si viaja hacia la izquierda o derecha (ej. desvío a Vicuña) */
-    var dx = ahead.x - point.x;
-    var steer = dx >= 0 ? -22 : 22;
     var travel = goingForward ? progress : 1 + (phase - .5) * 2;
-    routeWheel.style.setProperty('--steer', steer + 'deg');
     routeWheel.style.setProperty('--roll', (travel * 1800) + 'deg');
 
-    /* Encuentra la parada más cercana al progreso actual */
     var activePin = 0;
     var minDiff = Infinity;
     stopProgress.forEach(function (sp, idx) {
@@ -450,9 +492,9 @@
   function routeTick(time) {
     var delta = routeLastTime ? Math.min(time - routeLastTime, 60) : 0;
     routeLastTime = time;
-    if (routePlaying && current === 3 && !document.hidden) routeElapsed += delta;
+    if (routePlaying && current === 4 && !document.hidden) routeElapsed += delta;
     renderRoute();
-    if (routePlaying && current === 3 && !document.hidden) routeFrame = window.requestAnimationFrame(routeTick);
+    if (routePlaying && current === 4 && !document.hidden) routeFrame = window.requestAnimationFrame(routeTick);
     else {
       routeFrame = null;
       routeLastTime = 0;
@@ -460,7 +502,7 @@
   }
 
   function startRouteLoop() {
-    if (routeFrame || !routePlaying || current !== 3 || document.hidden) return;
+    if (routeFrame || !routePlaying || current !== 4 || document.hidden) return;
     routeLastTime = 0;
     routeFrame = window.requestAnimationFrame(routeTick);
   }
@@ -483,7 +525,11 @@
   });
 
   window.addEventListener('resize', function () {
-    window.requestAnimationFrame(renderRoute);
+    window.requestAnimationFrame(function () {
+      cacheMapMetrics();
+      renderRoute();
+      if (current === 3) renderCatalog(0);
+    });
   }, { passive: true });
 
   reducedQuery.addEventListener('change', function (event) {
@@ -492,13 +538,81 @@
     updateRouteButton();
   });
 
-  /* Inicio directo sin pantalla de bloqueo */
+  /* Intro: el zorro sale del cargador y aterriza en su posición real */
+  var loader = $('#siteLoader');
+  var loaderMascot = $('#loaderMascot');
+  var introExiting = false;
+  var introCompleted = false;
+  var introFallback;
+
+  function completeIntro() {
+    if (introCompleted) return;
+    introCompleted = true;
+    window.clearTimeout(introFallback);
+    if (loader) loader.hidden = true;
+    document.body.classList.remove('is-loading', 'is-entering');
+    document.body.classList.add('is-loaded', 'is-ready');
+    queueBubble(mascotMessages[Math.max(0, current)][0], 550);
+  }
+
+  function beginIntroExit() {
+    if (introExiting || introCompleted) return;
+    introExiting = true;
+    if (!loader || !loaderMascot || reduced || typeof loaderMascot.animate !== 'function') {
+      completeIntro();
+      return;
+    }
+
+    var target = mascot.getBoundingClientRect();
+    var origin = loaderMascot.getBoundingClientRect();
+    if (!target.width || !origin.width) {
+      completeIntro();
+      return;
+    }
+
+    var scale = target.width / origin.width;
+    var dx = target.left + target.width / 2 - (origin.left + origin.width / 2);
+    var dy = target.top + target.height / 2 - (origin.top + origin.height / 2);
+    var loaderImage = $('img', loaderMascot);
+    loaderImage.style.animation = 'none';
+    document.body.classList.add('is-entering');
+    loader.classList.add('is-exiting');
+
+    var flight = loaderMascot.animate([
+      { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+      { transform: 'translate(' + (dx * .52) + 'px, ' + (dy * .52 - 34) + 'px) scale(' + ((1 + scale) / 2) + ') rotate(-5deg)', offset: .55 },
+      { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ') rotate(0deg)' }
+    ], { duration: 950, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' });
+    flight.onfinish = completeIntro;
+    flight.oncancel = completeIntro;
+    window.setTimeout(completeIntro, 1400);
+  }
+
+  function initIntro() {
+    if (!loader) {
+      completeIntro();
+      return;
+    }
+    var startedAt = Date.now();
+    var minimumTime = reduced ? 150 : 1450;
+    function scheduleExit() {
+      var remaining = Math.max(0, minimumTime - (Date.now() - startedAt));
+      window.setTimeout(beginIntroExit, remaining);
+    }
+    if (document.readyState === 'complete') scheduleExit();
+    else window.addEventListener('load', scheduleExit, { once: true });
+    introFallback = window.setTimeout(beginIntroExit, reduced ? 400 : 3000);
+  }
+
+  /* Inicio */
   var start = names.indexOf(location.hash.slice(1));
-  showCatalogModel(0, 1);
-  setTireStep(0, false);
+  renderCatalog(0);
   updateRouteButton();
   setScene(start > -1 ? start : 0);
   void document.body.offsetWidth;
-  document.body.classList.add('is-ready');
-  window.requestAnimationFrame(renderRoute);
+  window.requestAnimationFrame(function () {
+    cacheMapMetrics();
+    renderRoute();
+  });
+  initIntro();
 })();
