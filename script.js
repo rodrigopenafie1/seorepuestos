@@ -22,10 +22,10 @@
 
   var mascotMessages = [
     ['¡Hola! En SEO Repuestos te ayudamos a cotizar rápido.', 'Desde 2016 manteniendo tu flota en marcha.', 'Desliza verticalmente para explorar.'],
-    ['Mercedes-Benz, Volvo, Scania, Mobil, Frasle y más.', 'También contamos con Arriendo de Maquinaria.', 'Desliza las tarjetas para ver todas las líneas.'],
+    ['Mercedes-Benz, Volvo, Scania, Mobil, Frasle y más.', 'Stock inmediato y entrega en terreno.', 'Desliza las tarjetas para ver todas las líneas.'],
     ['Toca cualquier marca para cotizar directo por WhatsApp.', 'Tenemos 18 marcas de neumáticos disponibles.', 'Copartner y Maxwind son algunas de nuestras marcas destacadas.'],
     ['Filtra por carretera, tracción o industrial.', 'Usa las flechas para recorrer el catálogo.', '¿Otra medida? ¡Pregúntale a Sergio!'],
-    ['Presencia diaria en terreno en la III y IV Región.', 'De Huasco a Ovalle, pasando por Vicuña.', 'Toca cualquier ciudad para ver la ruta.'],
+    ['Llevamos neumáticos y repuestos a tu terreno o faena.', 'De Huasco a Ovalle, pasando por Vicuña.', 'Toca un pin para destacarlo en el mapa.'],
     ['Sergio Olmedo te responderá directamente.', 'Puedes copiar nuestro RUT con un toque.', '¡Un mensaje y tu flota vuelve a rodar!']
   ];
   var messageIndexes = [0, 0, 0, 0, 0, 0];
@@ -92,6 +92,17 @@
     targetCard.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
   }
 
+  var settleTimer = null;
+
+  function markSceneSettled(index) {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(function () {
+      if (current !== index) return;
+      var scene = scenes[index];
+      if (scene) scene.classList.add('is-shown');
+    }, 1900);
+  }
+
   function setScene(index, cardIndex) {
     current = index;
     document.body.dataset.s = index;
@@ -99,10 +110,16 @@
 
     scenes.forEach(function (scene, sceneIndex) {
       var active = sceneIndex === index;
+      scene.classList.remove('is-shown');
       scene.classList.toggle('on', active);
       scene.setAttribute('aria-hidden', String(!active));
       scene.inert = !active;
+      if (active) {
+        var inner = scene.querySelector('.scene-inner');
+        if (inner) inner.scrollTop = 0;
+      }
     });
+    markSceneSettled(index);
 
     dockButtons.forEach(function (button, buttonIndex) {
       if (buttonIndex === index) button.setAttribute('aria-current', 'page');
@@ -119,13 +136,6 @@
 
     queueBubble(mascotMessages[index][0], index === 0 ? 350 : 650);
 
-    if (index === 4) {
-      window.requestAnimationFrame(function () {
-        cacheMapMetrics();
-        renderRoute();
-        startRouteLoop();
-      });
-    }
   }
 
   function go(index, cardIndex) {
@@ -206,13 +216,11 @@
 
   /* Catálogo de neumáticos multipantalla con filtros */
   var allTireCards = $$('#tireShowcase .tire-card');
-  var filterButtons = $$('#catalogFilters button');
   var catalogDotsWrap = $('#catalogDots');
   var catalogCounter = $('#catalogCounter');
   var previousCatalog = $('#catalogPrev');
   var nextCatalog = $('#catalogNext');
   var showcase = $('#tireShowcase');
-  var activeFilter = 'all';
   var catalogPage = 0;
 
   function getPerPage() {
@@ -224,9 +232,7 @@
   }
 
   function getFilteredCards() {
-    return allTireCards.filter(function (card) {
-      return activeFilter === 'all' || card.dataset.cat === activeFilter;
-    });
+    return allTireCards;
   }
 
   function renderCatalog(direction) {
@@ -281,15 +287,6 @@
 
   previousCatalog.addEventListener('click', function () { moveCatalog(-1); });
   nextCatalog.addEventListener('click', function () { moveCatalog(1); });
-
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeFilter = btn.dataset.filter;
-      catalogPage = 0;
-      filterButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
-      renderCatalog(1);
-    });
-  });
 
   /* Gestos táctiles */
   var touchX = 0;
@@ -393,149 +390,70 @@
     }, { passive: true });
   }
 
-  /* Ruta optimizada */
-  var route = $('#rt');
-  var map = $('#coverageMap');
-  var mapStage = $('#mapStage');
-  var routeWheel = $('#routeWheel');
-  var routeProgress = $('#routeProgress');
-  var routeToggle = $('#routeToggle');
+  /* Cobertura: pines 3D con globo de ciudad */
   var currentStopName = $('#currentStopName');
   var mapPins = $$('.map-pin[data-stop]');
-  var cityButtons = $$('#cityButtons button[data-stop]');
-  var routeLength = route.getTotalLength();
-  var routePlaying = !reduced;
-  var routeElapsed = 0;
-  var routeFrame = null;
-  var routeLastTime = 0;
-  var routeDuration = 22000;
-  var cachedCTM = null;
-  var cachedBounds = null;
 
-  function cacheMapMetrics() {
-    if (!map || !mapStage) return;
-    cachedCTM = map.getScreenCTM();
-    cachedBounds = mapStage.getBoundingClientRect();
-  }
-
-  var stopProgress = mapPins.map(function (pin) {
-    var match = /translate\(([^,\s]+)[\s,]+([^)]+)\)/.exec(pin.getAttribute('transform'));
-    var tx = match ? parseFloat(match[1]) : 0;
-    var ty = match ? parseFloat(match[2]) : 0;
-    var bestLen = 0;
-    var bestDist = Infinity;
-    for (var l = 0; l <= routeLength; l += 6) {
-      var p = route.getPointAtLength(l);
-      var d = Math.hypot(p.x - tx, p.y - ty);
-      if (d < bestDist) {
-        bestDist = d;
-        bestLen = l;
-      }
-    }
-    return bestLen / routeLength;
-  });
-
-  function renderRoute() {
-    if (!route || current !== 4) return;
-    if (!cachedCTM || !cachedBounds) cacheMapMetrics();
-    if (!cachedCTM || !cachedBounds) return;
-
-    var phase = (routeElapsed % routeDuration) / routeDuration;
-    var goingForward = phase < .5;
-    var progress = goingForward ? phase * 2 : (1 - phase) * 2;
-    var dist = progress * routeLength;
-    var point = route.getPointAtLength(dist);
-
-    var svgPoint = map.createSVGPoint();
-    svgPoint.x = point.x;
-    svgPoint.y = point.y;
-    var screenPoint = svgPoint.matrixTransform(cachedCTM);
-
-    routeWheel.style.left = (screenPoint.x - cachedBounds.left) + 'px';
-    routeWheel.style.top = (screenPoint.y - cachedBounds.top) + 'px';
-    routeProgress.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-
-    var travel = goingForward ? progress : 1 + (phase - .5) * 2;
-    routeWheel.style.setProperty('--roll', (travel * 1800) + 'deg');
-
-    var activePin = 0;
-    var minDiff = Infinity;
-    stopProgress.forEach(function (sp, idx) {
-      var diff = Math.abs(sp - progress);
-      if (diff < minDiff) {
-        minDiff = diff;
-        activePin = idx;
+  function sizePinBalloons() {
+    mapPins.forEach(function (pin) {
+      var text = pin.querySelector('.balloon-text');
+      var bg = pin.querySelector('.balloon-bg');
+      var tail = pin.querySelector('.balloon-tail');
+      if (!text || !bg || !tail) return;
+      var width = Math.ceil(text.getBBox().width) + 28;
+      var place = pin.dataset.place || 'up';
+      bg.setAttribute('width', width);
+      bg.setAttribute('height', 32);
+      bg.setAttribute('rx', 10);
+      if (place === 'down') {
+        bg.setAttribute('x', -width / 2);
+        bg.setAttribute('y', 18);
+        tail.setAttribute('d', 'M-8 18 L0 5 L8 18Z');
+        text.setAttribute('x', 0);
+        text.setAttribute('y', 34);
+      } else if (place === 'left') {
+        bg.setAttribute('x', -(width + 34));
+        bg.setAttribute('y', -44);
+        tail.setAttribute('d', 'M-34 -36 L-20 -28 L-34 -20Z');
+        text.setAttribute('x', -(width / 2 + 34));
+        text.setAttribute('y', -28);
+      } else {
+        bg.setAttribute('x', -width / 2);
+        bg.setAttribute('y', -88);
+        tail.setAttribute('d', 'M-8 -56 L0 -43 L8 -56Z');
+        text.setAttribute('x', 0);
+        text.setAttribute('y', -72);
       }
     });
-
-    mapPins.forEach(function (pin, index) { pin.classList.toggle('active', index === activePin); });
-    cityButtons.forEach(function (btn, index) { btn.classList.toggle('active', index === activePin); });
-    if (currentStopName && mapPins[activePin]) {
-      currentStopName.textContent = mapPins[activePin].dataset.city || '';
-    }
   }
 
-  function jumpToStop(stopIndex) {
-    var targetProgress = stopProgress[stopIndex];
-    if (typeof targetProgress !== 'number') return;
-    routeElapsed = (targetProgress / 2) * routeDuration;
-    renderRoute();
+  function setActiveStop(index) {
+    if (!mapPins[index]) return;
+    mapPins.forEach(function (pin, i) { pin.classList.toggle('active', i === index); });
+    if (currentStopName) currentStopName.textContent = mapPins[index].dataset.city || '';
   }
 
-  cityButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () { jumpToStop(Number(btn.dataset.stop)); });
-  });
   mapPins.forEach(function (pin) {
-    pin.addEventListener('click', function () { jumpToStop(Number(pin.dataset.stop)); });
-  });
-
-  function routeTick(time) {
-    var delta = routeLastTime ? Math.min(time - routeLastTime, 60) : 0;
-    routeLastTime = time;
-    if (routePlaying && current === 4 && !document.hidden) routeElapsed += delta;
-    renderRoute();
-    if (routePlaying && current === 4 && !document.hidden) routeFrame = window.requestAnimationFrame(routeTick);
-    else {
-      routeFrame = null;
-      routeLastTime = 0;
-    }
-  }
-
-  function startRouteLoop() {
-    if (routeFrame || !routePlaying || current !== 4 || document.hidden) return;
-    routeLastTime = 0;
-    routeFrame = window.requestAnimationFrame(routeTick);
-  }
-
-  function updateRouteButton() {
-    routeToggle.setAttribute('aria-pressed', String(!routePlaying));
-    routeToggle.setAttribute('aria-label', routePlaying ? 'Pausar recorrido de la rueda' : 'Iniciar recorrido de la rueda');
-    $('use', routeToggle).setAttribute('href', routePlaying ? '#pause' : '#play');
-    $('span', routeToggle).textContent = routePlaying ? 'Pausar' : 'Recorrer';
-  }
-
-  routeToggle.addEventListener('click', function () {
-    routePlaying = !routePlaying;
-    updateRouteButton();
-    if (routePlaying) startRouteLoop();
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) startRouteLoop();
+    pin.setAttribute('tabindex', '0');
+    pin.setAttribute('role', 'button');
+    pin.setAttribute('aria-label', 'Destacar ' + (pin.dataset.city || 'ciudad'));
+    pin.addEventListener('click', function () { setActiveStop(Number(pin.dataset.stop)); });
+    pin.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setActiveStop(Number(pin.dataset.stop));
+      }
+    });
   });
 
   window.addEventListener('resize', function () {
     window.requestAnimationFrame(function () {
-      cacheMapMetrics();
-      renderRoute();
       if (current === 3) renderCatalog(0);
     });
   }, { passive: true });
 
   reducedQuery.addEventListener('change', function (event) {
     reduced = event.matches;
-    if (reduced) routePlaying = false;
-    updateRouteButton();
   });
 
   /* Intro: el zorro sale del cargador y aterriza en su posición real */
@@ -552,6 +470,7 @@
     if (loader) loader.hidden = true;
     document.body.classList.remove('is-loading', 'is-entering');
     document.body.classList.add('is-loaded', 'is-ready');
+    markSceneSettled(current);
     queueBubble(mascotMessages[Math.max(0, current)][0], 550);
   }
 
@@ -602,17 +521,17 @@
     if (document.readyState === 'complete') scheduleExit();
     else window.addEventListener('load', scheduleExit, { once: true });
     introFallback = window.setTimeout(beginIntroExit, reduced ? 400 : 3000);
+    /* Si la intro se queda pegada, nunca dejamos la página cubierta */
+    window.setTimeout(completeIntro, reduced ? 800 : 4200);
   }
 
   /* Inicio */
   var start = names.indexOf(location.hash.slice(1));
   renderCatalog(0);
-  updateRouteButton();
+  setActiveStop(5);
   setScene(start > -1 ? start : 0);
+  sizePinBalloons();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePinBalloons);
   void document.body.offsetWidth;
-  window.requestAnimationFrame(function () {
-    cacheMapMetrics();
-    renderRoute();
-  });
   initIntro();
 })();

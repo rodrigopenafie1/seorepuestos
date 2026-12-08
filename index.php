@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SEO REPUESTOS SPA · Repuestos y Neumáticos en el Norte Chico</title>
-  <meta name="description" content="SEO REPUESTOS SPA: Repuestos para camiones, buses, vehículos livianos y maquinaria pesada en la III y IV Región. Presencia diaria en terreno desde marzo de 2016.">
+  <title>SEO REPUESTOS SPA · Neumáticos y repuestos a terreno en Atacama y Coquimbo</title>
+  <meta name="description" content="Neumáticos, lubricantes, filtros, frenos y repuestos para camiones y buses en la III y IV Región. Stock inmediato y entrega en terreno desde marzo de 2016.">
   <meta name="theme-color" content="#141416">
 
   <!-- Open Graph para compartir en WhatsApp y redes -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.seorepuestos.cl/">
   <meta property="og:title" content="SEO REPUESTOS SPA · Tu flota siempre en marcha">
-  <meta property="og:description" content="Neumáticos, lubricantes, filtros, frenos, repuestos y arriendo de maquinaria en Atacama y Coquimbo. Presencia diaria en terreno desde 2016.">
+  <meta property="og:description" content="Neumáticos, lubricantes, filtros, frenos y repuestos en Atacama y Coquimbo. Stock inmediato y entrega en terreno desde marzo de 2016.">
   <meta property="og:image" content="https://www.seorepuestos.cl/img/logo_seo_header.webp">
 
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -79,17 +79,48 @@
       <div class="scene-inner hero-inner">
         <div class="hero-cover">
           <div class="hero-wheel-bg" aria-hidden="true">
-            <svg viewBox="0 0 200 200" focusable="false">
-              <circle cx="100" cy="100" r="98" fill="none" stroke="#ffd400" stroke-width="1.4"/>
-              <circle cx="100" cy="100" r="87" fill="none" stroke="#3b3b40" stroke-width="15" stroke-dasharray="9 6"/>
-              <circle cx="100" cy="100" r="71" fill="none" stroke="#2a2a2f" stroke-width="2"/>
-              <circle cx="100" cy="100" r="49" fill="none" stroke="#ffd400" stroke-width="2.4"/>
-              <circle cx="100" cy="100" r="13" fill="none" stroke="#ffd400" stroke-width="2"/>
-              <g fill="#ffd400">
-                <circle cx="124" cy="100" r="3.6"/><circle cx="107.4" cy="122.8" r="3.6"/>
-                <circle cx="80.6" cy="114.1" r="3.6"/><circle cx="80.6" cy="85.9" r="3.6"/>
-                <circle cx="107.4" cy="77.2" r="3.6"/>
+            <svg viewBox="0 0 240 240" focusable="false">
+              <defs>
+                <radialGradient id="hwTire" cx="37%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#404049"/>
+                  <stop offset=".55" stop-color="#28282f"/>
+                  <stop offset="1" stop-color="#151519"/>
+                </radialGradient>
+              </defs>
+              <!-- Cubierta y banda de rodadura -->
+              <circle cx="120" cy="120" r="118" fill="url(#hwTire)"/>
+              <circle cx="120" cy="120" r="117" fill="none" stroke="#51515b" stroke-width="1.6"/>
+              <circle cx="120" cy="120" r="109" fill="none" stroke="#34343c" stroke-width="17"/>
+              <circle cx="120" cy="120" r="109" fill="none" stroke="#0f0f12" stroke-width="17" stroke-dasharray="6 9"/>
+              <circle cx="120" cy="120" r="99" fill="none" stroke="#0d0d10" stroke-width="2.6"/>
+              <circle cx="120" cy="120" r="96" fill="none" stroke="#3c3c45" stroke-width="1.6"/>
+              <!-- Llanta -->
+              <circle cx="120" cy="120" r="83" fill="#1b1b20"/>
+              <circle cx="120" cy="120" r="81" fill="none" stroke="#cdb000" stroke-width="3.4"/>
+              <circle cx="120" cy="120" r="75" fill="none" stroke="#30303a" stroke-width="1.8"/>
+              <g stroke="#3b3b45" stroke-width="7" stroke-linecap="round">
+                <line x1="120" y1="96" x2="120" y2="48"/>
+                <line x1="120" y1="96" x2="120" y2="48" transform="rotate(72 120 120)"/>
+                <line x1="120" y1="96" x2="120" y2="48" transform="rotate(144 120 120)"/>
+                <line x1="120" y1="96" x2="120" y2="48" transform="rotate(216 120 120)"/>
+                <line x1="120" y1="96" x2="120" y2="48" transform="rotate(288 120 120)"/>
               </g>
+              <!-- Buje y tuercas -->
+              <circle cx="120" cy="120" r="27" fill="#22222a" stroke="#41414c" stroke-width="2"/>
+              <circle cx="120" cy="120" r="19" fill="#191920" stroke="#cdb000" stroke-width="2.6"/>
+              <g fill="#cdb000">
+                <circle cx="154" cy="120" r="3.6"/>
+                <circle cx="147.5" cy="140" r="3.6"/>
+                <circle cx="130.5" cy="152.3" r="3.6"/>
+                <circle cx="109.5" cy="152.3" r="3.6"/>
+                <circle cx="92.5" cy="140" r="3.6"/>
+                <circle cx="86" cy="120" r="3.6"/>
+                <circle cx="92.5" cy="100" r="3.6"/>
+                <circle cx="109.5" cy="87.7" r="3.6"/>
+                <circle cx="130.5" cy="87.7" r="3.6"/>
+                <circle cx="147.5" cy="100" r="3.6"/>
+              </g>
+              <circle cx="120" cy="120" r="6" fill="#cdb000"/>
             </svg>
           </div>
 
@@ -102,7 +133,7 @@
             <span class="hero-years">Años de<br><em>experiencia</em></span>
           </h1>
 
-          <p class="hero-sub st" style="--d:4">Neumáticos, repuestos y lubricantes con <strong>stock inmediato</strong> para camiones, buses y maquinaria.</p>
+          <p class="hero-sub st" style="--d:4">Respuesta rápida a tus requerimientos: neumáticos, repuestos y lubricantes con <strong>stock inmediato</strong> y <strong>entrega en terreno</strong>.</p>
 
           <div class="hero-meta st" style="--d:5">
             <a class="btn y big hero-contact" href="https://wa.me/56992550408?text=Hola%20Sergio%2C%20quisiera%20contactar%20con%20SEO%20Repuestos%20SPA" target="_blank" rel="noopener">
@@ -124,51 +155,46 @@
     <!-- 1 PRODUCTOS -->
     <section class="scene scene-products" data-name="productos" aria-labelledby="products-title" aria-hidden="true">
       <div class="scene-inner">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow st" style="--d:1">Soluciones integrales para tu flota</div>
-            <h2 class="t split" id="products-title">Repuestos, filtros y maquinaria</h2>
-          </div>
-          <p class="sub st" style="--d:3">Respaldo técnico en líneas pesadas, vehículos livianos y consumibles de primera calidad.</p>
-        </div>
-        <div class="cards" id="cards" data-no-swipe tabindex="0" role="region" aria-label="Categorías de productos, desliza para ver todas">
-          <article class="card st" data-card-idx="0" style="--d:4">
-            <div class="card-top"><span class="card-number">01</span><span class="card-icon"><svg><use href="#tire-icon"/></svg></span></div>
-            <div><p class="card-kicker">Autos · buses · minería · grúas</p><h3>Neumáticos<br>y cámaras</h3><p>Amplio stock para carga, pasajeros, agrícola y movimiento de tierra.</p></div>
-            <div class="card-bottom"><span>Copartner · Maxwind · Bridgestone</span><button class="round-link" type="button" data-go="3" aria-label="Ver catálogo de neumáticos"><svg><use href="#arrow"/></svg></button></div>
-          </article>
-          <article class="card st" data-card-idx="1" style="--d:5">
-            <div class="card-top"><span class="card-number">02</span><span class="card-icon"><svg><use href="#drop"/></svg></span></div>
-            <div><p class="card-kicker">Alto rendimiento</p><h3>Lubricantes</h3><p>Línea completa de aceites para motor, transmisión y sistemas hidráulicos.</p></div>
-            <div class="card-bottom"><span>Mobil · Esso</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20lubricantes" target="_blank" rel="noopener" aria-label="Cotizar lubricantes"><svg><use href="#arrow"/></svg></a></div>
-          </article>
-          <article class="card st" data-card-idx="2" style="--d:6">
-            <div class="card-top"><span class="card-number">03</span><span class="card-icon"><svg><use href="#wrench"/></svg></span></div>
-            <div><p class="card-kicker">Línea pesada</p><h3>Repuestos</h3><p>Componentes clave para transporte de pasajeros y carga de trabajo pesado.</p></div>
-            <div class="card-bottom"><span>Mercedes-Benz · Volvo · Scania</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20repuestos%20pesados" target="_blank" rel="noopener" aria-label="Cotizar repuestos"><svg><use href="#arrow"/></svg></a></div>
-          </article>
-          <article class="card st" data-card-idx="3" style="--d:7">
-            <div class="card-top"><span class="card-number">04</span><span class="card-icon"><svg><use href="#filter"/></svg></span></div>
-            <div><p class="card-kicker">Filtros multimarca</p><h3>Filtros</h3><p>Filtración completa de aire, aceite y combustible para todo tipo de vehículos.</p></div>
-            <div class="card-bottom"><span>Tecfil · Fleetguard · Donaldson</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20filtros" target="_blank" rel="noopener" aria-label="Cotizar filtros"><svg><use href="#arrow"/></svg></a></div>
-          </article>
-          <article class="card st" data-card-idx="4" style="--d:8">
-            <div class="card-top"><span class="card-number">05</span><span class="card-icon"><svg><use href="#brake"/></svg></span></div>
-            <div><p class="card-kicker">Pastillas y balatas</p><h3>Frenos</h3><p>Frenado seguro y duradero con origen Brasil para flotas exigentes.</p></div>
-            <div class="card-bottom"><span>Frasle · Cobreq (Brasil)</span><a class="round-link" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20pastillas%20y%20balatas" target="_blank" rel="noopener" aria-label="Cotizar frenos"><svg><use href="#arrow"/></svg></a></div>
-          </article>
+        <div class="products-head st" style="--d:1">
+          <h2 class="t split products-title" id="products-title">Repuestos, filtros y frenos</h2>
+          <p class="products-lead">Contamos con repuestos para marcas como <b>Mercedes Benz</b>, <b>Volvo</b> y <b>Scania</b>, filtros para todo tipo de vehículos en las marcas <b>Tecfil</b> – <b>Fleetguard</b> entre otras. Disponemos también de toda la línea de pastillas y balatas marca <b>Frasle</b> y <b>Cobreq</b> (Brasil).</p>
         </div>
 
-        <div class="machinery-bar st" style="--d:9">
-          <div>
-            <b>Arriendo de Maquinaria</b>
-            <span>Equipos disponibles para faenas en la III y IV Región.</span>
-          </div>
-          <a class="machinery-btn" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20consultar%20por%20Arriendo%20de%20Maquinaria" target="_blank" rel="noopener">
-            Consultar <svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
+        <div class="product-types st" style="--d:2" data-no-swipe aria-label="Tipos de productos">
+          <button type="button" class="product-type" data-go="3" title="Neumáticos" aria-label="Neumáticos"><svg aria-hidden="true"><use href="#tire-icon"/></svg></button>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20lubricantes" target="_blank" rel="noopener" title="Lubricantes" aria-label="Lubricantes"><svg aria-hidden="true"><use href="#drop"/></svg></a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20repuestos%20pesados" target="_blank" rel="noopener" title="Repuestos" aria-label="Repuestos"><svg aria-hidden="true"><use href="#wrench"/></svg></a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20filtros" target="_blank" rel="noopener" title="Filtros" aria-label="Filtros"><svg aria-hidden="true"><use href="#filter"/></svg></a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20pastillas%20y%20balatas" target="_blank" rel="noopener" title="Frenos" aria-label="Frenos"><svg aria-hidden="true"><use href="#brake"/></svg></a>
         </div>
-        <div class="swipe-note st" style="--d:10"><span></span>Desliza las tarjetas para explorar</div>
+
+        <div class="rf-grid st" style="--d:3">
+          <article class="rf-card">
+            <div class="rf-head">
+              <span class="rf-badge">Filtración Total</span>
+              <h3>Seguridad</h3>
+              <p>Sistemas de aire, aceite, combustible y refrigerante de alto flujo para protección de motor.</p>
+              <div class="rf-tags"><span>Tecfil</span><span>Fleetguard</span><span>Donaldson</span></div>
+            </div>
+            <div class="rf-shots">
+              <img src="img/fotos_seo/filtro_tecfil.jpg" alt="Filtros Tecfil para vehículos" loading="lazy">
+              <img src="img/fotos_seo/filtro_fleetguard.jpg" alt="Filtros Fleetguard" loading="lazy">
+            </div>
+          </article>
+
+          <article class="rf-card">
+            <div class="rf-head">
+              <span class="rf-badge">Seguridad y Fricción</span>
+              <h3>Pastillas y Balatas</h3>
+              <p>Pastillas y balatas de máxima resistencia térmica y agarre seguro para servicio pesado.</p>
+              <div class="rf-tags"><span>Frasle</span><span>Cobreq (Brasil)</span></div>
+            </div>
+            <div class="rf-shots">
+              <img src="img/fotos_seo/balata_frasle.jpg" alt="Pastillas y balatas Frasle" loading="lazy">
+              <img src="img/fotos_seo/balata_cobreq.jpg" alt="Pastillas y balatas Cobreq" loading="lazy">
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -180,7 +206,6 @@
             <div class="eyebrow st" style="--d:1"><span class="live-dot"></span>Neumáticos · 18 marcas disponibles</div>
             <h2 class="t st" style="--d:2" id="brands-title">Marcas que trabajamos</h2>
           </div>
-          <p class="sub st" style="--d:3">Toca una marca para cotizar directo por WhatsApp.</p>
         </div>
 
         <div class="brands-content">
@@ -214,20 +239,6 @@
               </div>
             </div>
 
-            <!-- Marcas adicionales clicables para cotizar -->
-            <div class="extra-brands" data-no-swipe aria-label="Otras marcas disponibles para cotizar">
-              <a class="extra-brand featured" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20COPARTNER" target="_blank" rel="noopener">COPARTNER ★</a>
-              <a class="extra-brand featured" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20MAXWIND" target="_blank" rel="noopener">MAXWIND ★</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20HAIDA" target="_blank" rel="noopener">HAIDA</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20TOTAL%20TRUST" target="_blank" rel="noopener">TOTAL TRUST</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20MICHELIN" target="_blank" rel="noopener">MICHELIN</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20WESTLAKE" target="_blank" rel="noopener">WESTLAKE</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20AEOLUS" target="_blank" rel="noopener">AEOLUS</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20SAMSON" target="_blank" rel="noopener">SAMSON</a>
-              <a class="extra-brand" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20MARCHER" target="_blank" rel="noopener">MARCHER</a>
-            </div>
-
-            <button class="step-next" type="button" data-go="3"><span><b>Ver catálogo en stock</b><small>Fotos reales, medidas y filtros por aplicación</small></span><svg><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
@@ -237,21 +248,12 @@
       <div class="scene-inner tires-inner">
         <div class="section-head tires-head">
           <div>
-            <div class="eyebrow st" style="--d:1"><span class="live-dot"></span>Stock disponible · 08 modelos destacados</div>
-            <h2 class="t st" style="--d:2" id="tires-title">Catálogo de neumáticos</h2>
+            <h2 class="t st" style="--d:1" id="tires-title">Catálogo de neumáticos</h2>
           </div>
-          <button class="brands-shortcut st" style="--d:3" type="button" data-go="2"><svg aria-hidden="true"><use href="#award"/></svg><span>Ver las 18 marcas</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
 
         <div class="tire-steps" id="tireSteps">
           <div id="catalogStep" class="catalog-step active" aria-label="Catálogo de neumáticos">
-            <div class="catalog-filters" id="catalogFilters" role="group" aria-label="Filtrar neumáticos por uso">
-              <button type="button" class="active" data-filter="all">Todos <span>8</span></button>
-              <button type="button" data-filter="carretera">Carretera <span>4</span></button>
-              <button type="button" data-filter="traccion">Tracción <span>3</span></button>
-              <button type="button" data-filter="industrial">Industrial <span>1</span></button>
-            </div>
-
             <div class="tire-showcase" id="tireShowcase" data-no-swipe tabindex="0" role="region" aria-label="Catálogo de neumáticos">
               <a class="tire-card" data-cat="carretera" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20SUPERMEALLIR%20SM994%20295%2F80R22.5" target="_blank" rel="noopener">
                 <figure><img src="img/catalogo/carretera.webp" alt="Neumático de carretera visto de frente" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">01</span></figure>
@@ -303,70 +305,100 @@
       <div class="scene-inner coverage-layout">
         <div class="coverage-copy">
           <div class="eyebrow st" style="--d:1">Atacama + Coquimbo</div>
-          <h2 class="t split" id="coverage-title">Presencia diaria en terreno</h2>
+          <h2 class="t split" id="coverage-title">Llevamos neumáticos y repuestos a terreno</h2>
           <h3 class="coverage-route st" style="--d:2">De Huasco a Ovalle<span></span></h3>
-          <p class="sub st" style="--d:3">Visitamos empresas y transportistas en toda la III y IV Región. Llevamos lo que necesitas directo a tu faena o ruta.</p>
-          <div class="region-badges st" style="--d:4"><span><b>III</b> Región de Atacama</span><span><b>IV</b> Región de Coquimbo</span></div>
-          <div class="cities st" id="cityButtons" style="--d:5" role="group" aria-label="Ciudades de cobertura">
-            <button type="button" data-stop="0">Huasco</button>
-            <button type="button" data-stop="1">Freirina</button>
-            <button type="button" data-stop="2">Vallenar</button>
-            <button type="button" data-stop="3">La Serena</button>
-            <button type="button" data-stop="4">Vicuña</button>
-            <button type="button" data-stop="5" class="main-city">Coquimbo ★</button>
-            <button type="button" data-stop="6">Ovalle</button>
-          </div>
-          <div class="coverage-note st" style="--d:6"><svg><use href="#route-icon"/></svg><span><b>Atención en terreno</b>Consulta disponibilidad para tu ubicación y alrededores.</span></div>
+          <p class="sub st" style="--d:3">Lo que mejor hacemos es llegar hasta donde estés: llevamos neumáticos, lubricantes y repuestos a tu empresa, faena o ruta, con stock inmediato.</p>
+          <div class="region-badges st" style="--d:5"><span><b>III</b> Región de Atacama</span><span><b>IV</b> Región de Coquimbo</span></div>
         </div>
 
         <div class="map-card st" style="--d:3">
           <div class="map-topline">
-            <span><i></i> Ruta SEO · <strong id="currentStopName">Huasco</strong></span>
-            <button id="routeToggle" type="button" aria-label="Pausar recorrido de la rueda" aria-pressed="false"><svg><use href="#pause"/></svg><span>Pausar</span></button>
+            <span><i></i> Cobertura SEO · <strong id="currentStopName">Coquimbo</strong></span>
           </div>
           <div class="map-viewport">
             <img class="real-map" src="img/mapa-regiones.webp" alt="" width="800" height="900">
             <div class="map-stage" id="mapStage">
               <svg class="map" id="coverageMap" viewBox="0 0 800 900" role="img" aria-labelledby="map-title map-desc">
                 <title id="map-title">Mapa real de cobertura entre Atacama y Coquimbo</title>
-                <desc id="map-desc">Una rueda recorre la ruta desde Huasco hasta Ovalle, pasando por Freirina, Vallenar, La Serena, Vicuña y Coquimbo.</desc>
+                <desc id="map-desc">Pines de cobertura en Huasco, Freirina, Vallenar, La Serena, Vicuña, Coquimbo y Ovalle.</desc>
                 <defs>
-                  <filter id="pinShadow" x="-100%" y="-100%" width="300%" height="300%">
-                    <feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".28"/>
-                  </filter>
+                  <linearGradient id="pinFace" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe873"/>
+                    <stop offset=".45" stop-color="#ffd400"/>
+                    <stop offset="1" stop-color="#e2a900"/>
+                  </linearGradient>
+                  <filter id="pinBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.8"/></filter>
+                  <filter id="pinDrop" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-opacity=".28"/></filter>
+                  <filter id="balloonDrop" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-opacity=".2"/></filter>
                 </defs>
-                <path class="route-shadow" d="M272 158.6 C285 162 296 165 307.1 169.4 S366 179 385.5 186.1 C374 285 342 400 264.4 512.2 Q330 508 397.1 543.6 Q320 545 241.8 524.5 C248 580 267 628 277.1 682.9"/>
-                <path id="rt" class="route" d="M272 158.6 C285 162 296 165 307.1 169.4 S366 179 385.5 186.1 C374 285 342 400 264.4 512.2 Q330 508 397.1 543.6 Q320 545 241.8 524.5 C248 580 267 628 277.1 682.9"/>
-                <g class="map-pin" data-stop="0" data-city="Huasco" transform="translate(272 158.6)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-19" y="-16" text-anchor="end">Huasco</text></g>
-                <g class="map-pin" data-stop="1" data-city="Freirina" transform="translate(307.1 169.4)"><circle class="pulse" r="18"/><circle class="pin" r="10"/><text x="-20" y="32" text-anchor="end">Freirina</text></g>
-                <g class="map-pin" data-stop="2" data-city="Vallenar" transform="translate(385.5 186.1)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="22" y="32">Vallenar</text></g>
-                <g class="map-pin" data-stop="3" data-city="La Serena" transform="translate(264.4 512.2)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="-20" y="-14" text-anchor="end">La Serena</text></g>
-                <g class="map-pin" data-stop="4" data-city="Vicuña" transform="translate(397.1 543.6)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="19" y="5">Vicuña</text></g>
-                <g class="map-pin main" data-stop="5" data-city="Coquimbo" transform="translate(241.8 524.5)"><circle class="pulse" r="21"/><circle class="pin" r="14"/><text x="-21" y="34" text-anchor="end">Coquimbo ★</text></g>
-                <g class="map-pin" data-stop="6" data-city="Ovalle" transform="translate(277.1 682.9)"><circle class="pulse" r="18"/><circle class="pin" r="11"/><text x="20" y="28">Ovalle</text></g>
+                <g class="map-pin" data-stop="0" data-city="Huasco" data-place="up" transform="translate(272 158.6)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Huasco</text></g>
+                </g>
+                <g class="map-pin" data-stop="1" data-city="Freirina" data-place="down" transform="translate(307.1 169.4)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 18 L0 5 L8 18Z"/><rect class="balloon-bg" x="-50" y="18" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="34" text-anchor="middle" dominant-baseline="middle">Freirina</text></g>
+                </g>
+                <g class="map-pin" data-stop="2" data-city="Vallenar" data-place="up" transform="translate(385.5 186.1)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Vallenar</text></g>
+                </g>
+                <g class="map-pin" data-stop="3" data-city="La Serena" data-place="up" transform="translate(292 470)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">La Serena</text></g>
+                </g>
+                <g class="map-pin" data-stop="4" data-city="Vicuña" data-place="up" transform="translate(397.1 543.6)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Vicuña</text></g>
+                </g>
+                <g class="map-pin main" data-stop="5" data-city="Coquimbo" data-place="left" transform="translate(241.8 524.5)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="14" ry="4.5"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-34 -36 L-20 -28 L-34 -20Z"/><rect class="balloon-bg" x="-134" y="-44" width="100" height="32" rx="10"/><text class="balloon-text" x="-84" y="-28" text-anchor="middle" dominant-baseline="middle">Coquimbo</text></g>
+                </g>
+                <g class="map-pin" data-stop="6" data-city="Ovalle" data-place="up" transform="translate(277.1 682.9)">
+                  <ellipse class="pin-shadow" cx="0" cy="2" rx="12" ry="4"/>
+                  <g class="pin-shape">
+                    <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
+                    <ellipse class="pin-gloss" cx="-5" cy="-31" rx="5.5" ry="3.5" transform="rotate(-25 -5 -31)"/>
+                    <circle class="pin-core" cx="0" cy="-25" r="6.4"/>
+                  </g>
+                  <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Ovalle</text></g>
+                </g>
               </svg>
 
-              <div class="route-wheel" id="routeWheel" aria-hidden="true">
-                <div class="wheel-ground-shadow"></div>
-                <div class="wheel-suspension">
-                  <svg class="wheel-svg" viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="29" fill="#141414" stroke="#000" stroke-width="2"/>
-                    <circle cx="32" cy="32" r="26" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-dasharray="5 3"/>
-                    <circle cx="32" cy="32" r="20" fill="#1e1e1e" stroke="#383838" stroke-width="1.5"/>
-                    <circle cx="32" cy="32" r="14" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
-                    <circle cx="32" cy="32" r="11" fill="#f5f5f5"/>
-                    <g stroke="#222" stroke-width="2.6" stroke-linecap="round">
-                      <line x1="32" y1="21" x2="32" y2="43"/>
-                      <line x1="22.5" y1="26.5" x2="41.5" y2="37.5"/>
-                      <line x1="41.5" y1="26.5" x2="22.5" y2="37.5"/>
-                    </g>
-                    <circle cx="32" cy="32" r="5" fill="#ffd400" stroke="#111" stroke-width="1.8"/>
-                  </svg>
-                </div>
-              </div>
             </div>
           </div>
-          <div class="map-bottom"><div class="route-progress"><span>Huasco</span><div><i id="routeProgress"></i></div><span>Ovalle</span></div><a class="map-credit" href="https://www.bcn.cl/siit/mapas_vectoriales/index_html/" target="_blank" rel="noopener">Cartografía: BCN · Chile</a></div>
+          <div class="map-bottom"><span class="map-hint">Toca un pin para destacarlo</span><a class="map-credit" href="https://www.bcn.cl/siit/mapas_vectoriales/index_html/" target="_blank" rel="noopener">Cartografía: BCN · Chile</a></div>
         </div>
       </div>
     </section>
