@@ -209,36 +209,35 @@
         </div>
 
         <div class="brands-content">
-            <div class="brands-marquee" data-no-swipe aria-label="Marcas disponibles, haz clic en cualquiera para cotizar">
-              <div class="marquee-row">
-                <div class="marquee-track">
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="Armour" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="BKT" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="Bridgestone" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="Firestone" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="Goodride" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="" width="300" height="120"></a>
-                </div>
-              </div>
-
-              <div class="marquee-row reverse">
-                <div class="marquee-track">
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="Goodyear" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="Kumho Tires" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="Pirelli" width="300" height="120"></a>
-                  <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="Triangle" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="" width="300" height="120"></a>
-                  <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="" width="300" height="120"></a>
-                </div>
+          <div class="brands-marquee" data-no-swipe aria-label="Marcas disponibles, haz clic en cualquiera para cotizar">
+            <div class="marquee-row">
+              <div class="marquee-track">
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="Armour" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="BKT" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="Bridgestone" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="Firestone" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="Goodride" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="" width="300" height="120"></a>
               </div>
             </div>
 
+            <div class="marquee-row reverse">
+              <div class="marquee-track">
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="Goodyear" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="Kumho Tires" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="Pirelli" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="Triangle" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="" width="300" height="120"></a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -395,7 +394,6 @@
                   <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Ovalle</text></g>
                 </g>
               </svg>
-
             </div>
           </div>
           <div class="map-bottom"><span class="map-hint">Toca un pin para destacarlo</span><a class="map-credit" href="https://www.bcn.cl/siit/mapas_vectoriales/index_html/" target="_blank" rel="noopener">Cartografía: BCN · Chile</a></div>

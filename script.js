@@ -81,8 +81,8 @@
   }
 
   function updateTheme(index) {
-    var dark = index === 2 || index === 3 || index === 5;
-    themeMeta.setAttribute('content', dark ? '#111111' : (index === 1 ? '#ffffff' : '#ffd400'));
+    var colors = ['#111114', '#f7f7f5', '#0f0f12', '#0f0f12', '#ffd400', '#0f0f12'];
+    if (themeMeta) themeMeta.setAttribute('content', colors[index] || '#0f0f12');
   }
 
   function scrollToProductCard(cardIndex) {
@@ -135,7 +135,6 @@
     }
 
     queueBubble(mascotMessages[index][0], index === 0 ? 350 : 650);
-
   }
 
   function go(index, cardIndex) {
@@ -214,7 +213,7 @@
     });
   });
 
-  /* Catálogo de neumáticos multipantalla con filtros */
+  /* Catálogo de neumáticos multipantalla */
   var allTireCards = $$('#tireShowcase .tire-card');
   var catalogDotsWrap = $('#catalogDots');
   var catalogCounter = $('#catalogCounter');
@@ -521,7 +520,6 @@
     if (document.readyState === 'complete') scheduleExit();
     else window.addEventListener('load', scheduleExit, { once: true });
     introFallback = window.setTimeout(beginIntroExit, reduced ? 400 : 3000);
-    /* Si la intro se queda pegada, nunca dejamos la página cubierta */
     window.setTimeout(completeIntro, reduced ? 800 : 4200);
   }
 
