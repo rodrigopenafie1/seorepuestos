@@ -45,6 +45,47 @@
       <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
       <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
       <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="scene-wheel" viewBox="0 0 240 240">
+        <defs>
+          <radialGradient id="wsTire" cx="37%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#404049"/>
+            <stop offset=".55" stop-color="#28282f"/>
+            <stop offset="1" stop-color="#151519"/>
+          </radialGradient>
+        </defs>
+        <circle cx="120" cy="120" r="118" fill="url(#wsTire)"/>
+        <circle cx="120" cy="120" r="117" fill="none" stroke="#51515b" stroke-width="1.6"/>
+        <circle cx="120" cy="120" r="109" fill="none" stroke="#34343c" stroke-width="17"/>
+        <circle cx="120" cy="120" r="109" fill="none" stroke="#0f0f12" stroke-width="17" stroke-dasharray="6 9"/>
+        <circle cx="120" cy="120" r="99" fill="none" stroke="#0d0d10" stroke-width="2.6"/>
+        <circle cx="120" cy="120" r="96" fill="none" stroke="#3c3c45" stroke-width="1.6"/>
+        <circle cx="120" cy="120" r="83" fill="#1b1b20"/>
+        <circle cx="120" cy="120" r="81" fill="none" stroke="#cdb000" stroke-width="3.4"/>
+        <circle cx="120" cy="120" r="75" fill="none" stroke="#30303a" stroke-width="1.8"/>
+        <g stroke="#3b3b45" stroke-width="7" stroke-linecap="round">
+          <line x1="120" y1="96" x2="120" y2="48"/>
+          <line x1="120" y1="96" x2="120" y2="48" transform="rotate(72 120 120)"/>
+          <line x1="120" y1="96" x2="120" y2="48" transform="rotate(144 120 120)"/>
+          <line x1="120" y1="96" x2="120" y2="48" transform="rotate(216 120 120)"/>
+          <line x1="120" y1="96" x2="120" y2="48" transform="rotate(288 120 120)"/>
+        </g>
+        <circle cx="120" cy="120" r="27" fill="#22222a" stroke="#41414c" stroke-width="2"/>
+        <circle cx="120" cy="120" r="19" fill="#191920" stroke="#cdb000" stroke-width="2.6"/>
+        <g fill="#cdb000">
+          <circle cx="154" cy="120" r="3.6"/>
+          <circle cx="147.5" cy="140" r="3.6"/>
+          <circle cx="130.5" cy="152.3" r="3.6"/>
+          <circle cx="109.5" cy="152.3" r="3.6"/>
+          <circle cx="92.5" cy="140" r="3.6"/>
+          <circle cx="86" cy="120" r="3.6"/>
+          <circle cx="92.5" cy="100" r="3.6"/>
+          <circle cx="109.5" cy="87.7" r="3.6"/>
+          <circle cx="130.5" cy="87.7" r="3.6"/>
+          <circle cx="147.5" cy="100" r="3.6"/>
+        </g>
+        <circle cx="120" cy="120" r="6" fill="#cdb000"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -139,7 +180,7 @@
             <a class="btn y big hero-contact" href="https://wa.me/56992550408?text=Hola%20Sergio%2C%20quisiera%20contactar%20con%20SEO%20Repuestos%20SPA" target="_blank" rel="noopener">
               <svg aria-hidden="true"><use href="#wa"/></svg><span>Contacto</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
             </a>
-            <span class="hero-pill"><b>18</b> marcas · III y IV Región</span>
+            <span class="hero-pill"><b>III + IV</b> Región</span>
           </div>
 
           <div class="hero-photos st" style="--d:6" aria-hidden="true">
@@ -154,62 +195,44 @@
 
     <!-- 1 PRODUCTOS -->
     <section class="scene scene-products" data-name="productos" aria-labelledby="products-title" aria-hidden="true">
-      <div class="scene-inner">
+      <div class="tab-wheel wheel-products" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="scene-inner products-inner">
         <div class="products-head st" style="--d:1">
           <h2 class="t split products-title" id="products-title">Repuestos, filtros y frenos</h2>
-          <p class="products-lead">Contamos con repuestos para marcas como <b>Mercedes Benz</b>, <b>Volvo</b> y <b>Scania</b>, filtros para todo tipo de vehículos en las marcas <b>Tecfil</b> – <b>Fleetguard</b> entre otras. Disponemos también de toda la línea de pastillas y balatas marca <b>Frasle</b> y <b>Cobreq</b> (Brasil).</p>
         </div>
 
         <div class="product-types st" style="--d:2" data-no-swipe aria-label="Tipos de productos">
-          <button type="button" class="product-type" data-go="3" title="Neumáticos" aria-label="Neumáticos"><svg aria-hidden="true"><use href="#tire-icon"/></svg></button>
-          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20lubricantes" target="_blank" rel="noopener" title="Lubricantes" aria-label="Lubricantes"><svg aria-hidden="true"><use href="#drop"/></svg></a>
-          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20repuestos%20pesados" target="_blank" rel="noopener" title="Repuestos" aria-label="Repuestos"><svg aria-hidden="true"><use href="#wrench"/></svg></a>
-          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20filtros" target="_blank" rel="noopener" title="Filtros" aria-label="Filtros"><svg aria-hidden="true"><use href="#filter"/></svg></a>
-          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20pastillas%20y%20balatas" target="_blank" rel="noopener" title="Frenos" aria-label="Frenos"><svg aria-hidden="true"><use href="#brake"/></svg></a>
+          <button type="button" class="product-type is-featured" data-go="3" title="Neumáticos">
+            <span class="pt-icon"><svg aria-hidden="true"><use href="#tire-icon"/></svg></span>
+            <span class="pt-label"><strong>Neumáticos</strong></span>
+            <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
+          </button>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20lubricantes" target="_blank" rel="noopener" title="Lubricantes">
+            <span class="pt-icon"><svg aria-hidden="true"><use href="#drop"/></svg></span>
+            <span class="pt-label"><strong>Lubricantes</strong></span>
+            <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20repuestos%20pesados" target="_blank" rel="noopener" title="Repuestos">
+            <span class="pt-icon"><svg aria-hidden="true"><use href="#wrench"/></svg></span>
+            <span class="pt-label"><strong>Repuestos</strong></span>
+            <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20filtros" target="_blank" rel="noopener" title="Filtros">
+            <span class="pt-icon"><svg aria-hidden="true"><use href="#filter"/></svg></span>
+            <span class="pt-label"><strong>Filtros</strong></span>
+            <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
+          <a class="product-type" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20pastillas%20y%20balatas" target="_blank" rel="noopener" title="Frenos">
+            <span class="pt-icon"><svg aria-hidden="true"><use href="#brake"/></svg></span>
+            <span class="pt-label"><strong>Frenos</strong></span>
+            <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
+          </a>
         </div>
 
-        <div class="rf-grid st" style="--d:3">
-          <article class="rf-card">
-            <div class="rf-head">
-              <span class="rf-badge">Filtración Total</span>
-              <h3>Seguridad</h3>
-              <p>Sistemas de aire, aceite, combustible y refrigerante de alto flujo para protección de motor.</p>
-              <div class="rf-tags"><span>Tecfil</span><span>Fleetguard</span><span>Donaldson</span></div>
-            </div>
-            <div class="rf-shots">
-              <img src="img/fotos_seo/filtro_tecfil.jpg" alt="Filtros Tecfil para vehículos" loading="lazy">
-              <img src="img/fotos_seo/filtro_fleetguard.jpg" alt="Filtros Fleetguard" loading="lazy">
-            </div>
-          </article>
+        <p class="products-lead st" style="--d:3">Contamos con repuestos para marcas como <b>Mercedes Benz</b>, <b>Volvo</b> y <b>Scania</b>, filtros para todo tipo de vehículos en las marcas <b>Tecfil</b> – <b>Fleetguard</b> entre otras. Disponemos también de toda la línea de pastillas y balatas marca <b>Frasle</b> y <b>Cobreq</b> (Brasil). Además, contamos con amplio stock de neumáticos y cámaras para autos, camionetas, camiones, buses, maquinaria agrícola y de movimiento de tierra, minería y grúas horquilla, en marcas como:</p>
 
-          <article class="rf-card">
-            <div class="rf-head">
-              <span class="rf-badge">Seguridad y Fricción</span>
-              <h3>Pastillas y Balatas</h3>
-              <p>Pastillas y balatas de máxima resistencia térmica y agarre seguro para servicio pesado.</p>
-              <div class="rf-tags"><span>Frasle</span><span>Cobreq (Brasil)</span></div>
-            </div>
-            <div class="rf-shots">
-              <img src="img/fotos_seo/balata_frasle.jpg" alt="Pastillas y balatas Frasle" loading="lazy">
-              <img src="img/fotos_seo/balata_cobreq.jpg" alt="Pastillas y balatas Cobreq" loading="lazy">
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 MARCAS -->
-    <section class="scene scene-brands" data-name="marcas" aria-labelledby="brands-title" aria-hidden="true">
-      <div class="scene-inner brands-inner">
-        <div class="section-head brands-head">
-          <div>
-            <div class="eyebrow st" style="--d:1"><span class="live-dot"></span>Neumáticos · 18 marcas disponibles</div>
-            <h2 class="t st" style="--d:2" id="brands-title">Marcas que trabajamos</h2>
-          </div>
-        </div>
-
-        <div class="brands-content">
-          <div class="brands-marquee" data-no-swipe aria-label="Marcas disponibles, haz clic en cualquiera para cotizar">
+        <div class="products-brands st" style="--d:4" data-no-swipe aria-label="Marcas de neumáticos disponibles">
+          <div class="brands-marquee">
             <div class="marquee-row">
               <div class="marquee-track">
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="Armour" width="300" height="120"></a>
@@ -242,65 +265,9 @@
       </div>
     </section>
 
-    <!-- 3 NEUMÁTICOS -->
-    <section class="scene scene-tires" data-name="neumaticos" aria-labelledby="tires-title" aria-hidden="true">
-      <div class="scene-inner tires-inner">
-        <div class="section-head tires-head">
-          <div>
-            <h2 class="t st" style="--d:1" id="tires-title">Catálogo de neumáticos</h2>
-          </div>
-        </div>
-
-        <div class="tire-steps" id="tireSteps">
-          <div id="catalogStep" class="catalog-step active" aria-label="Catálogo de neumáticos">
-            <div class="tire-showcase" id="tireShowcase" data-no-swipe tabindex="0" role="region" aria-label="Catálogo de neumáticos">
-              <a class="tire-card" data-cat="carretera" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20SUPERMEALLIR%20SM994%20295%2F80R22.5" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/carretera.webp" alt="Neumático de carretera visto de frente" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">01</span></figure>
-                <div class="tire-info"><small>SUPERMEALLIR</small><h3>SM994</h3><b>295/80R22.5 · 18PR</b><p>Direccional · rodado libre</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="carretera" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20MAXWIND%20MAX99%20295%2F80R22.5" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/detalle.webp" alt="Detalle del dibujo de un neumático de carretera" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">02</span></figure>
-                <div class="tire-info"><small>MAXWIND</small><h3>MAX99</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="traccion" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20HAIDA%20HD776" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/traccion.webp" alt="Neumático de tracción con dibujo reforzado" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">03</span></figure>
-                <div class="tire-info"><small>HAIDA</small><h3>HD776</h3><b>11R22.5 y 12R22.5</b><p>Uso mixto · faena</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="traccion" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20COPARTNER%20CP776" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/copartner-cp776.webp" alt="Neumáticos Copartner CP776 apilados en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">04</span></figure>
-                <div class="tire-info"><small>COPARTNER</small><h3>CP776</h3><b>1200R24 · 22PR</b><p>Tracción · faena</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="carretera" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20COPARTNER%20CP585%20385%2F65R22.5" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/copartner-cp585.webp" alt="Neumáticos Copartner CP585 en stock" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">05</span></figure>
-                <div class="tire-info"><small>COPARTNER</small><h3>CP585</h3><b>385/65R22.5 · 24PR</b><p>Carretera · alta carga</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="traccion" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20SEO%20HD589%20385%2F65R22.5" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/seo-hd589.webp" alt="Neumáticos SEO HD589 con dibujo de tracción" loading="lazy" width="900" height="900"><span class="tire-tag">Tracción</span><span class="photo-count">06</span></figure>
-                <div class="tire-info"><small>SEO</small><h3>HD589</h3><b>385/65R22.5 · 24PR</b><p>Tracción · uso mixto</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="carretera" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20AEOLUS%20ASR69" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/bodega.webp" alt="Neumáticos de carretera disponibles en bodega" loading="lazy" width="900" height="900"><span class="tire-tag">Carretera</span><span class="photo-count">07</span></figure>
-                <div class="tire-info"><small>AEOLUS</small><h3>ASR69</h3><b>295/80R22.5 · 18PR</b><p>Dirección · carretera</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-              <a class="tire-card" data-cat="industrial" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20TOTAL%20TRUST%20R4" target="_blank" rel="noopener">
-                <figure><img src="img/catalogo/industrial.webp" alt="Neumático industrial para maquinaria" loading="lazy" width="900" height="900"><span class="tire-tag">Industrial</span><span class="photo-count">08</span></figure>
-                <div class="tire-info"><small>TOTAL TRUST</small><h3>R4-1 / R4-2</h3><b>12.5/80-18 y 19.5L24</b><p>R4 · maquinaria e industrial</p><span class="quote-link">Cotizar <svg><use href="#arrow"/></svg></span></div>
-              </a>
-            </div>
-
-            <div class="catalog-controls">
-              <button class="step-back" type="button" data-go="2"><svg><use href="#chevron"/></svg><span>Marcas</span></button>
-              <div class="model-progress"><b id="catalogCounter">01 / 02</b><div id="catalogDots" aria-label="Páginas del catálogo"></div></div>
-              <div class="catalog-nav" id="catalogNav"><button type="button" id="catalogPrev" aria-label="Ver anteriores"><svg><use href="#chevron"/></svg></button><button type="button" id="catalogNext" aria-label="Ver siguientes"><svg><use href="#chevron"/></svg></button></div>
-            </div>
-            <div class="rail-footer"><span><i></i> También para autos, camionetas, agrícola y grúas horquilla</span><a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20necesito%20otra%20medida%20de%20neum%C3%A1tico" target="_blank" rel="noopener">¿Otra medida? Consulta aquí <svg><use href="#arrow"/></svg></a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 COBERTURA -->
+    <!-- 2 COBERTURA -->
     <section class="scene scene-coverage" data-name="cobertura" aria-labelledby="coverage-title" aria-hidden="true">
+      <div class="tab-wheel wheel-coverage" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
       <div class="scene-inner coverage-layout">
         <div class="coverage-copy">
           <div class="eyebrow st" style="--d:1">Atacama + Coquimbo</div>
@@ -401,37 +368,195 @@
       </div>
     </section>
 
-    <!-- 5 CONTACTO -->
+    <!-- 3 NEUMÁTICOS -->
+    <section class="scene scene-tires" data-name="catalogo" aria-labelledby="tires-title" aria-hidden="true">
+      <div class="tab-wheel wheel-tires" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="scene-inner tires-inner">
+        <div class="section-head tires-head">
+          <div>
+            <div class="eyebrow st" style="--d:1"><span class="live-dot"></span>Catálogo por producto</div>
+            <h2 class="t st" style="--d:2" id="tires-title">Catálogo de productos</h2>
+            <p class="sub st" style="--d:3">Selecciona una categoría para ver su catálogo.</p>
+          </div>
+        </div>
+
+        <div class="catalog-types st" style="--d:4" data-no-swipe aria-label="Tipos de productos">
+          <button class="catalog-type is-featured" type="button" data-catalog-type="neumaticos" aria-haspopup="dialog">
+            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#tire-icon"/></svg></span>
+            <span class="catalog-type-label">Neumáticos</span>
+            <span class="catalog-type-tag">Catálogo PDF</span>
+          </button>
+          <button class="catalog-type" type="button" data-catalog-type="lubricantes" aria-haspopup="dialog">
+            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#drop"/></svg></span>
+            <span class="catalog-type-label">Lubricantes</span>
+            <span class="catalog-type-tag">Próximamente</span>
+          </button>
+          <button class="catalog-type" type="button" data-catalog-type="repuestos" aria-haspopup="dialog">
+            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#wrench"/></svg></span>
+            <span class="catalog-type-label">Repuestos</span>
+            <span class="catalog-type-tag">Próximamente</span>
+          </button>
+          <button class="catalog-type" type="button" data-catalog-type="filtros" aria-haspopup="dialog">
+            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#filter"/></svg></span>
+            <span class="catalog-type-label">Filtros</span>
+            <span class="catalog-type-tag">Próximamente</span>
+          </button>
+          <button class="catalog-type" type="button" data-catalog-type="frenos" aria-haspopup="dialog">
+            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#brake"/></svg></span>
+            <span class="catalog-type-label">Frenos</span>
+            <span class="catalog-type-tag">Próximamente</span>
+          </button>
+        </div>
+
+        <div class="tire-types-foot st" style="--d:5">
+          <span><i></i> También para autos, camionetas, agrícola y grúas horquilla</span>
+          <a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20necesito%20otra%20medida%20de%20neum%C3%A1tico" target="_blank" rel="noopener">¿Otra medida? Consulta aquí <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 CONTACTO · CIERRE -->
     <section class="scene scene-contact" data-name="contacto" aria-labelledby="contact-title" aria-hidden="true">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="contact-wheel" aria-hidden="true">
+        <svg viewBox="0 0 240 240" focusable="false">
+          <defs>
+            <radialGradient id="cwTire" cx="37%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#404049"/>
+              <stop offset=".55" stop-color="#28282f"/>
+              <stop offset="1" stop-color="#151519"/>
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="118" fill="url(#cwTire)"/>
+          <circle cx="120" cy="120" r="117" fill="none" stroke="#51515b" stroke-width="1.6"/>
+          <circle cx="120" cy="120" r="109" fill="none" stroke="#34343c" stroke-width="17"/>
+          <circle cx="120" cy="120" r="109" fill="none" stroke="#0f0f12" stroke-width="17" stroke-dasharray="6 9"/>
+          <circle cx="120" cy="120" r="99" fill="none" stroke="#0d0d10" stroke-width="2.6"/>
+          <circle cx="120" cy="120" r="96" fill="none" stroke="#3c3c45" stroke-width="1.6"/>
+          <circle cx="120" cy="120" r="83" fill="#1b1b20"/>
+          <circle cx="120" cy="120" r="81" fill="none" stroke="#cdb000" stroke-width="3.4"/>
+          <circle cx="120" cy="120" r="75" fill="none" stroke="#30303a" stroke-width="1.8"/>
+          <g stroke="#3b3b45" stroke-width="7" stroke-linecap="round">
+            <line x1="120" y1="96" x2="120" y2="48"/>
+            <line x1="120" y1="96" x2="120" y2="48" transform="rotate(72 120 120)"/>
+            <line x1="120" y1="96" x2="120" y2="48" transform="rotate(144 120 120)"/>
+            <line x1="120" y1="96" x2="120" y2="48" transform="rotate(216 120 120)"/>
+            <line x1="120" y1="96" x2="120" y2="48" transform="rotate(288 120 120)"/>
+          </g>
+          <circle cx="120" cy="120" r="27" fill="#22222a" stroke="#41414c" stroke-width="2"/>
+          <circle cx="120" cy="120" r="19" fill="#191920" stroke="#cdb000" stroke-width="2.6"/>
+          <g fill="#cdb000">
+            <circle cx="154" cy="120" r="3.6"/>
+            <circle cx="147.5" cy="140" r="3.6"/>
+            <circle cx="130.5" cy="152.3" r="3.6"/>
+            <circle cx="109.5" cy="152.3" r="3.6"/>
+            <circle cx="92.5" cy="140" r="3.6"/>
+            <circle cx="86" cy="120" r="3.6"/>
+            <circle cx="92.5" cy="100" r="3.6"/>
+            <circle cx="109.5" cy="87.7" r="3.6"/>
+            <circle cx="130.5" cy="87.7" r="3.6"/>
+            <circle cx="147.5" cy="100" r="3.6"/>
+          </g>
+          <circle cx="120" cy="120" r="6" fill="#cdb000"/>
+        </svg>
+      </div>
+
       <div class="scene-inner contact-wrap">
-        <div class="contact-badge st" style="--d:1"><span class="live-dot"></span> SEO REPUESTOS SPA · Atención directa</div>
-        <h2 class="t split" id="contact-title">Cotiza hoy mismo</h2>
-        <p class="sub st" style="--d:3">Indícanos la medida, marca o repuesto que necesitas. El Sr. Sergio Enrique Olmedo te responderá directamente.</p>
-        <div class="contact-cta st" style="--d:4">
-          <a class="btn y big" href="https://wa.me/56992550408?text=Hola%20Sergio%2C%20quisiera%20cotizar%20con%20SEO%20Repuestos%20SPA" target="_blank" rel="noopener">
-            <svg><use href="#wa"/></svg>Cotizar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg>
-          </a>
-          <a class="btn line big" href="tel:+56992550408">
-            <svg><use href="#phone"/></svg>+56 9 9255 0408
+        <div class="contact-brand st" style="--d:1">
+          <a class="contact-logo" href="#inicio" data-go="0" aria-label="SEO Repuestos SPA, volver al inicio">
+            <img src="img/logo_seo_header.webp" alt="SEO Repuestos SPA" width="480" height="165">
           </a>
         </div>
-        <div class="data st" style="--d:5">
-          <button type="button" class="data-item copy-trigger" data-copy="76.598.289-8" data-msg="RUT copiado al portapapeles">
-            <span class="data-icon"><svg><use href="#copy"/></svg></span>
-            <span><small>RUT · Toca para copiar</small><b>76.598.289-8</b></span>
-          </button>
-          <a class="data-item" href="mailto:solmedo@seorepuestos.cl">
-            <span class="data-icon"><svg><use href="#mail"/></svg></span>
-            <span><small>Cotizaciones</small><b>solmedo@seorepuestos.cl</b></span>
-          </a>
-          <a class="data-item" href="https://www.google.com/maps/search/?api=1&query=Andr%C3%A9s+Juli%C3%A1+118%2C+Coquimbo" target="_blank" rel="noopener">
-            <span class="data-icon"><svg><use href="#pin"/></svg></span>
-            <span><small>Casa matriz</small><b>Andrés Juliá 118, Coquimbo</b></span>
-          </a>
+
+        <div class="contact-hero">
+          <h2 class="t contact-title st" style="--d:2" id="contact-title">
+            <span class="split">Cotiza</span>
+            <span class="split contact-accent">hoy mismo</span>
+          </h2>
+          <p class="contact-lead st" style="--d:3">Indícanos la medida, marca o repuesto que necesitas. <strong>El Sr. Sergio Enrique Olmedo</strong> te responderá directamente.</p>
+        </div>
+
+        <div class="contact-hub">
+          <div class="contact-cta-panel st" style="--d:4">
+            <svg class="cta-watermark" aria-hidden="true"><use href="#wa"/></svg>
+            <span class="cta-kicker"><i></i> Stock inmediato · Entrega en terreno</span>
+            <p class="cta-title"><span>Tu flota</span><span class="cta-accent">no se detiene.</span></p>
+            <p class="cta-copy">Escríbenos y recibe tu cotización en minutos, directo con Sergio.</p>
+            <a class="contact-main-btn" href="https://wa.me/56992550408?text=Hola%20Sergio%2C%20quisiera%20cotizar%20con%20SEO%20Repuestos%20SPA" target="_blank" rel="noopener">
+              <svg class="wa-icon"><use href="#wa"/></svg>
+              <span><small>Cotizar por</small>WhatsApp</span>
+              <svg class="arrow"><use href="#arrow"/></svg>
+            </a>
+          </div>
+
+          <div class="contact-data st" style="--d:5">
+            <a class="data-item is-primary" href="tel:+56992550408">
+              <span class="data-icon"><svg><use href="#phone"/></svg></span>
+              <span class="data-copy"><small>Teléfono</small><b>+56 9 9255 0408</b></span>
+              <svg class="data-arrow"><use href="#arrow"/></svg>
+            </a>
+            <a class="data-item is-primary" href="mailto:solmedo@seorepuestos.cl">
+              <span class="data-icon"><svg><use href="#mail"/></svg></span>
+              <span class="data-copy"><small>Cotizaciones</small><b>solmedo@seorepuestos.cl</b></span>
+              <svg class="data-arrow"><use href="#arrow"/></svg>
+            </a>
+            <button type="button" class="data-item copy-trigger" data-copy="76.598.289-8" data-msg="RUT copiado al portapapeles">
+              <span class="data-icon"><svg><use href="#copy"/></svg></span>
+              <span class="data-copy"><small>RUT · Toca para copiar</small><b>76.598.289-8</b></span>
+              <svg class="data-arrow"><use href="#arrow"/></svg>
+            </button>
+            <a class="data-item" href="https://www.google.com/maps/search/?api=1&query=Andr%C3%A9s+Juli%C3%A1+118%2C+Coquimbo" target="_blank" rel="noopener">
+              <span class="data-icon"><svg><use href="#pin"/></svg></span>
+              <span class="data-copy"><small>Casa matriz</small><b>Andrés Juliá 118, Coquimbo</b></span>
+              <svg class="data-arrow"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-footer st" style="--d:6">
+          <span>SEO Repuestos SpA</span><i></i><span>Desde 2016</span><i></i><span>Atacama + Coquimbo</span>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Modal de catálogo por tipo -->
+  <div class="catalog-modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle" hidden>
+    <div class="catalog-modal-backdrop" data-catalog-close></div>
+    <div class="catalog-modal-panel">
+      <header class="catalog-modal-head">
+        <div>
+          <span class="catalog-modal-kicker" id="catalogModalKicker">Catálogo · PDF oficial</span>
+          <h3 id="catalogModalTitle">Neumáticos</h3>
+        </div>
+        <button type="button" class="catalog-modal-close" data-catalog-close aria-label="Cerrar catálogo">
+          <svg aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </header>
+      <div class="catalog-modal-body">
+        <div class="catalog-pdf-wrap" id="catalogPdfWrap" hidden>
+          <div class="catalog-pdf-scroll" id="catalogPdfScroll">
+            <div class="catalog-pdf-pages" id="catalogPdfPages"></div>
+          </div>
+          <div class="catalog-pdf-loading" id="catalogPdfLoading"><i></i><span id="catalogPdfStatus">Cargando catálogo…</span></div>
+        </div>
+        <div class="catalog-modal-empty" id="catalogModalEmpty" hidden>
+          <p id="catalogModalEmptyText">Estamos preparando este catálogo.</p>
+          <a class="btn y sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <footer class="catalog-modal-foot">
+        <p id="catalogModalNote">Catálogo oficial de neumáticos en PDF.</p>
+        <div class="catalog-modal-actions">
+          <a class="btn line sm" id="catalogPdfOpen" href="catalogo_neumaticos.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+          <a class="btn y sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20necesito%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">Consultar por WhatsApp <svg><use href="#arrow"/></svg></a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bloqueo de interacción durante el tutorial -->
+  <div class="catalog-tutorial-lock" id="catalogTutorialLock" aria-hidden="true" hidden></div>
 
   <!-- Toast de notificación -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -440,12 +565,11 @@
   <aside class="fox" id="fox" aria-label="SEO, tu copiloto en ruta">
     <div class="ring" aria-label="Accesos rápidos">
       <button class="chip" style="--a:0deg" type="button" data-go="3"><span>Neumáticos</span></button>
-      <button class="chip" style="--a:51.43deg" type="button" data-go="2"><span>Marcas</span></button>
-      <button class="chip" style="--a:102.86deg" type="button" data-go="1" data-card="1"><span>Lubricantes</span></button>
-      <button class="chip" style="--a:154.29deg" type="button" data-go="1" data-card="2"><span>Repuestos</span></button>
-      <button class="chip" style="--a:205.71deg" type="button" data-go="1" data-card="3"><span>Filtros</span></button>
-      <button class="chip" style="--a:257.14deg" type="button" data-go="1" data-card="4"><span>Frenos</span></button>
-      <button class="chip" style="--a:308.57deg" type="button" data-go="4"><span>Cobertura</span></button>
+      <button class="chip" style="--a:60deg" type="button" data-go="1" data-card="1"><span>Lubricantes</span></button>
+      <button class="chip" style="--a:120deg" type="button" data-go="1" data-card="2"><span>Repuestos</span></button>
+      <button class="chip" style="--a:180deg" type="button" data-go="1" data-card="3"><span>Filtros</span></button>
+      <button class="chip" style="--a:240deg" type="button" data-go="1" data-card="4"><span>Frenos</span></button>
+      <button class="chip" style="--a:300deg" type="button" data-go="2"><span>Cobertura</span></button>
     </div>
     <div class="bub" id="bub" role="status" aria-live="polite"><span id="bubbleText">¡Hola! En SEO Repuestos te ayudamos a cotizar rápido.</span><i aria-hidden="true"></i></div>
     <button class="par" id="mascotButton" type="button" aria-label="Saludar a SEO, la mascota">
@@ -459,10 +583,9 @@
   <nav class="dock" id="dock" aria-label="Secciones de la presentación">
     <button type="button" data-go="0" aria-current="page"><svg><use href="#home"/></svg><span>Inicio</span></button>
     <button type="button" data-go="1"><svg><use href="#grid"/></svg><span>Productos</span></button>
-    <button type="button" data-go="2"><svg><use href="#award"/></svg><span>Marcas</span></button>
-    <button type="button" data-go="3"><svg><use href="#tire-icon"/></svg><span>Neumáticos</span></button>
-    <button type="button" data-go="4"><svg><use href="#route-icon"/></svg><span>Cobertura</span></button>
-    <button type="button" data-go="5"><svg><use href="#chat"/></svg><span>Contacto</span></button>
+    <button type="button" data-go="2"><svg><use href="#route-icon"/></svg><span>Cobertura</span></button>
+    <button type="button" data-go="3"><svg><use href="#tire-icon"/></svg><span>Catálogo</span></button>
+    <button type="button" data-go="4"><svg><use href="#chat"/></svg><span>Contacto</span></button>
   </nav>
   <div class="page-progress" aria-hidden="true"><i id="pageProgress"></i></div>
 
