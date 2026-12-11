@@ -202,7 +202,7 @@
         </div>
 
         <div class="product-types st" style="--d:2" data-no-swipe aria-label="Tipos de productos">
-          <button type="button" class="product-type is-featured" data-go="3" title="Neumáticos">
+          <button type="button" class="product-type" data-go="3" title="Neumáticos">
             <span class="pt-icon"><svg aria-hidden="true"><use href="#tire-icon"/></svg></span>
             <span class="pt-label"><strong>Neumáticos</strong></span>
             <svg class="pt-arrow" aria-hidden="true"><use href="#chevron"/></svg>
@@ -342,7 +342,7 @@
                   </g>
                   <g class="pin-balloon"><path class="balloon-tail" d="M-8 -56 L0 -43 L8 -56Z"/><rect class="balloon-bg" x="-50" y="-88" width="100" height="32" rx="10"/><text class="balloon-text" x="0" y="-72" text-anchor="middle" dominant-baseline="middle">Vicuña</text></g>
                 </g>
-                <g class="map-pin main" data-stop="5" data-city="Coquimbo" data-place="left" transform="translate(241.8 524.5)">
+                <g class="map-pin" data-stop="5" data-city="Coquimbo" data-place="left" transform="translate(241.8 524.5)">
                   <ellipse class="pin-shadow" cx="0" cy="2" rx="14" ry="4.5"/>
                   <g class="pin-shape">
                     <path class="pin-body" d="M0 0 C-12 -9 -17 -16 -17 -25 A17 17 0 1 1 17 -25 C17 -16 12 -9 0 0Z"/>
@@ -381,7 +381,7 @@
         </div>
 
         <div class="catalog-types st" style="--d:4" data-no-swipe aria-label="Tipos de productos">
-          <button class="catalog-type is-featured" type="button" data-catalog-type="neumaticos" aria-haspopup="dialog">
+          <button class="catalog-type" type="button" data-catalog-type="neumaticos" aria-haspopup="dialog">
             <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#tire-icon"/></svg></span>
             <span class="catalog-type-label">Neumáticos</span>
             <span class="catalog-type-tag">Catálogo PDF</span>

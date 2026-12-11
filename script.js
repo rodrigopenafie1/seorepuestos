@@ -860,7 +860,6 @@
 
   /* Inicio */
   var start = names.indexOf(location.hash.slice(1));
-  setActiveStop(5);
   setScene(start > -1 ? start : 0);
   sizePinBalloons();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePinBalloons);
