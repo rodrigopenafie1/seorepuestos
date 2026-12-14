@@ -258,6 +258,10 @@
     var trigger = event.target.closest('[data-go]');
     if (!trigger) return;
     event.preventDefault();
+    if (trigger.matches('#dock [data-go="3"]')) {
+      window.location.href = 'catalogo.html';
+      return;
+    }
     var cardIdx = trigger.dataset.card !== undefined ? Number(trigger.dataset.card) : undefined;
     go(Number(trigger.dataset.go), cardIdx);
   });
