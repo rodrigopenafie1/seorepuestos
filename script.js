@@ -19,12 +19,22 @@
   var wheelLocked = false;
   var bubbleTimer;
   var bubbleQueueTimer;
+  var heroVideo = $('#heroWheelVideo');
+  var heroVideoTimer;
+  var heroVideoUnavailable = false;
+  var heroVideoLoops = 0;
+  var heroVideoFinished = false;
+  var HERO_VIDEO_LOOPS = 3;
+  var heroConnection = navigator.connection;
+  var heroSaveData = Boolean(heroConnection && (heroConnection.saveData ||
+    heroConnection.effectiveType === 'slow-2g' ||
+    heroConnection.effectiveType === '2g'));
 
   var mascotMessages = [
     ['¡Hola! En SEO Repuestos te ayudamos a cotizar rápido.', 'Desde 2016 manteniendo tu flota en marcha.', 'Desliza verticalmente para explorar.'],
     ['Mercedes-Benz, Volvo, Scania, Tecfil, Frasle y más.', 'Stock inmediato y entrega en terreno.', 'Toca cualquier línea o marca para cotizar directo.'],
     ['Llevamos neumáticos y repuestos a tu terreno o faena.', 'De Huasco a Ovalle, pasando por Vicuña.', 'Toca una comuna o un pin para destacarlo en el mapa.'],
-    ['Filtra por carretera, tracción o industrial.', 'Usa las flechas para recorrer el catálogo.', '¿Otra medida? ¡Pregúntale a Sergio!'],
+    ['Explora las categorías del catálogo.', 'Busca por producto y cotiza directo con Sergio.', '¿No encuentras algo? ¡Pregúntale a Sergio!'],
     ['Sergio Olmedo te responderá directamente.', 'Puedes copiar nuestro RUT con un toque.', '¡Un mensaje y tu flota vuelve a rodar!']
   ];
   var messageIndexes = [0, 0, 0, 0, 0];
@@ -83,6 +93,66 @@
     var colors = ['#111114', '#f7f7f5', '#ffd400', '#0f0f12', '#0f0f12'];
     if (themeMeta) themeMeta.setAttribute('content', colors[index] || '#0f0f12');
   }
+
+  /* Rueda de fondo del hero: tres reproducciones y queda en el cuadro inicial */
+  function heroVideoEnabled() {
+    return Boolean(heroVideo) && !reduced && !heroSaveData && !heroVideoUnavailable;
+  }
+
+  function stopHeroVideo() {
+    window.clearTimeout(heroVideoTimer);
+    if (heroVideo && !heroVideo.paused) heroVideo.pause();
+  }
+
+  function playHeroVideo() {
+    if (!heroVideo || !heroVideo.paused || heroVideoFinished) return;
+    var attempt = heroVideo.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(function () {
+        heroVideoUnavailable = true;
+        document.body.classList.remove('hero-video-ready');
+      });
+    }
+  }
+
+  function syncHeroVideo() {
+    if (!heroVideo) return;
+    var shouldPlay = current === 0 &&
+      !document.hidden &&
+      document.body.classList.contains('is-ready') &&
+      !heroVideoFinished &&
+      heroVideoEnabled();
+    if (shouldPlay) playHeroVideo();
+    else stopHeroVideo();
+  }
+
+  function scheduleHeroVideo(delay) {
+    window.clearTimeout(heroVideoTimer);
+    heroVideoTimer = window.setTimeout(syncHeroVideo, delay);
+  }
+
+  if (heroVideo) {
+    heroVideo.addEventListener('playing', function () {
+      document.body.classList.add('hero-video-ready');
+    });
+    heroVideo.addEventListener('ended', function () {
+      heroVideoLoops += 1;
+      if (heroVideoLoops < HERO_VIDEO_LOOPS) {
+        try { heroVideo.currentTime = 0; } catch (error) {}
+        playHeroVideo();
+        return;
+      }
+      heroVideoFinished = true;
+      try { heroVideo.currentTime = 0; } catch (error) {}
+      heroVideo.pause();
+    });
+    heroVideo.addEventListener('error', function () {
+      heroVideoUnavailable = true;
+      document.body.classList.remove('hero-video-ready');
+    });
+  }
+
+  document.addEventListener('visibilitychange', syncHeroVideo);
 
   /* Desplazamiento y destello visual en barra de Productos */
   var highlightTimer;
@@ -143,11 +213,8 @@
       window.setTimeout(function () { scrollToProductCard(cardIndex); }, 140);
     }
 
-    if (index !== 3) cancelCatalogTutorial();
-    else window.setTimeout(maybeStartCatalogTutorial, 1100);
-    if (index !== 3 && catalogModalOpen) closeCatalog();
-
     queueBubble(mascotMessages[index][0], index === 0 ? 350 : 650);
+    syncHeroVideo();
   }
 
   function go(index, cardIndex) {
@@ -201,8 +268,8 @@
   });
 
   window.addEventListener('wheel', function (event) {
-    if (catalogModalOpen || catalogTutorialActive || window.innerWidth < 900 || busy || wheelLocked || Math.abs(event.deltaY) < 24) return;
-    if (event.target.closest('[data-no-swipe], .dock, .top, .fox, .catalog-modal, .catalog-tutorial-lock')) return;
+    if (window.innerWidth < 900 || busy || wheelLocked || Math.abs(event.deltaY) < 24) return;
+    if (event.target.closest('[data-no-swipe], .dock, .top, .fox')) return;
     var dir = event.deltaY > 0 ? 1 : -1;
     if (canScrollInner(dir)) return;
     wheelLocked = true;
@@ -239,375 +306,6 @@
     });
   });
 
-  /* Catálogo de neumáticos por tipo + modal */
-  /* Catálogo de productos + PDF + tutorial de la mascota */
-  var catalogTypes = {
-    neumaticos: { title: 'Neumáticos', kicker: 'Catálogo · PDF oficial', note: 'Catálogo oficial de neumáticos en PDF.', pdf: 'catalogo_neumaticos.pdf#view=FitH' },
-    lubricantes: { title: 'Lubricantes', kicker: 'Catálogo · Próximamente', note: 'Estamos preparando el catálogo de lubricantes.' },
-    repuestos: { title: 'Repuestos', kicker: 'Catálogo · Próximamente', note: 'Estamos preparando el catálogo de repuestos.' },
-    filtros: { title: 'Filtros', kicker: 'Catálogo · Próximamente', note: 'Estamos preparando el catálogo de filtros.' },
-    frenos: { title: 'Frenos', kicker: 'Catálogo · Próximamente', note: 'Estamos preparando el catálogo de frenos.' }
-  };
-
-  var catalogModal = $('#catalogModal');
-  var catalogModalPanel = catalogModal && catalogModal.querySelector('.catalog-modal-panel');
-  var catalogModalTitle = $('#catalogModalTitle');
-  var catalogModalKicker = $('#catalogModalKicker');
-  var catalogModalNote = $('#catalogModalNote');
-  var catalogModalBody = catalogModal && catalogModal.querySelector('.catalog-modal-body');
-  var catalogPdfWrap = $('#catalogPdfWrap');
-  var catalogPdfScroll = $('#catalogPdfScroll');
-  var catalogPdfPages = $('#catalogPdfPages');
-  var catalogPdfLoading = $('#catalogPdfLoading');
-  var catalogPdfStatus = $('#catalogPdfStatus');
-  var catalogPdfOpen = $('#catalogPdfOpen');
-  var catalogModalActions = catalogModal && catalogModal.querySelector('.catalog-modal-actions');
-  var catalogModalEmpty = $('#catalogModalEmpty');
-  var catalogModalEmptyText = $('#catalogModalEmptyText');
-  var catalogModalOpen = false;
-  var lastCatalogTrigger = null;
-  var catalogPdfDoc = null;
-  var catalogPdfPromise = null;
-  var catalogPdfQueue = Promise.resolve();
-  var catalogPdfObserver = null;
-  var pdfJsPromise = null;
-  var tutorialClosing = false;
-  var CATALOG_PDF_URL = 'catalogo_neumaticos.pdf';
-
-  function openCatalog(type, trigger) {
-    var info = catalogTypes[type] || catalogTypes.neumaticos;
-    if (!catalogModal) return;
-    catalogModalTitle.textContent = info.title;
-    catalogModalKicker.textContent = info.kicker;
-    catalogModalNote.textContent = info.note;
-    var isPdf = Boolean(info.pdf);
-    if (catalogModalPanel) catalogModalPanel.classList.toggle('is-pdf', isPdf);
-    if (catalogModalBody) catalogModalBody.classList.toggle('is-pdf', isPdf);
-    if (catalogPdfWrap) catalogPdfWrap.hidden = !isPdf;
-    if (catalogModalEmpty) catalogModalEmpty.hidden = isPdf;
-    if (catalogPdfOpen) catalogPdfOpen.hidden = !isPdf;
-    if (catalogModalActions) catalogModalActions.hidden = !isPdf;
-    if (isPdf) {
-      if (!catalogPdfDoc) loadCatalogPdf().catch(function () {});
-      if (catalogPdfLoading) catalogPdfLoading.hidden = Boolean(catalogPdfDoc && catalogPdfDoc.numPages);
-    } else if (catalogModalEmptyText) {
-      catalogModalEmptyText.textContent = 'Estamos preparando el catálogo de ' + info.title.toLowerCase() + '. Mientras tanto, consúltanos por WhatsApp.';
-    }
-    catalogModal.hidden = false;
-    catalogModalOpen = true;
-    lastCatalogTrigger = trigger || null;
-    var blocks = [$('#presentation'), $('#dock'), $('.top'), $('#fox')];
-    blocks.forEach(function (el) { if (el) el.inert = true; });
-    var closeBtn = catalogModal.querySelector('.catalog-modal-close');
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeCatalog() {
-    if (!catalogModal || !catalogModalOpen) return;
-    catalogModal.hidden = true;
-    catalogModalOpen = false;
-    var blocks = [$('#presentation'), $('#dock'), $('.top'), $('#fox')];
-    blocks.forEach(function (el) { if (el) el.inert = false; });
-    if (lastCatalogTrigger) lastCatalogTrigger.focus();
-    if (catalogTutorialActive && !tutorialClosing) cancelCatalogTutorial();
-  }
-
-  $$('[data-catalog-type]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      cancelCatalogTutorial();
-      openCatalog(btn.dataset.catalogType, btn);
-    });
-  });
-
-  if (catalogModal) {
-    $$('[data-catalog-close]', catalogModal).forEach(function (el) {
-      el.addEventListener('click', closeCatalog);
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && catalogModalOpen) {
-        event.preventDefault();
-        closeCatalog();
-      }
-    });
-  }
-
-  /* Visor PDF con PDF.js de Mozilla (CDN) */
-  function ensurePdfJs() {
-    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-    if (pdfJsPromise) return pdfJsPromise;
-    pdfJsPromise = new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js';
-      script.onload = function () {
-        if (!window.pdfjsLib) { reject(new Error('PDF.js no disponible')); return; }
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-        resolve(window.pdfjsLib);
-      };
-      script.onerror = function () { reject(new Error('No se pudo cargar PDF.js')); };
-      document.head.appendChild(script);
-    }).catch(function (error) {
-      pdfJsPromise = null;
-      throw error;
-    });
-    return pdfJsPromise;
-  }
-
-  function showCatalogPdfError(message) {
-    if (catalogPdfLoading) catalogPdfLoading.hidden = true;
-    catalogPdfDoc = null;
-    catalogPdfPromise = null;
-    if (!catalogPdfPages) return;
-    catalogPdfPages.textContent = '';
-    var p = document.createElement('p');
-    p.className = 'catalog-pdf-error';
-    p.textContent = message;
-    catalogPdfPages.appendChild(p);
-  }
-
-  function loadCatalogPdf() {
-    if (catalogPdfDoc) return Promise.resolve(catalogPdfDoc);
-    if (catalogPdfPromise) return catalogPdfPromise;
-    if (catalogPdfLoading) catalogPdfLoading.hidden = false;
-    if (catalogPdfStatus) catalogPdfStatus.textContent = 'Cargando catálogo… 0%';
-    catalogPdfPromise = ensurePdfJs().then(function (pdfjsLib) {
-      var task = pdfjsLib.getDocument({ url: CATALOG_PDF_URL });
-      task.onProgress = function (data) {
-        if (catalogPdfStatus && data && data.total) {
-          catalogPdfStatus.textContent = 'Cargando catálogo… ' + Math.round(data.loaded / data.total * 100) + '%';
-        }
-      };
-      return task.promise;
-    }).then(function (pdf) {
-      catalogPdfDoc = pdf;
-      return buildCatalogPdfPages(pdf);
-    }).catch(function (error) {
-      showCatalogPdfError('No pudimos cargar el visor del catálogo. Usa el botón “Abrir PDF”.');
-      throw error;
-    });
-    return catalogPdfPromise;
-  }
-
-  function buildCatalogPdfPages(pdf) {
-    if (!catalogPdfPages) return Promise.resolve();
-    catalogPdfPages.textContent = '';
-    if (catalogPdfStatus) catalogPdfStatus.textContent = 'Preparando páginas…';
-    return pdf.getPage(1).then(function (firstPage) {
-      var base = firstPage.getViewport({ scale: 1 });
-      var ratio = base.width / base.height;
-      var available = Math.min(900, Math.max(280, (catalogPdfScroll ? catalogPdfScroll.clientWidth : 900) - 36));
-      var placeholder = Math.round(available / ratio);
-      for (var i = 1; i <= pdf.numPages; i++) {
-        var wrap = document.createElement('div');
-        wrap.className = 'pdf-page';
-        wrap.dataset.page = i;
-        wrap.style.aspectRatio = String(ratio);
-        wrap.style.height = placeholder + 'px';
-        var canvas = document.createElement('canvas');
-        wrap.appendChild(canvas);
-        catalogPdfPages.appendChild(wrap);
-      }
-      if (catalogPdfLoading) catalogPdfLoading.hidden = true;
-      observeCatalogPdfPages();
-    });
-  }
-
-  function observeCatalogPdfPages() {
-    if (!catalogPdfPages) return;
-    var wraps = catalogPdfPages.querySelectorAll('.pdf-page');
-    if (!wraps.length) return;
-    if (!('IntersectionObserver' in window)) {
-      Array.prototype.forEach.call(wraps, function (wrap) { queueCatalogPdfPage(wrap); });
-      return;
-    }
-    if (catalogPdfObserver) catalogPdfObserver.disconnect();
-    catalogPdfObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          catalogPdfObserver.unobserve(entry.target);
-          queueCatalogPdfPage(entry.target);
-        }
-      });
-    }, { root: catalogPdfScroll, rootMargin: '600px 0px' });
-    Array.prototype.forEach.call(wraps, function (wrap) { catalogPdfObserver.observe(wrap); });
-  }
-
-  function queueCatalogPdfPage(wrap) {
-    if (!wrap || wrap.dataset.rendered === 'true' || wrap.dataset.queued === 'true') return;
-    wrap.dataset.queued = 'true';
-    catalogPdfQueue = catalogPdfQueue.then(function () {
-      return renderCatalogPdfPage(wrap);
-    }).catch(function () {
-      wrap.dataset.rendered = 'error';
-      wrap.innerHTML = '<p class="catalog-pdf-error">No se pudo cargar esta página.</p>';
-    });
-  }
-
-  function renderCatalogPdfPage(wrap) {
-    if (!catalogPdfDoc) return Promise.resolve();
-    var pageNumber = Number(wrap.dataset.page);
-    return catalogPdfDoc.getPage(pageNumber).then(function (page) {
-      var base = page.getViewport({ scale: 1 });
-      var available = Math.min(900, Math.max(280, (catalogPdfScroll ? catalogPdfScroll.clientWidth : 900) - 36));
-      var scale = available / base.width;
-      var dpr = Math.min(window.devicePixelRatio || 1, available < 600 ? 1.5 : 2);
-      var viewport = page.getViewport({ scale: scale * dpr });
-      var canvas = wrap.querySelector('canvas');
-      if (!canvas) return;
-      var ctx = canvas.getContext('2d');
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
-        wrap.dataset.rendered = 'true';
-        wrap.style.height = '';
-      });
-    });
-  }
-
-
-  var catalogTutorialKey = 'seoCatalogTutorialV1';
-  var catalogTutorialTimers = [];
-  var catalogTutorialActive = false;
-  var catalogTutorialFox = $('#fox');
-  var catalogTutorialBtn = $('[data-catalog-type="neumaticos"]');
-  var catalogTutorialLock = $('#catalogTutorialLock');
-
-  function hasSeenCatalogTutorial() {
-    try { return sessionStorage.getItem(catalogTutorialKey) === '1'; } catch (e) { return true; }
-  }
-
-  function markCatalogTutorialSeen() {
-    try { sessionStorage.setItem(catalogTutorialKey, '1'); } catch (e) {}
-  }
-
-  function tutorialLater(fn, ms) {
-    catalogTutorialTimers.push(window.setTimeout(fn, ms));
-  }
-
-  function clearCatalogTutorialTimers() {
-    catalogTutorialTimers.forEach(window.clearTimeout);
-    catalogTutorialTimers = [];
-  }
-
-  function placeTutorialFox(x, y, size) {
-    if (!catalogTutorialFox) return;
-    var w = size || 120;
-    catalogTutorialFox.style.setProperty('--fox-w', w + 'px');
-    catalogTutorialFox.style.setProperty('--fox-r', Math.max(8, window.innerWidth - x - w / 2) + 'px');
-    catalogTutorialFox.style.setProperty('--fox-b', Math.max(8, window.innerHeight - y - w / 2) + 'px');
-  }
-
-  function resetTutorialFox() {
-    if (!catalogTutorialFox) return;
-    catalogTutorialFox.classList.remove('is-tutorial');
-    catalogTutorialFox.style.removeProperty('--fox-w');
-    catalogTutorialFox.style.removeProperty('--fox-r');
-    catalogTutorialFox.style.removeProperty('--fox-b');
-    if (catalogTutorialBtn) catalogTutorialBtn.classList.remove('is-tutorial-target', 'is-tutorial-click');
-  }
-
-  function setCatalogTutorialLock(locked) {
-    if (catalogTutorialLock) catalogTutorialLock.hidden = !locked;
-    if (catalogModal) catalogModal.classList.toggle('is-tutorial', locked);
-    var blocks = [$('#presentation'), $('#dock'), $('.top'), $('#fox')];
-    blocks.forEach(function (el) { if (el) el.inert = locked ? true : catalogModalOpen; });
-    if (!locked) {
-      var closeBtn = catalogModal && catalogModal.querySelector('.catalog-modal-close');
-      if (closeBtn) closeBtn.classList.remove('is-tutorial-click');
-    }
-  }
-
-  function cancelCatalogTutorial() {
-    if (!catalogTutorialActive) return;
-    catalogTutorialActive = false;
-    clearCatalogTutorialTimers();
-    resetTutorialFox();
-    setCatalogTutorialLock(false);
-    hideBubble();
-  }
-
-  function startCatalogTutorial() {
-    if (catalogTutorialActive || catalogModalOpen || !catalogTutorialFox || !catalogTutorialBtn) return;
-    if (hasSeenCatalogTutorial()) return;
-    markCatalogTutorialSeen();
-    catalogTutorialActive = true;
-    setCatalogTutorialLock(true);
-    catalogTutorialFox.classList.add('is-tutorial');
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
-    placeTutorialFox(vw / 2, vh * 0.46, vw < 600 ? 104 : 136);
-    showBubble('Seleccione un producto para ver su catálogo.', false);
-
-    tutorialLater(function () {
-      if (!catalogTutorialActive) return;
-      var r = catalogTutorialBtn.getBoundingClientRect();
-      var w = vw < 600 ? 92 : 116;
-      if (vw < 900) {
-        placeTutorialFox(r.left + r.width / 2, r.top - w / 2 - 12, w);
-      } else {
-        var x = r.left - 20 - w / 2;
-        if (x - w / 2 < 10) x = r.right + 20 + w / 2;
-        placeTutorialFox(x, r.top + r.height / 2, w);
-      }
-      catalogTutorialBtn.classList.add('is-tutorial-target');
-      showBubble('Toca Neumáticos para ver su catálogo.', false);
-    }, 2400);
-
-    tutorialLater(function () {
-      if (!catalogTutorialActive) return;
-      catalogTutorialBtn.classList.add('is-tutorial-click');
-      openCatalog('neumaticos', catalogTutorialBtn);
-      var w = vw < 600 ? 88 : 112;
-      placeTutorialFox(vw - w / 2 - 22, vh - w / 2 - 22, w);
-      showBubble('Aquí podrás ver nuestro catálogo de productos.', false);
-    }, 4800);
-
-    tutorialLater(function () {
-      if (!catalogTutorialActive) return;
-      hideBubble();
-      var closeBtn = catalogModal && catalogModal.querySelector('.catalog-modal-close');
-      if (closeBtn) {
-        var r = closeBtn.getBoundingClientRect();
-        var w = vw < 600 ? 72 : 92;
-        placeTutorialFox(r.left - 14 - w / 2, r.top + r.height / 2, w);
-      }
-    }, 6800);
-
-    tutorialLater(function () {
-      if (!catalogTutorialActive) return;
-      var closeBtn = catalogModal && catalogModal.querySelector('.catalog-modal-close');
-      if (closeBtn) closeBtn.classList.add('is-tutorial-click');
-    }, 8000);
-
-    tutorialLater(function () {
-      if (!catalogTutorialActive) return;
-      tutorialClosing = true;
-      closeCatalog();
-      tutorialClosing = false;
-      setCatalogTutorialLock(true);
-      if (catalogTutorialFox) {
-        catalogTutorialFox.style.removeProperty('--fox-w');
-        catalogTutorialFox.style.removeProperty('--fox-r');
-        catalogTutorialFox.style.removeProperty('--fox-b');
-      }
-      if (catalogTutorialBtn) catalogTutorialBtn.classList.remove('is-tutorial-target', 'is-tutorial-click');
-      tutorialLater(function () {
-        catalogTutorialActive = false;
-        resetTutorialFox();
-        setCatalogTutorialLock(false);
-        if (current === 3) showBubble('Explora los catálogos cuando quieras.', true);
-      }, 1400);
-    }, 8500);
-  }
-
-  function maybeStartCatalogTutorial() {
-    if (current !== 3 || catalogModalOpen || hasSeenCatalogTutorial()) return;
-    if (document.body.classList.contains('is-loading')) {
-      window.setTimeout(maybeStartCatalogTutorial, 700);
-      return;
-    }
-    startCatalogTutorial();
-  }
-
   /* Gestos táctiles con respeto al scroll interno */
   var touchX = 0;
   var touchY = 0;
@@ -615,11 +313,11 @@
   window.addEventListener('touchstart', function (event) {
     touchX = event.touches[0].clientX;
     touchY = event.touches[0].clientY;
-    touchBlocked = Boolean(event.target.closest('.dock, .top, .fox, .catalog-modal, .catalog-tutorial-lock'));
+    touchBlocked = Boolean(event.target.closest('.dock, .top, .fox'));
   }, { passive: true });
 
   window.addEventListener('touchend', function (event) {
-    if (catalogModalOpen || catalogTutorialActive || touchBlocked || busy) return;
+    if (touchBlocked || busy) return;
     var deltaX = touchX - event.changedTouches[0].clientX;
     var deltaY = touchY - event.changedTouches[0].clientY;
     var horizontal = Math.abs(deltaX) > 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
@@ -635,7 +333,6 @@
 
   document.addEventListener('keydown', function (event) {
     if (event.target.closest('input, textarea, select')) return;
-    if (catalogModalOpen || catalogTutorialActive) return;
     var horizontalRail = event.target.closest('#cards');
     if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && horizontalRail) return;
 
@@ -788,6 +485,10 @@
 
   reducedQuery.addEventListener('change', function (event) {
     reduced = event.matches;
+    if (reduced) {
+      document.body.classList.remove('hero-video-ready');
+    }
+    syncHeroVideo();
   });
 
   /* Intro: el zorro sale del cargador y aterriza en su posición real */
@@ -806,6 +507,7 @@
     document.body.classList.add('is-loaded', 'is-ready');
     markSceneSettled(current);
     queueBubble(mascotMessages[Math.max(0, current)][0], 550);
+    scheduleHeroVideo(600);
   }
 
   function beginIntroExit() {

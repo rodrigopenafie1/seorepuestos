@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/lib/catalogo.php';
+$catalogoCategorias = catalogo_load();
+$catalogoPreview = array_slice($catalogoCategorias, 0, 5);
+$catalogoTotal = count($catalogoCategorias);
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -43,8 +49,6 @@
       <symbol id="brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 5h3v7h-3M12 4v2M12 18v2M4 12h2M18 12h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9M12 5.5 13 7l1.5.5L13 8.5 12 10l-1-1.5L9.5 7.5 11 7l1-1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
       <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
-      <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="scene-wheel" viewBox="0 0 240 240">
         <defs>
@@ -90,6 +94,11 @@
   </svg>
 
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- Rueda en movimiento del hero (capa fija para que el blend funcione) -->
+  <video class="hero-wheel-video" id="heroWheelVideo" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+    <source src="video/rueda-loop.mp4" type="video/mp4">
+  </video>
 
   <!-- Intro de marca: el zorro viaja desde aquí hasta su posición en la portada -->
   <div class="site-loader" id="siteLoader" role="status" aria-label="Cargando SEO Repuestos">
@@ -171,7 +180,7 @@
 
           <h1 class="hero-title st" id="hero-title" style="--d:3">
             <span class="hero-plus"><span class="sr-only">Más de </span><span aria-hidden="true">+</span>10</span>
-            <span class="hero-years">Años de<br><em>experiencia</em></span>
+            <span class="hero-years">Años de <em>experiencia</em></span>
           </h1>
 
           <p class="hero-sub st" style="--d:4">Respuesta rápida a tus requerimientos: neumáticos, repuestos y lubricantes con <strong>stock inmediato</strong> y <strong>entrega en terreno</strong>.</p>
@@ -184,10 +193,10 @@
           </div>
 
           <div class="hero-photos st" style="--d:6" aria-hidden="true">
-            <span class="hero-photo" style="background-image:url('img/fotos_seo/10.jpeg')"></span>
-            <span class="hero-photo" style="background-image:url('img/fotos_seo/15.jpeg')"></span>
-            <span class="hero-photo" style="background-image:url('img/fotos_seo/17.jpeg')"></span>
             <span class="hero-photo" style="background-image:url('img/fotos_seo/26.jpeg')"></span>
+            <span class="hero-photo" style="background-image:url('img/fotos_seo/LUB-3.jpg')"></span>
+            <span class="hero-photo" style="background-image:url('img/fotos_seo/balata_frasle.jpg')"></span>
+            <span class="hero-photo" style="background-image:url('img/fotos_seo/filtro_fleetguard.jpg')"></span>
           </div>
         </div>
       </div>
@@ -195,7 +204,8 @@
 
     <!-- 1 PRODUCTOS -->
     <section class="scene scene-products" data-name="productos" aria-labelledby="products-title" aria-hidden="true">
-      <div class="tab-wheel wheel-products" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-tr" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-bl" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
       <div class="scene-inner products-inner">
         <div class="products-head st" style="--d:1">
           <h2 class="t split products-title" id="products-title">Repuestos, filtros y frenos</h2>
@@ -267,7 +277,8 @@
 
     <!-- 2 COBERTURA -->
     <section class="scene scene-coverage" data-name="cobertura" aria-labelledby="coverage-title" aria-hidden="true">
-      <div class="tab-wheel wheel-coverage" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-tr" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-bl" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
       <div class="scene-inner coverage-layout">
         <div class="coverage-copy">
           <div class="eyebrow st" style="--d:1">Atacama + Coquimbo</div>
@@ -370,47 +381,39 @@
 
     <!-- 3 NEUMÁTICOS -->
     <section class="scene scene-tires" data-name="catalogo" aria-labelledby="tires-title" aria-hidden="true">
-      <div class="tab-wheel wheel-tires" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-tr" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
+      <div class="tab-wheel corner-bl" aria-hidden="true"><svg><use href="#scene-wheel"/></svg></div>
       <div class="scene-inner tires-inner">
         <div class="section-head tires-head">
           <div>
             <div class="eyebrow st" style="--d:1"><span class="live-dot"></span>Catálogo por producto</div>
             <h2 class="t st" style="--d:2" id="tires-title">Catálogo de productos</h2>
-            <p class="sub st" style="--d:3">Selecciona una categoría para ver su catálogo.</p>
+            <p class="sub st" style="--d:3">Selecciona una categoría para ver sus productos.</p>
           </div>
         </div>
 
-        <div class="catalog-types st" style="--d:4" data-no-swipe aria-label="Tipos de productos">
-          <button class="catalog-type" type="button" data-catalog-type="neumaticos" aria-haspopup="dialog">
-            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#tire-icon"/></svg></span>
-            <span class="catalog-type-label">Neumáticos</span>
-            <span class="catalog-type-tag">Catálogo PDF</span>
-          </button>
-          <button class="catalog-type" type="button" data-catalog-type="lubricantes" aria-haspopup="dialog">
-            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#drop"/></svg></span>
-            <span class="catalog-type-label">Lubricantes</span>
-            <span class="catalog-type-tag">Próximamente</span>
-          </button>
-          <button class="catalog-type" type="button" data-catalog-type="repuestos" aria-haspopup="dialog">
-            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#wrench"/></svg></span>
-            <span class="catalog-type-label">Repuestos</span>
-            <span class="catalog-type-tag">Próximamente</span>
-          </button>
-          <button class="catalog-type" type="button" data-catalog-type="filtros" aria-haspopup="dialog">
-            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#filter"/></svg></span>
-            <span class="catalog-type-label">Filtros</span>
-            <span class="catalog-type-tag">Próximamente</span>
-          </button>
-          <button class="catalog-type" type="button" data-catalog-type="frenos" aria-haspopup="dialog">
-            <span class="catalog-type-icon"><svg aria-hidden="true"><use href="#brake"/></svg></span>
-            <span class="catalog-type-label">Frenos</span>
-            <span class="catalog-type-tag">Próximamente</span>
-          </button>
+        <div class="catalog-types st" style="--d:4;--cols:<?= max(3, min(5, $catalogoTotal)) ?>" data-no-swipe aria-label="Tipos de productos">
+          <?php foreach ($catalogoPreview as $i => $cat): ?>
+            <?php $catProductos = count($cat['productos']); ?>
+            <a class="catalog-type catalog-type-link" href="catalogo.php?cat=<?= rawurlencode($cat['id']) ?>">
+              <span class="catalog-type-media"><img src="<?= catalogo_e($cat['imagen']) ?>" alt="" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" decoding="async"></span>
+              <span class="catalog-type-label"><?= catalogo_e($cat['titulo']) ?></span>
+              <span class="catalog-type-tag"><?= $catProductos ?> <?= $catProductos === 1 ? 'producto' : 'productos' ?></span>
+            </a>
+          <?php endforeach; ?>
+          <?php if ($catalogoTotal === 0): ?>
+            <p class="catalog-preview-empty">Estamos preparando el catálogo. <a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes" target="_blank" rel="noopener">Consúltanos por WhatsApp</a>.</p>
+          <?php endif; ?>
         </div>
 
         <div class="tire-types-foot st" style="--d:5">
           <span><i></i> También para autos, camionetas, agrícola y grúas horquilla</span>
           <a href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20necesito%20otra%20medida%20de%20neum%C3%A1tico" target="_blank" rel="noopener">¿Otra medida? Consulta aquí <svg><use href="#arrow"/></svg></a>
+        </div>
+
+        <div class="catalog-footer-cta st" style="--d:6">
+          <a class="btn y" href="catalogo.php"><?= $catalogoTotal > 5 ? 'Ver las ' . $catalogoTotal . ' categorías' : 'Ver catálogo completo' ?> <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="catalog-preview-link" href="catalogo.php">Buscar y cotizar en el catálogo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -519,44 +522,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Modal de catálogo por tipo -->
-  <div class="catalog-modal" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle" hidden>
-    <div class="catalog-modal-backdrop" data-catalog-close></div>
-    <div class="catalog-modal-panel">
-      <header class="catalog-modal-head">
-        <div>
-          <span class="catalog-modal-kicker" id="catalogModalKicker">Catálogo · PDF oficial</span>
-          <h3 id="catalogModalTitle">Neumáticos</h3>
-        </div>
-        <button type="button" class="catalog-modal-close" data-catalog-close aria-label="Cerrar catálogo">
-          <svg aria-hidden="true"><use href="#close"/></svg>
-        </button>
-      </header>
-      <div class="catalog-modal-body">
-        <div class="catalog-pdf-wrap" id="catalogPdfWrap" hidden>
-          <div class="catalog-pdf-scroll" id="catalogPdfScroll">
-            <div class="catalog-pdf-pages" id="catalogPdfPages"></div>
-          </div>
-          <div class="catalog-pdf-loading" id="catalogPdfLoading"><i></i><span id="catalogPdfStatus">Cargando catálogo…</span></div>
-        </div>
-        <div class="catalog-modal-empty" id="catalogModalEmpty" hidden>
-          <p id="catalogModalEmptyText">Estamos preparando este catálogo.</p>
-          <a class="btn y sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-        </div>
-      </div>
-      <footer class="catalog-modal-foot">
-        <p id="catalogModalNote">Catálogo oficial de neumáticos en PDF.</p>
-        <div class="catalog-modal-actions">
-          <a class="btn line sm" id="catalogPdfOpen" href="catalogo_neumaticos.pdf" target="_blank" rel="noopener">Abrir PDF</a>
-          <a class="btn y sm" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20necesito%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">Consultar por WhatsApp <svg><use href="#arrow"/></svg></a>
-        </div>
-      </footer>
-    </div>
-  </div>
-
-  <!-- Bloqueo de interacción durante el tutorial -->
-  <div class="catalog-tutorial-lock" id="catalogTutorialLock" aria-hidden="true" hidden></div>
 
   <!-- Toast de notificación -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

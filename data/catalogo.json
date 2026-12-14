@@ -1,0 +1,265 @@
+{
+    "actualizado": "2026-12-13T22:46:12+00:00",
+    "categorias": [
+        {
+            "id": "c-7935afa69652",
+            "titulo": "Neumáticos",
+            "descripcion": "Neumáticos para camiones, buses, autos, camionetas, maquinaria agrícola y grúas horquilla. Medidas y marcas con stock inmediato para que tu flota siga rodando.",
+            "imagen": "img/fotos_seo/26.jpeg",
+            "creado": "2026-12-13T20:00:00+00:00",
+            "productos": [
+                {
+                    "id": "p-a590960efba5",
+                    "titulo": "295/80R22.5 SUPERMEALLIR SM994",
+                    "descripcion": "Direccional rodado libre. 18 telas, gran rendimiento, mediana y largas distancias. Entrega inmediata.",
+                    "precio": "$175.000 + IVA",
+                    "imagen": "img/productos/sm994.webp"
+                },
+                {
+                    "id": "p-c1c68eecc994",
+                    "titulo": "11R22.5 SUPERMEALLIR SM997",
+                    "descripcion": "Direccional mixto. 18 telas, desgaste uniforme, excelente rendimiento y buen kilometraje. Entrega inmediata.",
+                    "precio": "$154.900 + IVA",
+                    "imagen": "img/productos/sm997.webp"
+                },
+                {
+                    "id": "p-d8bd128eb0e9",
+                    "titulo": "295/80R22.5 SUPERMEALLIR SM998",
+                    "descripcion": "Tracción mixto. 18 telas, buen desempeño dentro y fuera de carretera, excelente rendimiento y buen kilometraje.",
+                    "precio": "$196.000 + IVA",
+                    "imagen": "img/productos/sm998.webp"
+                },
+                {
+                    "id": "p-df0c4ffd106e",
+                    "titulo": "295/80R22.5 SUPERMEALLIR SUPER92",
+                    "descripcion": "Tracción faena. 18 telas, excelente rendimiento dentro y fuera de carretera y buen kilometraje.",
+                    "precio": "$199.000 + IVA",
+                    "imagen": "img/productos/super92.webp"
+                },
+                {
+                    "id": "p-7d4cb16e2a8f",
+                    "titulo": "11R22.5 HAIDA HD776",
+                    "descripcion": "Tracción faena. 18 telas, buen agarre y tracción, excelente rendimiento y buen kilometraje.",
+                    "precio": "$209.000 + IVA",
+                    "imagen": "img/productos/hd776.webp"
+                },
+                {
+                    "id": "p-8c389b1bca13",
+                    "titulo": "12R22.5 COPARTNER CP776",
+                    "descripcion": "Tracción faena. 18 telas, excelente agarre y tracción, buen kilometraje. Entrega inmediata.",
+                    "precio": "$239.000 + IVA",
+                    "imagen": "img/productos/cp776-12r22.webp"
+                },
+                {
+                    "id": "p-4034b190ef75",
+                    "titulo": "295/80R22.5 MAXWIND MAX99",
+                    "descripcion": "Dirección carretera. 18 telas, eje direccional con excelente rendimiento y gran desempeño.",
+                    "precio": "$210.000 + IVA",
+                    "imagen": "img/productos/max99.webp"
+                },
+                {
+                    "id": "p-ad45055a0885",
+                    "titulo": "295/80R22.5 18PR AEOLUS ASR69",
+                    "descripcion": "Dirección carretera. Baja generación de calor, antiderrape, baja resistencia al rodamiento y emisión de sonidos. Resistente, duradero y seguro.",
+                    "precio": "$269.900 + IVA",
+                    "imagen": "img/productos/asr69.webp"
+                },
+                {
+                    "id": "p-54b5438da3d2",
+                    "titulo": "295/80R22.5 MAXWIND MAX96",
+                    "descripcion": "Tracción carretera. 18 telas, gran rendimiento kilométrico, larga vida útil y 10 pulgadas de ancho.",
+                    "precio": "$205.000 + IVA",
+                    "imagen": "img/productos/max96.webp"
+                },
+                {
+                    "id": "p-48e0c46a4c47",
+                    "titulo": "295/80R22.5 MAXWIND WM887",
+                    "descripcion": "Tracción carretera. 18 telas, excelente agarre y tracción, gran desempeño.",
+                    "precio": "$186.900 + IVA",
+                    "imagen": "img/productos/wm887.webp"
+                },
+                {
+                    "id": "p-bea565899d06",
+                    "titulo": "1200R24 COPARTNER CP776",
+                    "descripcion": "Tracción faena. 22 telas, excelente agarre y tracción. Índice de carga 4500/4000 kg.",
+                    "precio": "$325.900 + IVA",
+                    "imagen": "img/productos/cp776-1200r24.webp"
+                },
+                {
+                    "id": "p-eb34e8da2065",
+                    "titulo": "215/75R17.5 TRIANGLE TR685",
+                    "descripcion": "Toda posición. 16 telas, larga vida útil y alto desempeño.",
+                    "precio": "$109.000 a pagar",
+                    "imagen": "img/productos/tr685.webp"
+                },
+                {
+                    "id": "p-d772b079f798",
+                    "titulo": "235/75R17.5 COPARTNER CP985",
+                    "descripcion": "Toda posición. 18 telas, larga vida útil y alto desempeño.",
+                    "precio": "$146.000 a pagar",
+                    "imagen": "img/productos/cp985.webp"
+                },
+                {
+                    "id": "p-a40f49dd9dc8",
+                    "titulo": "13R22.5 COPARTNER CP183",
+                    "descripcion": "Gran capacidad de agarre. 20 telas, gran resistencia al desgaste y buena capacidad de carga.",
+                    "precio": "$249.000 + IVA",
+                    "imagen": "img/productos/cp183.webp"
+                },
+                {
+                    "id": "p-8f11d5fe8076",
+                    "titulo": "13R22.5 COPARTNER CP762",
+                    "descripcion": "Tracción faena. 18 telas, resistente a la abrasión y gran capacidad de carga.",
+                    "precio": "$241.000 + IVA",
+                    "imagen": "img/productos/cp762.webp"
+                },
+                {
+                    "id": "p-e8a684357427",
+                    "titulo": "275/70R22.5 COPARTNER CP928",
+                    "descripcion": "Lineal. 18 telas, gran kilometraje, gran resistencia al desgaste y surcos con bota piedras.",
+                    "precio": "$159.900 + IVA",
+                    "imagen": "img/productos/cp928.webp"
+                },
+                {
+                    "id": "p-1f3b7d8ca5fb",
+                    "titulo": "12.5/80-18 SUPERGUIDER QH603",
+                    "descripcion": "R4 industrial. 14 telas, buen rendimiento y resistencia a cortes y abrasión.",
+                    "precio": "$199.000 + IVA",
+                    "imagen": "img/productos/qh603.webp"
+                },
+                {
+                    "id": "p-5ff1e4256747",
+                    "titulo": "12.5/80-18 TOTAL TRUST R4-1",
+                    "descripcion": "R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.",
+                    "precio": "$179.900 + IVA",
+                    "imagen": "img/productos/r4-1.webp"
+                },
+                {
+                    "id": "p-40241e50d4db",
+                    "titulo": "19.5L24 SUPERGUIDER QH601",
+                    "descripcion": "R4 industrial. 16 telas, buen rendimiento y resistencia a cortes y abrasión.",
+                    "precio": "$395.000 + IVA",
+                    "imagen": "img/productos/qh601.webp"
+                },
+                {
+                    "id": "p-941f62620c9f",
+                    "titulo": "19.5L24 TOTAL TRUST R4-2",
+                    "descripcion": "R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.",
+                    "precio": "$359.000 + IVA",
+                    "imagen": "img/productos/r4-2.webp"
+                }
+            ]
+        },
+        {
+            "id": "c-82fea33f04ae",
+            "titulo": "Lubricantes",
+            "descripcion": "Aceites de motor, transmisión e hidráulicos, además de grasas y aditivos. Lubricación confiable para camiones y buses que trabajan todos los días.",
+            "imagen": "img/fotos_seo/LUB-3.jpg",
+            "creado": "2026-12-13T20:00:00+00:00",
+            "productos": [
+                {
+                    "id": "p-02849342a9a0",
+                    "titulo": "Lubricante Mobil Delvac",
+                    "descripcion": "Aceite de motor diésel Mobil Delvac para camiones y buses. Disponible en tambor y caja de 4 litros; consulta la presentación que necesitas.",
+                    "precio": "A cotizar",
+                    "imagen": "img/fotos_seo/LUB-1.jpg"
+                },
+                {
+                    "id": "p-0b3485320a1e",
+                    "titulo": "Lubricante Esso Ultra 10W-40",
+                    "descripcion": "Aceite de motor diésel Esso Ultra 10W-40 para camiones y buses. Disponible en tambor; consulta stock y presentación.",
+                    "precio": "A cotizar",
+                    "imagen": "img/fotos_seo/LUB-3.jpg"
+                }
+            ]
+        },
+        {
+            "id": "c-7ff84cd9fdbc",
+            "titulo": "Frenos y balatas",
+            "descripcion": "Balatas, discos, tambores y kits de freno para vehículos de carga y transporte de pasajeros. Frenado seguro con repuestos de marcas reconocidas.",
+            "imagen": "img/fotos_seo/balata_frasle.jpg",
+            "creado": "2026-12-13T20:00:00+00:00",
+            "productos": [
+                {
+                    "id": "p-d3e622d19e3c",
+                    "titulo": "Balatas delanteras para camión",
+                    "descripcion": "Juego de balatas para eje delantero de camiones y buses. Compuesto de alto rendimiento y frenado parejo con carga.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-200feadbed43",
+                    "titulo": "Balatas traseras para camión",
+                    "descripcion": "Balatas para eje trasero, resistentes al calor y al desgaste en operación continua.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-41baca8bc0e2",
+                    "titulo": "Disco de freno para bus",
+                    "descripcion": "Disco ventilado para buses de transporte de pasajeros. Buena disipación térmica y durabilidad.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-fd8a01f44cb0",
+                    "titulo": "Tambor de freno para camión",
+                    "descripcion": "Tambor de freno de alta resistencia para ejes de carga. Acabado balanceado para evitar vibraciones.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-466617ca43ca",
+                    "titulo": "Kit de válvulas y resortes de freno",
+                    "descripcion": "Kit de reparación para sistema de freno de aire. Incluye válvulas, resortes y sellos para mantenimiento preventivo.",
+                    "precio": "",
+                    "imagen": ""
+                }
+            ]
+        },
+        {
+            "id": "c-d9acb7912301",
+            "titulo": "Filtros",
+            "descripcion": "Filtros de aceite, aire, combustible y separadores de agua. Protege el motor y alarga la vida de tu equipo con recambios de calidad.",
+            "imagen": "img/fotos_seo/filtro_fleetguard.jpg",
+            "creado": "2026-12-13T20:00:00+00:00",
+            "productos": [
+                {
+                    "id": "p-d575cdc19069",
+                    "titulo": "Filtro de aceite Fleetguard",
+                    "descripcion": "Filtro de aceite de alta eficiencia para motores diésel. Retiene partículas finas y protege el motor.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-f8a03634ab69",
+                    "titulo": "Filtro de aire primario",
+                    "descripcion": "Filtro de aire para camiones y buses que operan en rutas de polvo. Alto caudal y retención de partículas.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-ecbb9d9cfae4",
+                    "titulo": "Separador de agua y combustible",
+                    "descripcion": "Filtro separador para proteger el sistema de inyección diésel. Retiene agua y sedimentos.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-77af884dff65",
+                    "titulo": "Filtro hidráulico",
+                    "descripcion": "Filtro para sistemas hidráulicos de maquinaria y camiones. Mantiene la presión y protege los componentes.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-2656e5a6ebf8",
+                    "titulo": "Filtro de aire secundario",
+                    "descripcion": "Filtro de seguridad para el sistema de admisión. Refuerza la protección del motor en faena.",
+                    "precio": "",
+                    "imagen": ""
+                }
+            ]
+        }
+    ]
+}
