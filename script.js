@@ -258,10 +258,6 @@
     var trigger = event.target.closest('[data-go]');
     if (!trigger) return;
     event.preventDefault();
-    if (trigger.matches('#dock [data-go="3"]')) {
-      window.location.href = 'catalogo.html';
-      return;
-    }
     var cardIdx = trigger.dataset.card !== undefined ? Number(trigger.dataset.card) : undefined;
     go(Number(trigger.dataset.go), cardIdx);
   });
@@ -272,6 +268,7 @@
   });
 
   window.addEventListener('wheel', function (event) {
+    if (document.querySelector('dialog[open]')) return;
     if (window.innerWidth < 900 || busy || wheelLocked || Math.abs(event.deltaY) < 24) return;
     if (event.target.closest('[data-no-swipe], .dock, .top, .fox')) return;
     var dir = event.deltaY > 0 ? 1 : -1;
@@ -317,11 +314,11 @@
   window.addEventListener('touchstart', function (event) {
     touchX = event.touches[0].clientX;
     touchY = event.touches[0].clientY;
-    touchBlocked = Boolean(event.target.closest('.dock, .top, .fox'));
+    touchBlocked = Boolean(event.target.closest('.dock, .top, .fox, dialog'));
   }, { passive: true });
 
   window.addEventListener('touchend', function (event) {
-    if (touchBlocked || busy) return;
+    if (touchBlocked || busy || document.querySelector('dialog[open]')) return;
     var deltaX = touchX - event.changedTouches[0].clientX;
     var deltaY = touchY - event.changedTouches[0].clientY;
     var horizontal = Math.abs(deltaX) > 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2;
@@ -337,6 +334,7 @@
 
   document.addEventListener('keydown', function (event) {
     if (event.target.closest('input, textarea, select')) return;
+    if (document.querySelector('dialog[open]')) return;
     var horizontalRail = event.target.closest('#cards');
     if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && horizontalRail) return;
 
@@ -565,6 +563,134 @@
   }
 
   /* Catálogo: portada leída desde data/catalogo.json */
+  var catalogById = {};
+  var detailDialog = $('#catDetail');
+  var detailTitle = $('#catDetailTitle');
+  var detailDesc = $('#catDetailDesc');
+  var detailIcon = $('#catDetailIcon');
+  var detailCount = $('#catDetailCount');
+  var detailProducts = $('#catDetailProducts');
+  var detailWa = $('#catDetailWa');
+  var detailTrigger = null;
+
+  function productWord(total) {
+    return total === 1 ? 'producto' : 'productos';
+  }
+
+  function productWhatsapp(title) {
+    return 'https://wa.me/56992550408?text=' +
+      encodeURIComponent('Hola SEO Repuestos SPA, quisiera cotizar ' + title + '.');
+  }
+
+  function categoryIdFromHref(href) {
+    var match = /[?&]cat=([^&#]+)/.exec(href || '');
+    if (!match) return '';
+    try {
+      return decodeURIComponent(match[1]);
+    } catch (error) {
+      return match[1];
+    }
+  }
+
+  function closeCatalogDetail() {
+    if (detailDialog && detailDialog.open) detailDialog.close();
+  }
+
+  function fillCatalogDetail(category) {
+    if (!detailDialog || !category) return;
+    var products = category.productos || [];
+    if (detailTitle) detailTitle.textContent = category.titulo;
+    if (detailDesc) detailDesc.textContent = category.descripcion;
+    if (detailIcon) {
+      if (category.imagen) detailIcon.src = category.imagen;
+      detailIcon.alt = '';
+    }
+    if (detailCount) detailCount.textContent = products.length + ' ' + productWord(products.length);
+    if (detailWa) detailWa.href = productWhatsapp(category.titulo);
+    if (detailProducts) {
+      detailProducts.innerHTML = '';
+      if (!products.length) {
+        var empty = document.createElement('p');
+        empty.className = 'cat-detail-empty';
+        empty.textContent = 'Los productos de esta categoría se están actualizando. Escríbenos y te cotizamos.';
+        detailProducts.appendChild(empty);
+      }
+      products.forEach(function (product) {
+        var article = document.createElement('article');
+        article.className = 'cat-product';
+
+        var media = document.createElement('div');
+        media.className = 'cat-product-media' + (product.imagen ? '' : ' is-empty');
+        if (product.imagen) {
+          var photo = document.createElement('img');
+          photo.src = product.imagen;
+          photo.alt = product.titulo || '';
+          photo.loading = 'lazy';
+          photo.decoding = 'async';
+          media.appendChild(photo);
+        } else {
+          media.innerHTML = '<svg aria-hidden="true"><use href="#image"></use></svg>';
+        }
+
+        var body = document.createElement('div');
+        body.className = 'cat-product-body';
+
+        var name = document.createElement('h3');
+        name.textContent = product.titulo || '';
+
+        var price = document.createElement('b');
+        price.className = 'cat-product-price';
+        price.textContent = (product.precio || '').trim() || 'A cotizar';
+
+        var copy = document.createElement('p');
+        copy.textContent = product.descripcion || '';
+
+        var link = document.createElement('a');
+        link.className = 'cat-product-wa';
+        link.href = productWhatsapp(product.titulo || category.titulo);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.innerHTML = 'Cotizar <svg aria-hidden="true"><use href="#arrow"></use></svg>';
+
+        body.appendChild(name);
+        body.appendChild(price);
+        body.appendChild(copy);
+        body.appendChild(link);
+        article.appendChild(media);
+        article.appendChild(body);
+        detailProducts.appendChild(article);
+      });
+    }
+  }
+
+  function openCatalogDetail(category, trigger) {
+    if (!detailDialog || !category) return;
+    detailTrigger = trigger || null;
+    fillCatalogDetail(category);
+    if (detailDialog.open) detailDialog.close();
+    try {
+      detailDialog.showModal();
+    } catch (error) {
+      detailDialog.setAttribute('open', '');
+    }
+  }
+
+  if (detailDialog) {
+    $$('[data-cat-close]', detailDialog).forEach(function (element) {
+      element.addEventListener('click', function (event) {
+        event.preventDefault();
+        closeCatalogDetail();
+      });
+    });
+    detailDialog.addEventListener('click', function (event) {
+      if (event.target === detailDialog) closeCatalogDetail();
+    });
+    detailDialog.addEventListener('close', function () {
+      if (detailTrigger && document.contains(detailTrigger)) detailTrigger.focus();
+      detailTrigger = null;
+    });
+  }
+
   function renderCatalogPreview(categories) {
     var box = $('#catalogPreview');
     if (!box) return;
@@ -623,7 +749,19 @@
   }
 
   function initCatalogPreview() {
-    if (!$('#catalogPreview') || typeof fetch !== 'function') return;
+    var previewBox = $('#catalogPreview');
+    if (previewBox) {
+      previewBox.addEventListener('click', function (event) {
+        var link = event.target.closest('a.catalog-type-link');
+        if (!link || event.defaultPrevented) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        var category = catalogById[categoryIdFromHref(link.getAttribute('href'))];
+        if (!category) return;
+        event.preventDefault();
+        openCatalogDetail(category, link);
+      });
+    }
+    if (!previewBox || typeof fetch !== 'function') return;
     fetch('data/catalogo.json', { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('No se pudo cargar el catálogo.');
@@ -642,12 +780,31 @@
               imagen.indexOf('..') !== -1 ||
               !/^img\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:jpe?g|png|webp|avif)$/i.test(imagen)) return;
           seen[id] = true;
-          var products = Array.isArray(item.productos) ? item.productos.filter(function (product) {
-            return product && typeof product === 'object' &&
-              String(product.titulo || '').trim() && String(product.descripcion || '').trim();
-          }) : [];
-          categories.push({ id: id, titulo: titulo, imagen: imagen, productos: products });
+          var products = [];
+          if (Array.isArray(item.productos)) {
+            item.productos.forEach(function (product) {
+              if (!product || typeof product !== 'object') return;
+              var productTitle = String(product.titulo || '').trim();
+              var productDescription = String(product.descripcion || '').trim();
+              if (!productTitle || !productDescription) return;
+              var productImage = String(product.imagen || '').trim().replace(/\\/g, '/').replace(/\/+/g, '/');
+              if (productImage && (productImage.indexOf('..') !== -1 ||
+                  !/^img\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:jpe?g|png|webp|avif)$/i.test(productImage))) {
+                productImage = '';
+              }
+              products.push({
+                id: String(product.id || '').trim(),
+                titulo: productTitle,
+                descripcion: productDescription,
+                precio: String(product.precio || '').trim(),
+                imagen: productImage
+              });
+            });
+          }
+          categories.push({ id: id, titulo: titulo, descripcion: String(item.descripcion || '').trim(), imagen: imagen, productos: products });
         });
+        catalogById = {};
+        categories.forEach(function (category) { catalogById[category.id] = category; });
         renderCatalogPreview(categories);
       })
       .catch(function () {});
