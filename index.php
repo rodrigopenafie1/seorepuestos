@@ -245,16 +245,16 @@ $catalogoTotal = count($catalogoCategorias);
           <div class="brands-marquee">
             <div class="marquee-row">
               <div class="marquee-track">
-                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="Armour" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="BKT" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="Bridgestone" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="Firestone" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="Goodride" width="300" height="120"></a>
-                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Armour" target="_blank" rel="noopener"><img src="img/marcas/armour.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Maxwind" target="_blank" rel="noopener"><img src="img/marcas/maxwind.webp" alt="Maxwind" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20BKT" target="_blank" rel="noopener"><img src="img/marcas/bkt.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Bridgestone" target="_blank" rel="noopener"><img src="img/marcas/bridgestone.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Firestone" target="_blank" rel="noopener"><img src="img/marcas/firestone.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodride" target="_blank" rel="noopener"><img src="img/marcas/goodride.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Maxwind" target="_blank" rel="noopener"><img src="img/marcas/maxwind.webp" alt="" width="300" height="120"></a>
               </div>
             </div>
 
@@ -262,10 +262,12 @@ $catalogoTotal = count($catalogoCategorias);
               <div class="marquee-track">
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="Goodyear" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="Kumho Tires" width="300" height="120"></a>
+                <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20OPartner" target="_blank" rel="noopener"><img src="img/marcas/opartner.webp" alt="OPartner" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="Pirelli" width="300" height="120"></a>
                 <a class="brand-pill" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="Triangle" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Goodyear" target="_blank" rel="noopener"><img src="img/marcas/goodyear.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Kumho" target="_blank" rel="noopener"><img src="img/marcas/kumho.webp" alt="" width="300" height="120"></a>
+                <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20OPartner" target="_blank" rel="noopener"><img src="img/marcas/opartner.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Pirelli" target="_blank" rel="noopener"><img src="img/marcas/pirelli.webp" alt="" width="300" height="120"></a>
                 <a class="brand-pill" aria-hidden="true" tabindex="-1" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quiero%20cotizar%20neum%C3%A1ticos%20Triangle" target="_blank" rel="noopener"><img src="img/marcas/triangle.webp" alt="" width="300" height="120"></a>
               </div>
@@ -505,7 +507,7 @@ $catalogoTotal = count($catalogoCategorias);
             </a>
             <button type="button" class="data-item copy-trigger" data-copy="76.598.289-8" data-msg="RUT copiado al portapapeles">
               <span class="data-icon"><svg><use href="#copy"/></svg></span>
-              <span class="data-copy"><small>RUT · Toca para copiar</small><b>76.598.289-8</b></span>
+              <span class="data-copy"><small>RUT</small><b>76.598.289-8</b></span>
               <svg class="data-arrow"><use href="#arrow"/></svg>
             </button>
             <a class="data-item" href="https://www.google.com/maps/search/?api=1&query=Andr%C3%A9s+Juli%C3%A1+118%2C+Coquimbo" target="_blank" rel="noopener">
