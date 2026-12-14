@@ -8,10 +8,6 @@
     return Array.prototype.slice.call((context || document).querySelectorAll(selector));
   };
 
-  var body = document.body;
-  var isAdmin = body.classList.contains('is-admin');
-  var csrf = ($('meta[name="csrf-token"]') || {}).content || '';
-
   var grid = $('#catGrid');
   var search = $('#catSearch');
   var searchClear = $('#catSearchClear');
@@ -36,13 +32,10 @@
   var detailCloseBtn = $('.cat-dialog-close', detail);
   var detailTrigger = null;
 
-  /* Los diálogos que vienen abiertos desde el servidor se "mejoran" a modales:
-     primero se cierran (sin listeners todavía) y luego se abren con showModal. */
-  var initialDetail = detail && detail.open ? body.dataset.open || '' : '';
-  var login = $('#catLogin');
-  var initialLogin = login && login.open ? true : false;
-  if (detail && detail.open) detail.close();
-  if (login && login.open) login.close();
+  var initialDetail = '';
+  try {
+    initialDetail = new URLSearchParams(window.location.search).get('cat') || '';
+  } catch (error) {}
 
   function normalize(value) {
     return (value || '')
@@ -296,13 +289,13 @@
       window.setTimeout(function () { detailCloseBtn.focus(); }, 60);
     }
     try {
-      history.replaceState(null, '', 'catalogo.php?cat=' + encodeURIComponent(id));
+      history.replaceState(null, '', 'catalogo.html?cat=' + encodeURIComponent(id));
     } catch (error) {}
   }
 
   function closeDetail() {
     closeDialog(detail);
-    try { history.replaceState(null, '', 'catalogo.php'); } catch (error) {}
+    try { history.replaceState(null, '', 'catalogo.html'); } catch (error) {}
   }
 
   if (detail) {
@@ -316,7 +309,7 @@
       if (event.target === detail) closeDetail();
     });
     detail.addEventListener('close', function () {
-      try { history.replaceState(null, '', 'catalogo.php'); } catch (error) {}
+      try { history.replaceState(null, '', 'catalogo.html'); } catch (error) {}
       if (detailTrigger && document.contains(detailTrigger)) detailTrigger.focus();
       detailTrigger = null;
     });
@@ -330,42 +323,6 @@
       event.preventDefault();
       openDetail(link.dataset.catOpen, link);
     });
-  }
-
-  if (initialDetail) {
-    var initialCard = findCard(initialDetail);
-    if (initialCard) fillDetail(initialCard);
-    if (detail) {
-      openDialog(detail);
-      if (detailCloseBtn) {
-        window.setTimeout(function () { detailCloseBtn.focus(); }, 80);
-      }
-    }
-  }
-
-  /* ------------------------------- Login ----------------------------------- */
-  function openLogin() {
-    if (!login) return;
-    openDialog(login);
-    var password = $('#catPassword');
-    if (password) window.setTimeout(function () { password.focus(); }, 80);
-  }
-
-  if (login) {
-    $$('[data-cat-login-close]', login).forEach(function (element) {
-      element.addEventListener('click', function (event) {
-        event.preventDefault();
-        closeDialog(login);
-        try { history.replaceState(null, '', 'catalogo.php'); } catch (error) {}
-      });
-    });
-    login.addEventListener('click', function (event) {
-      if (event.target === login) {
-        closeDialog(login);
-        try { history.replaceState(null, '', 'catalogo.php'); } catch (error) {}
-      }
-    });
-    if (initialLogin || body.dataset.login === '1') openLogin();
   }
 
   /* ------------------------------ Notificaciones --------------------------- */
@@ -422,7 +379,7 @@
 
     var hit = document.createElement('a');
     hit.className = 'cat-card-hit';
-    hit.href = 'catalogo.php?cat=' + encodeURIComponent(category.id);
+    hit.href = 'catalogo.html?cat=' + encodeURIComponent(category.id);
     hit.dataset.catOpen = category.id;
     hit.setAttribute('aria-label', 'Ver productos de ' + category.titulo);
 
@@ -430,752 +387,187 @@
     article.appendChild(content);
     article.appendChild(hit);
 
-    if (isAdmin) {
-      var admin = document.createElement('div');
-      admin.className = 'cat-card-admin';
-
-      var edit = document.createElement('button');
-      edit.type = 'button';
-      edit.className = 'cat-icon-btn';
-      edit.dataset.catEdit = category.id;
-      edit.setAttribute('aria-label', 'Editar ' + category.titulo);
-      edit.title = 'Editar';
-      edit.innerHTML = '<svg aria-hidden="true"><use href="#pencil"></use></svg>';
-
-      var remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'cat-icon-btn is-danger';
-      remove.dataset.catDelete = category.id;
-      remove.setAttribute('aria-label', 'Eliminar ' + category.titulo);
-      remove.title = 'Eliminar';
-      remove.innerHTML = '<svg aria-hidden="true"><use href="#trash"></use></svg>';
-
-      admin.appendChild(edit);
-      admin.appendChild(remove);
-      article.appendChild(admin);
-    }
-
     return article;
   }
 
-  function upsertCard(category) {
-    if (!grid || !category) return;
-    var node = buildCard(category);
-    var existing = findCard(category.id);
-    if (existing) existing.replaceWith(node);
-    else grid.prepend(node);
-    applyFilter();
+  /* ------------------------------- Datos JSON ------------------------------ */
+  function cleanText(value) {
+    if (value === null || value === undefined || typeof value === 'object') return '';
+    return String(value).trim();
   }
 
-  /* ------------------------------- Administración -------------------------- */
-  if (isAdmin) {
-    var editor = $('#catEditor');
-    var form = $('#catForm');
-    var editorTitle = $('#catEditorTitle');
-    var submit = $('#catSubmit');
-    var submitLabel = submit ? submit.querySelector('span') : null;
-    var formError = $('#catFormError');
-    var titleInput = $('#catTitulo');
-    var descInput = $('#catDescripcion');
-    var idInput = $('#catId');
-    var descCount = $('#catDescCount');
-    var titleError = $('#catTituloError');
-    var descError = $('#catDescError');
-    var imgError = $('#catImgError');
-    var drop = $('#catDrop');
-    var fileInput = $('#catImagen');
-    var preview = $('#catImgPreview');
-    var dropEmpty = $('#catDropEmpty');
-    var imgClear = $('#catImgClear');
-    var productsBox = $('#catProducts');
-    var productsError = $('#catProductsError');
-    var addProductBtn = $('#catAddProduct');
-    var productTemplate = $('#catProductTemplate');
-    var productsInput = $('#catProductos');
-    var productSeq = 0;
+  function simpleHash(value) {
+    var hash = 2166136261;
+    for (var i = 0; i < value.length; i++) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return ('00000000' + (hash >>> 0).toString(16)).slice(-8);
+  }
 
-    var editingId = '';
-    var existingImage = '';
-    var previewUrl = '';
-    var pendingUploads = 0;
+  function validImagePath(value) {
+    var path = cleanText(value).replace(/\\/g, '/').replace(/\/+/g, '/');
+    if (!path || path.length > 255 || path.indexOf('..') !== -1) return '';
+    return /^img\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:jpe?g|png|webp|avif)$/i.test(path) ? path : '';
+  }
 
-    var deleteDialog = $('#catDelete');
-    var deleteName = $('#catDeleteName');
-    var deleteError = $('#catDeleteError');
-    var deleteConfirm = $('#catDeleteConfirm');
-    var deletingId = '';
+  function normalizeProduct(raw, fallbackKey) {
+    if (!raw || typeof raw !== 'object') return null;
+    var titulo = cleanText(raw.titulo);
+    var descripcion = cleanText(raw.descripcion);
+    var precio = cleanText(raw.precio);
+    var imagen = validImagePath(raw.imagen);
+    if (!titulo || !descripcion) return null;
+    var id = cleanText(raw.id);
+    if (!/^p-[a-f0-9]{12}$/.test(id)) {
+      id = 'p-' + (simpleHash(fallbackKey + '|' + titulo + '|' + descripcion + '|' + precio) + simpleHash(titulo + descripcion)).slice(0, 12);
+    }
+    return { id: id, titulo: titulo, descripcion: descripcion, precio: precio, imagen: imagen };
+  }
 
-    function updateCounter() {
-      if (descCount && descInput) descCount.textContent = String(descInput.value.length);
+  function normalizeCategory(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var id = cleanText(raw.id);
+    var titulo = cleanText(raw.titulo);
+    var descripcion = cleanText(raw.descripcion);
+    var imagen = validImagePath(raw.imagen);
+    if (!/^c-[a-f0-9]{12}$/.test(id) || !titulo || !descripcion || !imagen) return null;
+    var productos = [];
+    var vistos = {};
+    var rawProductos = Array.isArray(raw.productos) ? raw.productos : [];
+    rawProductos.forEach(function (rawProducto, index) {
+      if (productos.length >= 80) return;
+      var producto = normalizeProduct(rawProducto, id + '|' + index);
+      if (!producto || vistos[producto.id]) return;
+      vistos[producto.id] = true;
+      productos.push(producto);
+    });
+    return { id: id, titulo: titulo, descripcion: descripcion, imagen: imagen, productos: productos };
+  }
+
+  function printDateLabel(value) {
+    var date = value ? new Date(value) : new Date();
+    if (isNaN(date.getTime())) date = new Date();
+    var day = ('0' + date.getDate()).slice(-2);
+    var month = ('0' + (date.getMonth() + 1)).slice(-2);
+    return day + '/' + month + '/' + date.getFullYear();
+  }
+
+  function renderPrint(categories, updatedAt) {
+    var printRoot = $('#catPrint');
+    if (!printRoot) return;
+    $$('.cat-print-cat', printRoot).forEach(function (element) { element.remove(); });
+
+    var totalProducts = 0;
+    categories.forEach(function (category) { totalProducts += category.productos.length; });
+    var meta = $('#catPrintMeta');
+    if (meta) {
+      meta.textContent = categories.length + ' ' + categoryWord(categories.length) + ' · ' +
+        totalProducts + ' ' + productWord(totalProducts) + ' · Actualizado el ' + printDateLabel(updatedAt);
     }
 
-    function hideError(element, input) {
-      if (element) element.hidden = true;
-      if (input) input.classList.remove('is-invalid');
-    }
+    categories.forEach(function (category) {
+      var section = document.createElement('section');
+      section.className = 'cat-print-cat';
 
-    function showFieldError(element, input, message) {
-      if (element) {
-        element.textContent = message;
-        element.hidden = false;
-      }
-      if (input) input.classList.add('is-invalid');
-    }
+      var head = document.createElement('header');
+      head.className = 'cat-print-cat-head';
+      var heading = document.createElement('h2');
+      heading.textContent = category.titulo;
+      var count = document.createElement('span');
+      count.textContent = category.productos.length + ' ' + productWord(category.productos.length);
+      head.appendChild(heading);
+      head.appendChild(count);
+      section.appendChild(head);
 
-    function hideAllErrors() {
-      hideError(formError);
-      hideError(titleError, titleInput);
-      hideError(descError, descInput);
-      hideError(imgError);
-      hideError(productsError);
-      if (productsBox) {
-        $$('.is-invalid', productsBox).forEach(function (input) {
-          input.classList.remove('is-invalid');
-        });
-        $$('[data-product-error]', productsBox).forEach(function (error) {
-          error.hidden = true;
-        });
-      }
-    }
+      var description = document.createElement('p');
+      description.className = 'cat-print-cat-desc';
+      description.textContent = category.descripcion;
+      section.appendChild(description);
 
-    function refreshProductNumbers() {
-      if (!productsBox) return;
-      $$('.cat-product-row', productsBox).forEach(function (row, index) {
-        var number = $('[data-product-num]', row);
-        if (number) number.textContent = String(index + 1);
-      });
-    }
+      category.productos.forEach(function (product) {
+        var article = document.createElement('article');
+        article.className = 'cat-print-product';
 
-    function addProductRow(product) {
-      if (!productsBox || !productTemplate) return null;
-      productSeq++;
-      var fragment = productTemplate.content.cloneNode(true);
-      var row = fragment.querySelector('.cat-product-row');
-      if (!row) return null;
-
-      row.dataset.productId = (product && product.id) || '';
-      row.dataset.imagen = (product && product.imagen) || '';
-      ['titulo', 'precio', 'descripcion'].forEach(function (name) {
-        var input = row.querySelector('[data-product="' + name + '"]');
-        var label = row.querySelector('[data-product-label="' + name + '"]');
-        if (!input) return;
-        var id = 'catProd' + productSeq + name;
-        input.id = id;
-        if (label) label.setAttribute('for', id);
-        if (product && product[name]) input.value = product[name];
-      });
-
-      var fileField = row.querySelector('[data-product-file]');
-      var clearField = row.querySelector('[data-product-clear]');
-      if (row.dataset.imagen) setProductImage(row, row.dataset.imagen);
-
-      if (fileField) {
-        fileField.addEventListener('change', function () {
-          var file = fileField.files && fileField.files[0];
-          if (file) uploadProductImage(row, file);
-        });
-      }
-      if (clearField) {
-        clearField.addEventListener('click', function () {
-          if (fileField) fileField.value = '';
-          setProductImage(row, '');
-          hideError(row.querySelector('[data-product-error]'));
-        });
-      }
-
-      productsBox.appendChild(fragment);
-      refreshProductNumbers();
-      return row;
-    }
-
-    function setProductImage(row, path) {
-      if (!row) return;
-      row.dataset.imagen = path || '';
-      var preview = row.querySelector('[data-product-preview]');
-      var placeholder = row.querySelector('[data-product-placeholder]');
-      var clearField = row.querySelector('[data-product-clear]');
-      if (row._previewUrl) {
-        URL.revokeObjectURL(row._previewUrl);
-        row._previewUrl = '';
-      }
-      if (preview) {
-        if (path) {
-          preview.src = path;
-          preview.hidden = false;
-        } else {
-          preview.hidden = true;
-          preview.removeAttribute('src');
-        }
-      }
-      if (placeholder) placeholder.hidden = Boolean(path);
-      if (clearField) clearField.hidden = !path;
-    }
-
-    function productRowError(row, message) {
-      var error = row && row.querySelector('[data-product-error]');
-      if (!error) return;
-      error.textContent = message;
-      error.hidden = !message;
-    }
-
-    function updateSubmitState() {
-      if (!submit) return;
-      if (pendingUploads > 0) {
-        submit.disabled = true;
-      } else if (!submit.classList.contains('is-loading')) {
-        submit.disabled = false;
-      }
-    }
-
-    function uploadProductImage(row, file) {
-      if (!row || !file) return;
-      var drop = row.querySelector('[data-product-drop]');
-      var uploading = row.querySelector('[data-product-uploading]');
-      var fileField = row.querySelector('[data-product-file]');
-      var allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-
-      productRowError(row, '');
-      if (file.type && allowed.indexOf(file.type) === -1) {
-        productRowError(row, 'Usa JPG, PNG, WebP o AVIF.');
-        if (fileField) fileField.value = '';
-        return;
-      }
-      if (file.size > 6 * 1024 * 1024) {
-        productRowError(row, 'La foto debe pesar menos de 6 MB.');
-        if (fileField) fileField.value = '';
-        return;
-      }
-
-      if (row._previewUrl) URL.revokeObjectURL(row._previewUrl);
-      row._previewUrl = URL.createObjectURL(file);
-      var preview = row.querySelector('[data-product-preview]');
-      var placeholder = row.querySelector('[data-product-placeholder]');
-      if (preview) {
-        preview.src = row._previewUrl;
-        preview.hidden = false;
-      }
-      if (placeholder) placeholder.hidden = true;
-      if (uploading) uploading.hidden = false;
-      if (drop) drop.classList.add('is-uploading');
-
-      pendingUploads++;
-      updateSubmitState();
-
-      var payload = new FormData();
-      payload.append('imagen', file);
-
-      fetch('catalogo.php?action=upload', {
-        method: 'POST',
-        body: payload,
-        credentials: 'same-origin',
-        headers: {
-          'X-CSRF-Token': csrf,
-          'Accept': 'application/json'
-        }
-      })
-        .then(function (response) {
-          return response.text().then(function (text) {
-            var data;
-            try {
-              data = JSON.parse(text);
-            } catch (error) {
-              throw new Error('No se pudo subir la foto. Intenta de nuevo.');
-            }
-            if (!response.ok || !data.ok) {
-              throw new Error(data.error || 'No se pudo subir la foto.');
-            }
-            return data;
-          });
-        })
-        .then(function (data) {
-          if (row.isConnected) setProductImage(row, data.imagen);
-        })
-        .catch(function (error) {
-          if (!row.isConnected) return;
-          productRowError(row, error.message);
-          setProductImage(row, row.dataset.imagen || '');
-          if (fileField) fileField.value = '';
-        })
-        .finally(function () {
-          pendingUploads = Math.max(0, pendingUploads - 1);
-          updateSubmitState();
-          if (uploading) uploading.hidden = true;
-          if (drop) drop.classList.remove('is-uploading');
-        });
-    }
-
-    function clearProducts() {
-      if (!productsBox) return;
-      $$('.cat-product-row', productsBox).forEach(function (row) {
-        if (row._previewUrl) {
-          URL.revokeObjectURL(row._previewUrl);
-          row._previewUrl = '';
-        }
-      });
-      productsBox.innerHTML = '';
-    }
-
-    function collectProducts() {
-      if (!productsBox) return [];
-      return $$('.cat-product-row', productsBox).map(function (row) {
-        var product = {
-          id: row.dataset.productId || '',
-          imagen: row.dataset.imagen || ''
-        };
-        ['titulo', 'precio', 'descripcion'].forEach(function (name) {
-          var input = row.querySelector('[data-product="' + name + '"]');
-          product[name] = input ? input.value.trim() : '';
-        });
-        return product;
-      });
-    }
-
-    function validateProducts() {
-      if (!productsBox) return true;
-      var rows = $$('.cat-product-row', productsBox);
-      if (!rows.length) {
-        showFieldError(productsError, null, 'Agrega al menos un producto a la categoría.');
-        return false;
-      }
-
-      var valid = true;
-      rows.forEach(function (row) {
-        var title = row.querySelector('[data-product="titulo"]');
-        var description = row.querySelector('[data-product="descripcion"]');
-        if (!title || title.value.trim().length < 2) {
-          if (title) title.classList.add('is-invalid');
-          valid = false;
-        }
-        if (!description || description.value.trim().length < 5) {
-          if (description) description.classList.add('is-invalid');
-          valid = false;
-        }
-      });
-
-      if (!valid) {
-        showFieldError(productsError, null, 'Cada producto necesita título (mínimo 2 caracteres) y descripción (mínimo 5).');
-      }
-      return valid;
-    }
-
-    function resetPreview() {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = '';
-      }
-      if (preview) {
-        preview.hidden = true;
-        preview.removeAttribute('src');
-      }
-      if (dropEmpty) dropEmpty.hidden = false;
-      if (imgClear) imgClear.hidden = true;
-    }
-
-    function showExistingImage() {
-      if (!preview) return;
-      if (existingImage) {
-        preview.src = existingImage;
-        preview.hidden = false;
-        if (dropEmpty) dropEmpty.hidden = true;
-      } else {
-        resetPreview();
-      }
-    }
-
-    function resetEditor() {
-      if (form) form.reset();
-      editingId = '';
-      existingImage = '';
-      resetPreview();
-      hideAllErrors();
-      clearProducts();
-      addProductRow();
-      if (idInput) idInput.value = '';
-      if (productsInput) productsInput.value = '[]';
-      updateCounter();
-    }
-
-    function openEditor(id) {
-      if (!editor) return;
-      resetEditor();
-      if (id) {
-        var card = findCard(id);
-        if (!card) return;
-        editingId = id;
-        existingImage = card.dataset.imagen || '';
-        if (idInput) idInput.value = id;
-        if (titleInput) titleInput.value = card.dataset.titulo || '';
-        if (descInput) descInput.value = card.dataset.descripcion || '';
-        showExistingImage();
-        clearProducts();
-        var products = getProducts(card);
-        if (products.length) {
-          products.forEach(function (product) { addProductRow(product); });
-        } else {
-          addProductRow();
-        }
-        if (editorTitle) editorTitle.textContent = 'Editar categoría';
-        if (submitLabel) submitLabel.textContent = 'Guardar cambios';
-      } else {
-        if (editorTitle) editorTitle.textContent = 'Nueva categoría';
-        if (submitLabel) submitLabel.textContent = 'Crear categoría';
-      }
-      updateCounter();
-      openDialog(editor);
-      if (titleInput) {
-        window.setTimeout(function () { titleInput.focus(); }, 80);
-      }
-    }
-
-    function handleFile() {
-      if (!fileInput) return;
-      var file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-
-      var allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
-      if (file.type && allowed.indexOf(file.type) === -1) {
-        showFieldError(imgError, null, 'Formato no permitido. Usa JPG, PNG, WebP o AVIF.');
-        fileInput.value = '';
-        return;
-      }
-      if (file.size > 6 * 1024 * 1024) {
-        showFieldError(imgError, null, 'La imagen debe pesar menos de 6 MB.');
-        fileInput.value = '';
-        return;
-      }
-
-      hideError(imgError);
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      previewUrl = URL.createObjectURL(file);
-      if (preview) {
-        preview.src = previewUrl;
-        preview.hidden = false;
-      }
-      if (dropEmpty) dropEmpty.hidden = true;
-      if (imgClear) imgClear.hidden = false;
-    }
-
-    function clearNewImage() {
-      if (fileInput) fileInput.value = '';
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = '';
-      }
-      hideError(imgError);
-      if (imgClear) imgClear.hidden = true;
-      if (existingImage) {
-        showExistingImage();
-      } else {
-        if (preview) {
-          preview.hidden = true;
-          preview.removeAttribute('src');
-        }
-        if (dropEmpty) dropEmpty.hidden = false;
-      }
-    }
-
-    function validate() {
-      var valid = true;
-      hideAllErrors();
-
-      var title = titleInput ? titleInput.value.trim() : '';
-      var description = descInput ? descInput.value.trim() : '';
-      var hasFile = Boolean(fileInput && fileInput.files && fileInput.files[0]);
-
-      if (title.length < 2) {
-        showFieldError(titleError, titleInput, 'Escribe un título de al menos 2 caracteres.');
-        valid = false;
-      }
-      if (description.length < 10) {
-        showFieldError(descError, descInput, 'Escribe una descripción de al menos 10 caracteres.');
-        valid = false;
-      }
-      if (!hasFile && !existingImage) {
-        showFieldError(imgError, null, 'Selecciona una imagen para la categoría.');
-        valid = false;
-      }
-      if (!validateProducts()) valid = false;
-      return valid;
-    }
-
-    function focusFirstError() {
-      var candidates = [titleInput, descInput];
-      if (productsBox) candidates = candidates.concat($$('.is-invalid', productsBox));
-      var first = candidates.find(function (input) {
-        return input && input.classList.contains('is-invalid');
-      });
-      if (first) first.focus();
-      else if (productsError && !productsError.hidden && productsBox) {
-        productsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (drop) {
-        drop.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-
-    function setBusy(button, busy, label) {
-      if (!button) return;
-      button.disabled = busy;
-      button.classList.toggle('is-loading', busy);
-      if (label) label.textContent = busy ? 'Guardando…' : button.dataset.label || '';
-    }
-
-    if (titleInput) {
-      titleInput.addEventListener('input', function () { hideError(titleError, titleInput); });
-    }
-    if (descInput) {
-      descInput.addEventListener('input', function () {
-        hideError(descError, descInput);
-        updateCounter();
-      });
-    }
-    if (fileInput) {
-      fileInput.addEventListener('change', handleFile);
-    }
-    if (imgClear) {
-      imgClear.addEventListener('click', clearNewImage);
-    }
-
-    if (addProductBtn) {
-      addProductBtn.addEventListener('click', function () {
-        var row = addProductRow();
-        if (!row) return;
-        var input = $('[data-product="titulo"]', row);
-        if (input) {
-          input.focus();
-          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    }
-
-    if (productsBox) {
-      productsBox.addEventListener('click', function (event) {
-        var remove = event.target.closest('[data-product-remove]');
-        if (!remove) return;
-        var row = remove.closest('.cat-product-row');
-        if (row) row.remove();
-        refreshProductNumbers();
-        hideError(productsError);
-      });
-      productsBox.addEventListener('input', function (event) {
-        if (event.target.matches('[data-product]')) {
-          event.target.classList.remove('is-invalid');
-          hideError(productsError);
-        }
-      });
-    }
-
-    if (drop) {
-      ['dragenter', 'dragover'].forEach(function (type) {
-        drop.addEventListener(type, function (event) {
-          event.preventDefault();
-          drop.classList.add('is-over');
-        });
-      });
-      ['dragleave', 'dragend'].forEach(function (type) {
-        drop.addEventListener(type, function () { drop.classList.remove('is-over'); });
-      });
-      drop.addEventListener('drop', function (event) {
-        event.preventDefault();
-        drop.classList.remove('is-over');
-        var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-        if (!file || !fileInput) return;
-        try {
-          var transfer = new DataTransfer();
-          transfer.items.add(file);
-          fileInput.files = transfer.files;
-        } catch (error) {}
-        handleFile();
-      });
-    }
-
-    if (editor) {
-      $$('[data-cat-editor-close]', editor).forEach(function (element) {
-        element.addEventListener('click', function () { closeDialog(editor); });
-      });
-      editor.addEventListener('click', function (event) {
-        if (event.target === editor) closeDialog(editor);
-      });
-      editor.addEventListener('close', function () {
-        if (previewUrl) {
-          URL.revokeObjectURL(previewUrl);
-          previewUrl = '';
-        }
-      });
-    }
-
-    if (form) {
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (pendingUploads > 0) {
-          if (formError) {
-            formError.textContent = 'Espera a que terminen de subir las fotos de los productos.';
-            formError.hidden = false;
-          }
-          return;
-        }
-        if (!validate()) {
-          focusFirstError();
-          return;
+        if (product.imagen) {
+          var photo = document.createElement('img');
+          photo.className = 'cat-print-thumb';
+          photo.src = product.imagen;
+          photo.alt = '';
+          photo.loading = 'lazy';
+          photo.decoding = 'async';
+          article.appendChild(photo);
         }
 
-        var originalLabel = submitLabel ? submitLabel.textContent : '';
-        setBusy(submit, true, submitLabel);
-        hideError(formError);
-
-        if (productsInput) productsInput.value = JSON.stringify(collectProducts());
-        var data = new FormData(form);
-
-        fetch('catalogo.php?action=save', {
-          method: 'POST',
-          body: data,
-          credentials: 'same-origin',
-          headers: {
-            'X-CSRF-Token': csrf,
-            'Accept': 'application/json'
-          }
-        })
-          .then(function (response) {
-            return response.text().then(function (text) {
-              var payload;
-              try {
-                payload = JSON.parse(text);
-              } catch (error) {
-                throw new Error('El servidor respondió de forma inesperada. Intenta de nuevo.');
-              }
-              if (!response.ok || !payload.ok) {
-                var failure = new Error(payload.error || 'No se pudo guardar la categoría.');
-                failure.campo = payload.campo || '';
-                throw failure;
-              }
-              return payload;
-            });
-          })
-          .then(function (payload) {
-            closeDialog(editor);
-            if (payload.creada && search) {
-              search.value = '';
-            }
-            upsertCard(payload.categoria);
-            showToast(payload.mensaje || 'Categoría guardada.');
-          })
-          .catch(function (error) {
-            if (formError) {
-              formError.textContent = error.message;
-              formError.hidden = false;
-            }
-            if (error.campo === 'titulo' && titleInput) titleInput.focus();
-            if (error.campo === 'descripcion' && descInput) descInput.focus();
-            if (error.campo === 'productos') {
-              showFieldError(productsError, null, error.message);
-              if (productsBox) productsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            if (error.campo === 'imagen' && drop) drop.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          })
-          .finally(function () {
-            setBusy(submit, false, submitLabel);
-            if (submitLabel) submitLabel.textContent = originalLabel;
-          });
+        var main = document.createElement('div');
+        main.className = 'cat-print-product-main';
+        var productHead = document.createElement('div');
+        productHead.className = 'cat-print-product-head';
+        var name = document.createElement('h3');
+        name.textContent = product.titulo;
+        var price = document.createElement('b');
+        price.textContent = product.precio || 'A cotizar';
+        productHead.appendChild(name);
+        productHead.appendChild(price);
+        var copy = document.createElement('p');
+        copy.textContent = product.descripcion;
+        main.appendChild(productHead);
+        main.appendChild(copy);
+        article.appendChild(main);
+        section.appendChild(article);
       });
+
+      printRoot.appendChild(section);
+    });
+  }
+
+  function openInitialDetail() {
+    if (!initialDetail || !detail) return;
+    var card = findCard(initialDetail);
+    if (!card) return;
+    fillDetail(card);
+    openDialog(detail);
+    if (detailCloseBtn) {
+      window.setTimeout(function () { detailCloseBtn.focus(); }, 80);
     }
+  }
 
-    /* Eliminar */
-    function openDelete(id) {
-      var card = findCard(id);
-      if (!card || !deleteDialog) return;
-      deletingId = id;
-      if (deleteName) deleteName.textContent = card.dataset.titulo || '';
-      if (deleteError) deleteError.hidden = true;
-      openDialog(deleteDialog);
-    }
-
-    if (deleteDialog) {
-      $$('[data-cat-delete-cancel]', deleteDialog).forEach(function (element) {
-        element.addEventListener('click', function () { closeDialog(deleteDialog); });
-      });
-      deleteDialog.addEventListener('click', function (event) {
-        if (event.target === deleteDialog) closeDialog(deleteDialog);
-      });
-      deleteDialog.addEventListener('close', function () {
-        deletingId = '';
-        if (deleteError) deleteError.hidden = true;
-      });
-    }
-
-    if (deleteConfirm) {
-      deleteConfirm.addEventListener('click', function () {
-        if (!deletingId) return;
-        var original = deleteConfirm.textContent;
-        deleteConfirm.disabled = true;
-        deleteConfirm.textContent = 'Eliminando…';
-        if (deleteError) deleteError.hidden = true;
-
-        var data = new FormData();
-        data.append('id', deletingId);
-
-        fetch('catalogo.php?action=delete', {
-          method: 'POST',
-          body: data,
-          credentials: 'same-origin',
-          headers: {
-            'X-CSRF-Token': csrf,
-            'Accept': 'application/json'
-          }
-        })
-          .then(function (response) {
-            return response.text().then(function (text) {
-              var payload;
-              try {
-                payload = JSON.parse(text);
-              } catch (error) {
-                throw new Error('El servidor respondió de forma inesperada. Intenta de nuevo.');
-              }
-              if (!response.ok || !payload.ok) {
-                throw new Error(payload.error || 'No se pudo eliminar la categoría.');
-              }
-              return payload;
-            });
-          })
-          .then(function (payload) {
-            var card = findCard(deletingId);
-            if (card) card.remove();
-            closeDialog(deleteDialog);
-            applyFilter();
-            showToast(payload.mensaje || 'Categoría eliminada.');
-          })
-          .catch(function (error) {
-            if (deleteError) {
-              deleteError.textContent = error.message;
-              deleteError.hidden = false;
-            }
-          })
-          .finally(function () {
-            deleteConfirm.disabled = false;
-            deleteConfirm.textContent = original;
-          });
-      });
-    }
-
+  function renderCatalog(categories, updatedAt) {
     if (grid) {
-      grid.addEventListener('click', function (event) {
-        var edit = event.target.closest('[data-cat-edit]');
-        if (edit) {
-          event.preventDefault();
-          openEditor(edit.dataset.catEdit);
-          return;
-        }
-        var remove = event.target.closest('[data-cat-delete]');
-        if (remove) {
-          event.preventDefault();
-          openDelete(remove.dataset.catDelete);
-        }
+      grid.innerHTML = '';
+      categories.forEach(function (category) {
+        grid.appendChild(buildCard(category));
       });
     }
+    renderPrint(categories, updatedAt);
+    watchImages();
+    applyFilter();
+    openInitialDetail();
+  }
 
-    var newButton = $('#catNew');
-    if (newButton) newButton.addEventListener('click', function () { openEditor(); });
-
-    var emptyNew = $('#catEmptyNew');
-    if (emptyNew) emptyNew.addEventListener('click', function () { openEditor(); });
+  function loadCatalog() {
+    fetch('data/catalogo.json', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('No se pudo cargar el catálogo.');
+        return response.json();
+      })
+      .then(function (data) {
+        var rawCategories = Array.isArray(data) ? data : (data && Array.isArray(data.categorias) ? data.categorias : []);
+        var categories = [];
+        var seen = {};
+        rawCategories.forEach(function (rawCategory) {
+          var category = normalizeCategory(rawCategory);
+          if (!category || seen[category.id]) return;
+          seen[category.id] = true;
+          categories.push(category);
+        });
+        renderCatalog(categories, data && data.actualizado ? data.actualizado : '');
+      })
+      .catch(function () {
+        watchImages();
+        applyFilter();
+        openInitialDetail();
+      });
   }
 
   /* --------------------------------- Inicio -------------------------------- */
@@ -1195,4 +587,5 @@
 
   watchImages();
   applyFilter();
+  loadCatalog();
 })();

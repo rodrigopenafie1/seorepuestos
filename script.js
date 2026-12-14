@@ -560,6 +560,95 @@
     window.setTimeout(completeIntro, reduced ? 800 : 4200);
   }
 
+  /* Catálogo: portada leída desde data/catalogo.json */
+  function renderCatalogPreview(categories) {
+    var box = $('#catalogPreview');
+    if (!box) return;
+    var total = categories.length;
+    box.style.setProperty('--cols', String(Math.max(3, Math.min(5, total))));
+    box.innerHTML = '';
+
+    if (total === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'catalog-preview-empty';
+      empty.appendChild(document.createTextNode('Estamos preparando el catálogo. '));
+      var help = document.createElement('a');
+      help.href = 'https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes';
+      help.target = '_blank';
+      help.rel = 'noopener';
+      help.textContent = 'Consúltanos por WhatsApp';
+      empty.appendChild(help);
+      empty.appendChild(document.createTextNode('.'));
+      box.appendChild(empty);
+    } else {
+      categories.slice(0, 5).forEach(function (category, index) {
+        var count = category.productos.length;
+        var link = document.createElement('a');
+        link.className = 'catalog-type catalog-type-link';
+        link.href = 'catalogo.html?cat=' + encodeURIComponent(category.id);
+
+        var media = document.createElement('span');
+        media.className = 'catalog-type-media';
+        var img = document.createElement('img');
+        img.src = category.imagen;
+        img.alt = '';
+        img.loading = index === 0 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        media.appendChild(img);
+
+        var label = document.createElement('span');
+        label.className = 'catalog-type-label';
+        label.textContent = category.titulo;
+
+        var tag = document.createElement('span');
+        tag.className = 'catalog-type-tag';
+        tag.textContent = count + ' ' + (count === 1 ? 'producto' : 'productos');
+
+        link.appendChild(media);
+        link.appendChild(label);
+        link.appendChild(tag);
+        box.appendChild(link);
+      });
+    }
+
+    var cta = $('#catalogCta');
+    if (cta && total > 0) {
+      cta.innerHTML = (total > 5 ? 'Ver las ' + total + ' categorías' : 'Ver catálogo completo') +
+        ' <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>';
+    }
+  }
+
+  function initCatalogPreview() {
+    if (!$('#catalogPreview') || typeof fetch !== 'function') return;
+    fetch('data/catalogo.json', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('No se pudo cargar el catálogo.');
+        return response.json();
+      })
+      .then(function (data) {
+        var rawCategories = Array.isArray(data) ? data : (data && Array.isArray(data.categorias) ? data.categorias : []);
+        var categories = [];
+        var seen = {};
+        rawCategories.forEach(function (item) {
+          if (!item || typeof item !== 'object') return;
+          var id = String(item.id || '').trim();
+          var titulo = String(item.titulo || '').trim();
+          var imagen = String(item.imagen || '').trim().replace(/\\/g, '/').replace(/\/+/g, '/');
+          if (!/^c-[a-f0-9]{12}$/.test(id) || !titulo || seen[id] ||
+              imagen.indexOf('..') !== -1 ||
+              !/^img\/[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:jpe?g|png|webp|avif)$/i.test(imagen)) return;
+          seen[id] = true;
+          var products = Array.isArray(item.productos) ? item.productos.filter(function (product) {
+            return product && typeof product === 'object' &&
+              String(product.titulo || '').trim() && String(product.descripcion || '').trim();
+          }) : [];
+          categories.push({ id: id, titulo: titulo, imagen: imagen, productos: products });
+        });
+        renderCatalogPreview(categories);
+      })
+      .catch(function () {});
+  }
+
   /* Inicio */
   var start = names.indexOf(location.hash.slice(1));
   setScene(start > -1 ? start : 0);
@@ -567,4 +656,5 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePinBalloons);
   void document.body.offsetWidth;
   initIntro();
+  initCatalogPreview();
 })();

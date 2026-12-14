@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catálogo de productos · SEO Repuestos SpA</title>
+  <meta name="description" content="Catálogo de neumáticos, lubricantes, frenos y filtros para camiones, buses y flotas en Atacama y Coquimbo. Stock inmediato y cotización directa por WhatsApp.">
+  <meta name="theme-color" content="#0f0f12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="catalogo.html">
+  <meta property="og:title" content="Catálogo · SEO Repuestos SpA">
+  <meta property="og:description" content="Neumáticos, lubricantes, frenos y filtros con stock inmediato en la III y IV Región.">
+  <meta property="og:image" content="https://www.seorepuestos.cl/img/logo_seo_header.webp">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body class="cat-page">
+  <a class="skip-link" href="#catalogo">Ir al catálogo</a>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5 6.9 0 12.6-5.6 12.6-12.5S22.9 3 16 3zm6.5 17.5c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.2-.4-2-.8-3.5-1.5-5.8-5-6-5.3-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.2 2.6 1.6 3 1.8.4.2.6.2.8-.1.2-.3.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.3.7.4.1.2.1.8-.2 1.6z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m13 7 4 4" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+      <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="cat-shell">
+    <header class="cat-header">
+      <div class="cat-wrap cat-header-in">
+        <a class="cat-brand" href="index.html" aria-label="SEO Repuestos SPA, volver al inicio">
+          <img src="img/logo_seo_header.webp" alt="SEO Repuestos SPA" width="480" height="165">
+        </a>
+        <div class="cat-header-actions">
+          <a class="cat-back" href="index.html">
+            <svg aria-hidden="true"><use href="#arrow-left"/></svg><span>Inicio</span>
+          </a>
+          <a class="btn y sm cat-header-wa" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="catalogo">
+      <section class="cat-page-head">
+        <div class="cat-wrap cat-page-head-in">
+          <div class="cat-page-head-copy">
+            <p class="cat-kicker"><span class="live-dot"></span> Catálogo SEO Repuestos</p>
+            <h1 class="cat-title">Catálogo</h1>
+            <p class="cat-head-meta">
+              <span><b id="catStatsCats">4</b> <span id="catStatsCatsLabel">categorías</span></span>
+              <i aria-hidden="true"></i>
+              <span><b id="catStatsProds">32</b> <span id="catStatsProdsLabel">productos</span></span>
+            </p>
+          </div>
+          <div class="cat-head-actions">
+            <button type="button" class="btn line cat-pdf" id="catPdf">
+              <svg aria-hidden="true"><use href="#download"/></svg><span>Exportar PDF</span>
+            </button>
+            <a class="btn y cat-head-wa" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="cat-toolbar-wrap">
+        <div class="cat-wrap cat-toolbar">
+          <label class="cat-search" for="catSearch">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <span class="sr-only">Buscar categoría o producto</span>
+            <input type="search" id="catSearch" placeholder="Buscar categoría o producto…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="cat-search-clear" id="catSearchClear" aria-label="Limpiar búsqueda" hidden>
+              <svg aria-hidden="true"><use href="#close"/></svg>
+            </button>
+          </label>
+          <p class="cat-count" id="catCount" aria-live="polite">4 categorías</p>
+        </div>
+      </div>
+
+      <section class="cat-wrap cat-grid-wrap" aria-labelledby="catGridTitle">
+        <h2 class="sr-only" id="catGridTitle">Categorías del catálogo</h2>
+
+        <div class="cat-grid" id="catGrid">
+                                  <article class="cat-card" data-id="c-7935afa69652" data-titulo="Neumáticos" data-descripcion="Neumáticos para camiones, buses, autos, camionetas, maquinaria agrícola y grúas horquilla. Medidas y marcas con stock inmediato para que tu flota siga rodando." data-imagen="img/fotos_seo/26.jpeg" data-productos="[{&quot;id&quot;:&quot;p-a590960efba5&quot;,&quot;titulo&quot;:&quot;295/80R22.5 SUPERMEALLIR SM994&quot;,&quot;descripcion&quot;:&quot;Direccional rodado libre. 18 telas, gran rendimiento, mediana y largas distancias. Entrega inmediata.&quot;,&quot;precio&quot;:&quot;$175.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/sm994.webp&quot;},{&quot;id&quot;:&quot;p-c1c68eecc994&quot;,&quot;titulo&quot;:&quot;11R22.5 SUPERMEALLIR SM997&quot;,&quot;descripcion&quot;:&quot;Direccional mixto. 18 telas, desgaste uniforme, excelente rendimiento y buen kilometraje. Entrega inmediata.&quot;,&quot;precio&quot;:&quot;$154.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/sm997.webp&quot;},{&quot;id&quot;:&quot;p-d8bd128eb0e9&quot;,&quot;titulo&quot;:&quot;295/80R22.5 SUPERMEALLIR SM998&quot;,&quot;descripcion&quot;:&quot;Tracción mixto. 18 telas, buen desempeño dentro y fuera de carretera, excelente rendimiento y buen kilometraje.&quot;,&quot;precio&quot;:&quot;$196.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/sm998.webp&quot;},{&quot;id&quot;:&quot;p-df0c4ffd106e&quot;,&quot;titulo&quot;:&quot;295/80R22.5 SUPERMEALLIR SUPER92&quot;,&quot;descripcion&quot;:&quot;Tracción faena. 18 telas, excelente rendimiento dentro y fuera de carretera y buen kilometraje.&quot;,&quot;precio&quot;:&quot;$199.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/super92.webp&quot;},{&quot;id&quot;:&quot;p-7d4cb16e2a8f&quot;,&quot;titulo&quot;:&quot;11R22.5 HAIDA HD776&quot;,&quot;descripcion&quot;:&quot;Tracción faena. 18 telas, buen agarre y tracción, excelente rendimiento y buen kilometraje.&quot;,&quot;precio&quot;:&quot;$209.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/hd776.webp&quot;},{&quot;id&quot;:&quot;p-8c389b1bca13&quot;,&quot;titulo&quot;:&quot;12R22.5 COPARTNER CP776&quot;,&quot;descripcion&quot;:&quot;Tracción faena. 18 telas, excelente agarre y tracción, buen kilometraje. Entrega inmediata.&quot;,&quot;precio&quot;:&quot;$239.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/cp776-12r22.webp&quot;},{&quot;id&quot;:&quot;p-4034b190ef75&quot;,&quot;titulo&quot;:&quot;295/80R22.5 MAXWIND MAX99&quot;,&quot;descripcion&quot;:&quot;Dirección carretera. 18 telas, eje direccional con excelente rendimiento y gran desempeño.&quot;,&quot;precio&quot;:&quot;$210.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/max99.webp&quot;},{&quot;id&quot;:&quot;p-ad45055a0885&quot;,&quot;titulo&quot;:&quot;295/80R22.5 18PR AEOLUS ASR69&quot;,&quot;descripcion&quot;:&quot;Dirección carretera. Baja generación de calor, antiderrape, baja resistencia al rodamiento y emisión de sonidos. Resistente, duradero y seguro.&quot;,&quot;precio&quot;:&quot;$269.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/asr69.webp&quot;},{&quot;id&quot;:&quot;p-54b5438da3d2&quot;,&quot;titulo&quot;:&quot;295/80R22.5 MAXWIND MAX96&quot;,&quot;descripcion&quot;:&quot;Tracción carretera. 18 telas, gran rendimiento kilométrico, larga vida útil y 10 pulgadas de ancho.&quot;,&quot;precio&quot;:&quot;$205.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/max96.webp&quot;},{&quot;id&quot;:&quot;p-48e0c46a4c47&quot;,&quot;titulo&quot;:&quot;295/80R22.5 MAXWIND WM887&quot;,&quot;descripcion&quot;:&quot;Tracción carretera. 18 telas, excelente agarre y tracción, gran desempeño.&quot;,&quot;precio&quot;:&quot;$186.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/wm887.webp&quot;},{&quot;id&quot;:&quot;p-bea565899d06&quot;,&quot;titulo&quot;:&quot;1200R24 COPARTNER CP776&quot;,&quot;descripcion&quot;:&quot;Tracción faena. 22 telas, excelente agarre y tracción. Índice de carga 4500/4000 kg.&quot;,&quot;precio&quot;:&quot;$325.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/cp776-1200r24.webp&quot;},{&quot;id&quot;:&quot;p-eb34e8da2065&quot;,&quot;titulo&quot;:&quot;215/75R17.5 TRIANGLE TR685&quot;,&quot;descripcion&quot;:&quot;Toda posición. 16 telas, larga vida útil y alto desempeño.&quot;,&quot;precio&quot;:&quot;$109.000 a pagar&quot;,&quot;imagen&quot;:&quot;img/productos/tr685.webp&quot;},{&quot;id&quot;:&quot;p-d772b079f798&quot;,&quot;titulo&quot;:&quot;235/75R17.5 COPARTNER CP985&quot;,&quot;descripcion&quot;:&quot;Toda posición. 18 telas, larga vida útil y alto desempeño.&quot;,&quot;precio&quot;:&quot;$146.000 a pagar&quot;,&quot;imagen&quot;:&quot;img/productos/cp985.webp&quot;},{&quot;id&quot;:&quot;p-a40f49dd9dc8&quot;,&quot;titulo&quot;:&quot;13R22.5 COPARTNER CP183&quot;,&quot;descripcion&quot;:&quot;Gran capacidad de agarre. 20 telas, gran resistencia al desgaste y buena capacidad de carga.&quot;,&quot;precio&quot;:&quot;$249.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/cp183.webp&quot;},{&quot;id&quot;:&quot;p-8f11d5fe8076&quot;,&quot;titulo&quot;:&quot;13R22.5 COPARTNER CP762&quot;,&quot;descripcion&quot;:&quot;Tracción faena. 18 telas, resistente a la abrasión y gran capacidad de carga.&quot;,&quot;precio&quot;:&quot;$241.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/cp762.webp&quot;},{&quot;id&quot;:&quot;p-e8a684357427&quot;,&quot;titulo&quot;:&quot;275/70R22.5 COPARTNER CP928&quot;,&quot;descripcion&quot;:&quot;Lineal. 18 telas, gran kilometraje, gran resistencia al desgaste y surcos con bota piedras.&quot;,&quot;precio&quot;:&quot;$159.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/cp928.webp&quot;},{&quot;id&quot;:&quot;p-1f3b7d8ca5fb&quot;,&quot;titulo&quot;:&quot;12.5/80-18 SUPERGUIDER QH603&quot;,&quot;descripcion&quot;:&quot;R4 industrial. 14 telas, buen rendimiento y resistencia a cortes y abrasión.&quot;,&quot;precio&quot;:&quot;$199.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/qh603.webp&quot;},{&quot;id&quot;:&quot;p-5ff1e4256747&quot;,&quot;titulo&quot;:&quot;12.5/80-18 TOTAL TRUST R4-1&quot;,&quot;descripcion&quot;:&quot;R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.&quot;,&quot;precio&quot;:&quot;$179.900 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/r4-1.webp&quot;},{&quot;id&quot;:&quot;p-40241e50d4db&quot;,&quot;titulo&quot;:&quot;19.5L24 SUPERGUIDER QH601&quot;,&quot;descripcion&quot;:&quot;R4 industrial. 16 telas, buen rendimiento y resistencia a cortes y abrasión.&quot;,&quot;precio&quot;:&quot;$395.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/qh601.webp&quot;},{&quot;id&quot;:&quot;p-941f62620c9f&quot;,&quot;titulo&quot;:&quot;19.5L24 TOTAL TRUST R4-2&quot;,&quot;descripcion&quot;:&quot;R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.&quot;,&quot;precio&quot;:&quot;$359.000 + IVA&quot;,&quot;imagen&quot;:&quot;img/productos/r4-2.webp&quot;}]">
+              <div class="cat-card-media">
+                <img src="img/fotos_seo/26.jpeg" alt="" loading="eager" decoding="async">
+                <span class="cat-card-count">20 productos</span>
+              </div>
+              <div class="cat-card-body">
+                <h3>Neumáticos</h3>
+                <p>Neumáticos para camiones, buses, autos, camionetas, maquinaria agrícola y grúas horquilla. Medidas y marcas con stock inmediato para que tu flota siga rodando.</p>
+                <span class="cat-card-cta">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <a class="cat-card-hit" href="catalogo.html?cat=c-7935afa69652" data-cat-open="c-7935afa69652" aria-label="Ver productos de Neumáticos"></a>
+                          </article>
+                                  <article class="cat-card" data-id="c-82fea33f04ae" data-titulo="Lubricantes" data-descripcion="Aceites de motor, transmisión e hidráulicos, además de grasas y aditivos. Lubricación confiable para camiones y buses que trabajan todos los días." data-imagen="img/fotos_seo/LUB-3.jpg" data-productos="[{&quot;id&quot;:&quot;p-02849342a9a0&quot;,&quot;titulo&quot;:&quot;Lubricante Mobil Delvac&quot;,&quot;descripcion&quot;:&quot;Aceite de motor diésel Mobil Delvac para camiones y buses. Disponible en tambor y caja de 4 litros; consulta la presentación que necesitas.&quot;,&quot;precio&quot;:&quot;A cotizar&quot;,&quot;imagen&quot;:&quot;img/fotos_seo/LUB-1.jpg&quot;},{&quot;id&quot;:&quot;p-0b3485320a1e&quot;,&quot;titulo&quot;:&quot;Lubricante Esso Ultra 10W-40&quot;,&quot;descripcion&quot;:&quot;Aceite de motor diésel Esso Ultra 10W-40 para camiones y buses. Disponible en tambor; consulta stock y presentación.&quot;,&quot;precio&quot;:&quot;A cotizar&quot;,&quot;imagen&quot;:&quot;img/fotos_seo/LUB-3.jpg&quot;}]">
+              <div class="cat-card-media">
+                <img src="img/fotos_seo/LUB-3.jpg" alt="" loading="eager" decoding="async">
+                <span class="cat-card-count">2 productos</span>
+              </div>
+              <div class="cat-card-body">
+                <h3>Lubricantes</h3>
+                <p>Aceites de motor, transmisión e hidráulicos, además de grasas y aditivos. Lubricación confiable para camiones y buses que trabajan todos los días.</p>
+                <span class="cat-card-cta">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <a class="cat-card-hit" href="catalogo.html?cat=c-82fea33f04ae" data-cat-open="c-82fea33f04ae" aria-label="Ver productos de Lubricantes"></a>
+                          </article>
+                                  <article class="cat-card" data-id="c-7ff84cd9fdbc" data-titulo="Frenos y balatas" data-descripcion="Balatas, discos, tambores y kits de freno para vehículos de carga y transporte de pasajeros. Frenado seguro con repuestos de marcas reconocidas." data-imagen="img/fotos_seo/balata_frasle.jpg" data-productos="[{&quot;id&quot;:&quot;p-d3e622d19e3c&quot;,&quot;titulo&quot;:&quot;Balatas delanteras para camión&quot;,&quot;descripcion&quot;:&quot;Juego de balatas para eje delantero de camiones y buses. Compuesto de alto rendimiento y frenado parejo con carga.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-200feadbed43&quot;,&quot;titulo&quot;:&quot;Balatas traseras para camión&quot;,&quot;descripcion&quot;:&quot;Balatas para eje trasero, resistentes al calor y al desgaste en operación continua.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-41baca8bc0e2&quot;,&quot;titulo&quot;:&quot;Disco de freno para bus&quot;,&quot;descripcion&quot;:&quot;Disco ventilado para buses de transporte de pasajeros. Buena disipación térmica y durabilidad.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-fd8a01f44cb0&quot;,&quot;titulo&quot;:&quot;Tambor de freno para camión&quot;,&quot;descripcion&quot;:&quot;Tambor de freno de alta resistencia para ejes de carga. Acabado balanceado para evitar vibraciones.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-466617ca43ca&quot;,&quot;titulo&quot;:&quot;Kit de válvulas y resortes de freno&quot;,&quot;descripcion&quot;:&quot;Kit de reparación para sistema de freno de aire. Incluye válvulas, resortes y sellos para mantenimiento preventivo.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;}]">
+              <div class="cat-card-media">
+                <img src="img/fotos_seo/balata_frasle.jpg" alt="" loading="eager" decoding="async">
+                <span class="cat-card-count">5 productos</span>
+              </div>
+              <div class="cat-card-body">
+                <h3>Frenos y balatas</h3>
+                <p>Balatas, discos, tambores y kits de freno para vehículos de carga y transporte de pasajeros. Frenado seguro con repuestos de marcas reconocidas.</p>
+                <span class="cat-card-cta">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <a class="cat-card-hit" href="catalogo.html?cat=c-7ff84cd9fdbc" data-cat-open="c-7ff84cd9fdbc" aria-label="Ver productos de Frenos y balatas"></a>
+                          </article>
+                                  <article class="cat-card" data-id="c-d9acb7912301" data-titulo="Filtros" data-descripcion="Filtros de aceite, aire, combustible y separadores de agua. Protege el motor y alarga la vida de tu equipo con recambios de calidad." data-imagen="img/fotos_seo/filtro_fleetguard.jpg" data-productos="[{&quot;id&quot;:&quot;p-d575cdc19069&quot;,&quot;titulo&quot;:&quot;Filtro de aceite Fleetguard&quot;,&quot;descripcion&quot;:&quot;Filtro de aceite de alta eficiencia para motores diésel. Retiene partículas finas y protege el motor.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-f8a03634ab69&quot;,&quot;titulo&quot;:&quot;Filtro de aire primario&quot;,&quot;descripcion&quot;:&quot;Filtro de aire para camiones y buses que operan en rutas de polvo. Alto caudal y retención de partículas.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-ecbb9d9cfae4&quot;,&quot;titulo&quot;:&quot;Separador de agua y combustible&quot;,&quot;descripcion&quot;:&quot;Filtro separador para proteger el sistema de inyección diésel. Retiene agua y sedimentos.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-77af884dff65&quot;,&quot;titulo&quot;:&quot;Filtro hidráulico&quot;,&quot;descripcion&quot;:&quot;Filtro para sistemas hidráulicos de maquinaria y camiones. Mantiene la presión y protege los componentes.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;},{&quot;id&quot;:&quot;p-2656e5a6ebf8&quot;,&quot;titulo&quot;:&quot;Filtro de aire secundario&quot;,&quot;descripcion&quot;:&quot;Filtro de seguridad para el sistema de admisión. Refuerza la protección del motor en faena.&quot;,&quot;precio&quot;:&quot;&quot;,&quot;imagen&quot;:&quot;&quot;}]">
+              <div class="cat-card-media">
+                <img src="img/fotos_seo/filtro_fleetguard.jpg" alt="" loading="lazy" decoding="async">
+                <span class="cat-card-count">5 productos</span>
+              </div>
+              <div class="cat-card-body">
+                <h3>Filtros</h3>
+                <p>Filtros de aceite, aire, combustible y separadores de agua. Protege el motor y alarga la vida de tu equipo con recambios de calidad.</p>
+                <span class="cat-card-cta">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </div>
+              <a class="cat-card-hit" href="catalogo.html?cat=c-d9acb7912301" data-cat-open="c-d9acb7912301" aria-label="Ver productos de Filtros"></a>
+                          </article>
+                  </div>
+
+        <div class="cat-state" id="catNoResults" hidden>
+          <span class="cat-state-icon"><svg aria-hidden="true"><use href="#search"/></svg></span>
+          <h2>Sin resultados para «<span id="catQuery"></span>»</h2>
+          <p>Prueba con otra palabra o cuéntanos qué necesitas. Te lo conseguimos.</p>
+          <a class="btn y" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg> Consultar por WhatsApp
+          </a>
+        </div>
+
+        <div class="cat-state" id="catEmpty" hidden>
+          <span class="cat-state-icon"><svg aria-hidden="true"><use href="#grid"/></svg></span>
+          <h2>Estamos preparando el catálogo</h2>
+          <p>Muy pronto verás aquí todas nuestras categorías. Mientras tanto, escríbenos y te cotizamos al instante.</p>
+          <div class="cat-state-actions">
+            <a class="btn y" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#wa"/></svg> Cotizar por WhatsApp
+            </a>
+                      </div>
+        </div>
+      </section>
+
+      <section class="cat-wrap cat-help" aria-labelledby="catHelpTitle">
+        <div class="cat-help-in">
+          <div>
+            <p class="cat-kicker">¿No encuentras lo que buscas?</p>
+            <h2 id="catHelpTitle">Te lo conseguimos.</h2>
+            <p>Cuéntanos la medida, marca o repuesto que necesitas. Sergio te responde directo y coordinamos la entrega en terreno.</p>
+          </div>
+          <a class="btn y big" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg> Hablar con Sergio
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cat-footer">
+      <div class="cat-wrap cat-footer-in">
+        <div class="cat-footer-brand">
+          <a class="cat-brand cat-brand-footer" href="index.html" aria-label="SEO Repuestos SPA, volver al inicio">
+            <img src="img/logo_seo_header.webp" alt="SEO Repuestos SPA" width="480" height="165">
+          </a>
+          <p>Neumáticos, lubricantes, frenos y filtros para flotas de Atacama y Coquimbo.</p>
+        </div>
+        <nav class="cat-footer-nav" aria-label="Enlaces del sitio">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#productos">Productos</a>
+          <a href="index.html#cobertura">Cobertura</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <div class="cat-footer-contact">
+          <a href="tel:+56992550408">+56 9 9255 0408</a>
+          <a href="mailto:solmedo@seorepuestos.cl">solmedo@seorepuestos.cl</a>
+          <span>Andrés Juliá 118, Coquimbo</span>
+        </div>
+      </div>
+      <div class="cat-wrap cat-footer-base">
+        <span>© 2026 SEO Repuestos SpA</span>
+        <span>Desde 2016 · Atacama + Coquimbo</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Documento para imprimir / exportar a PDF -->
+  <section class="cat-print" id="catPrint" aria-hidden="true">
+    <header class="cat-print-head">
+      <img src="img/logo_seo_header.webp" alt="SEO Repuestos SpA" width="480" height="165">
+      <div class="cat-print-head-copy">
+        <p class="cat-print-brand">SEO Repuestos SpA</p>
+        <h1>Catálogo de productos</h1>
+        <p class="cat-print-meta" id="catPrintMeta">4 categorías · 32 productos · Actualizado el 13/12/2026</p>
+      </div>
+      <div class="cat-print-contact">
+        <b>+56 9 9255 0408</b>
+        <span>solmedo@seorepuestos.cl</span>
+        <span>Andrés Juliá 118, Coquimbo</span>
+        <span>www.seorepuestos.cl</span>
+      </div>
+    </header>
+
+          <section class="cat-print-cat">
+        <header class="cat-print-cat-head">
+          <h2>Neumáticos</h2>
+          <span>20 productos</span>
+        </header>
+        <p class="cat-print-cat-desc">Neumáticos para camiones, buses, autos, camionetas, maquinaria agrícola y grúas horquilla. Medidas y marcas con stock inmediato para que tu flota siga rodando.</p>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/sm994.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 SUPERMEALLIR SM994</h3>
+                <b>$175.000 + IVA</b>
+              </div>
+              <p>Direccional rodado libre. 18 telas, gran rendimiento, mediana y largas distancias. Entrega inmediata.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/sm997.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>11R22.5 SUPERMEALLIR SM997</h3>
+                <b>$154.900 + IVA</b>
+              </div>
+              <p>Direccional mixto. 18 telas, desgaste uniforme, excelente rendimiento y buen kilometraje. Entrega inmediata.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/sm998.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 SUPERMEALLIR SM998</h3>
+                <b>$196.000 + IVA</b>
+              </div>
+              <p>Tracción mixto. 18 telas, buen desempeño dentro y fuera de carretera, excelente rendimiento y buen kilometraje.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/super92.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 SUPERMEALLIR SUPER92</h3>
+                <b>$199.000 + IVA</b>
+              </div>
+              <p>Tracción faena. 18 telas, excelente rendimiento dentro y fuera de carretera y buen kilometraje.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/hd776.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>11R22.5 HAIDA HD776</h3>
+                <b>$209.000 + IVA</b>
+              </div>
+              <p>Tracción faena. 18 telas, buen agarre y tracción, excelente rendimiento y buen kilometraje.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp776-12r22.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>12R22.5 COPARTNER CP776</h3>
+                <b>$239.000 + IVA</b>
+              </div>
+              <p>Tracción faena. 18 telas, excelente agarre y tracción, buen kilometraje. Entrega inmediata.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/max99.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 MAXWIND MAX99</h3>
+                <b>$210.000 + IVA</b>
+              </div>
+              <p>Dirección carretera. 18 telas, eje direccional con excelente rendimiento y gran desempeño.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/asr69.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 18PR AEOLUS ASR69</h3>
+                <b>$269.900 + IVA</b>
+              </div>
+              <p>Dirección carretera. Baja generación de calor, antiderrape, baja resistencia al rodamiento y emisión de sonidos. Resistente, duradero y seguro.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/max96.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 MAXWIND MAX96</h3>
+                <b>$205.000 + IVA</b>
+              </div>
+              <p>Tracción carretera. 18 telas, gran rendimiento kilométrico, larga vida útil y 10 pulgadas de ancho.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/wm887.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>295/80R22.5 MAXWIND WM887</h3>
+                <b>$186.900 + IVA</b>
+              </div>
+              <p>Tracción carretera. 18 telas, excelente agarre y tracción, gran desempeño.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp776-1200r24.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>1200R24 COPARTNER CP776</h3>
+                <b>$325.900 + IVA</b>
+              </div>
+              <p>Tracción faena. 22 telas, excelente agarre y tracción. Índice de carga 4500/4000 kg.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/tr685.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>215/75R17.5 TRIANGLE TR685</h3>
+                <b>$109.000 a pagar</b>
+              </div>
+              <p>Toda posición. 16 telas, larga vida útil y alto desempeño.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp985.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>235/75R17.5 COPARTNER CP985</h3>
+                <b>$146.000 a pagar</b>
+              </div>
+              <p>Toda posición. 18 telas, larga vida útil y alto desempeño.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp183.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>13R22.5 COPARTNER CP183</h3>
+                <b>$249.000 + IVA</b>
+              </div>
+              <p>Gran capacidad de agarre. 20 telas, gran resistencia al desgaste y buena capacidad de carga.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp762.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>13R22.5 COPARTNER CP762</h3>
+                <b>$241.000 + IVA</b>
+              </div>
+              <p>Tracción faena. 18 telas, resistente a la abrasión y gran capacidad de carga.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/cp928.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>275/70R22.5 COPARTNER CP928</h3>
+                <b>$159.900 + IVA</b>
+              </div>
+              <p>Lineal. 18 telas, gran kilometraje, gran resistencia al desgaste y surcos con bota piedras.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/qh603.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>12.5/80-18 SUPERGUIDER QH603</h3>
+                <b>$199.000 + IVA</b>
+              </div>
+              <p>R4 industrial. 14 telas, buen rendimiento y resistencia a cortes y abrasión.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/r4-1.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>12.5/80-18 TOTAL TRUST R4-1</h3>
+                <b>$179.900 + IVA</b>
+              </div>
+              <p>R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/qh601.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>19.5L24 SUPERGUIDER QH601</h3>
+                <b>$395.000 + IVA</b>
+              </div>
+              <p>R4 industrial. 16 telas, buen rendimiento y resistencia a cortes y abrasión.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/productos/r4-2.webp" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>19.5L24 TOTAL TRUST R4-2</h3>
+                <b>$359.000 + IVA</b>
+              </div>
+              <p>R4 industrial. 12 telas, buen rendimiento y resistencia a cortes y abrasión.</p>
+            </div>
+          </article>
+              </section>
+          <section class="cat-print-cat">
+        <header class="cat-print-cat-head">
+          <h2>Lubricantes</h2>
+          <span>2 productos</span>
+        </header>
+        <p class="cat-print-cat-desc">Aceites de motor, transmisión e hidráulicos, además de grasas y aditivos. Lubricación confiable para camiones y buses que trabajan todos los días.</p>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/fotos_seo/LUB-1.jpg" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Lubricante Mobil Delvac</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Aceite de motor diésel Mobil Delvac para camiones y buses. Disponible en tambor y caja de 4 litros; consulta la presentación que necesitas.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                          <img class="cat-print-thumb" src="img/fotos_seo/LUB-3.jpg" alt="" loading="lazy" decoding="async">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Lubricante Esso Ultra 10W-40</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Aceite de motor diésel Esso Ultra 10W-40 para camiones y buses. Disponible en tambor; consulta stock y presentación.</p>
+            </div>
+          </article>
+              </section>
+          <section class="cat-print-cat">
+        <header class="cat-print-cat-head">
+          <h2>Frenos y balatas</h2>
+          <span>5 productos</span>
+        </header>
+        <p class="cat-print-cat-desc">Balatas, discos, tambores y kits de freno para vehículos de carga y transporte de pasajeros. Frenado seguro con repuestos de marcas reconocidas.</p>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Balatas delanteras para camión</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Juego de balatas para eje delantero de camiones y buses. Compuesto de alto rendimiento y frenado parejo con carga.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Balatas traseras para camión</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Balatas para eje trasero, resistentes al calor y al desgaste en operación continua.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Disco de freno para bus</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Disco ventilado para buses de transporte de pasajeros. Buena disipación térmica y durabilidad.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Tambor de freno para camión</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Tambor de freno de alta resistencia para ejes de carga. Acabado balanceado para evitar vibraciones.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Kit de válvulas y resortes de freno</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Kit de reparación para sistema de freno de aire. Incluye válvulas, resortes y sellos para mantenimiento preventivo.</p>
+            </div>
+          </article>
+              </section>
+          <section class="cat-print-cat">
+        <header class="cat-print-cat-head">
+          <h2>Filtros</h2>
+          <span>5 productos</span>
+        </header>
+        <p class="cat-print-cat-desc">Filtros de aceite, aire, combustible y separadores de agua. Protege el motor y alarga la vida de tu equipo con recambios de calidad.</p>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Filtro de aceite Fleetguard</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Filtro de aceite de alta eficiencia para motores diésel. Retiene partículas finas y protege el motor.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Filtro de aire primario</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Filtro de aire para camiones y buses que operan en rutas de polvo. Alto caudal y retención de partículas.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Separador de agua y combustible</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Filtro separador para proteger el sistema de inyección diésel. Retiene agua y sedimentos.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Filtro hidráulico</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Filtro para sistemas hidráulicos de maquinaria y camiones. Mantiene la presión y protege los componentes.</p>
+            </div>
+          </article>
+                  <article class="cat-print-product">
+                        <div class="cat-print-product-main">
+              <div class="cat-print-product-head">
+                <h3>Filtro de aire secundario</h3>
+                <b>A cotizar</b>
+              </div>
+              <p>Filtro de seguridad para el sistema de admisión. Refuerza la protección del motor en faena.</p>
+            </div>
+          </article>
+              </section>
+      </section>
+
+  <a class="cat-fab" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+    <svg aria-hidden="true"><use href="#wa"/></svg><span>Cotizar</span>
+  </a>
+
+  <!-- Detalle de categoría -->
+  <dialog class="cat-dialog cat-detail" id="catDetail" aria-labelledby="catDetailTitle">
+    <div class="cat-dialog-card cat-detail-card">
+      <a class="cat-dialog-close" href="catalogo.html" data-cat-close aria-label="Cerrar detalle">
+        <svg aria-hidden="true"><use href="#close"/></svg>
+      </a>
+      <div class="cat-detail-body">
+        <div class="cat-detail-head">
+          <img class="cat-detail-icon" id="catDetailIcon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="72" height="72">
+          <div class="cat-detail-head-copy">
+            <p class="cat-kicker"><span class="live-dot"></span> Categoría</p>
+            <h2 id="catDetailTitle"></h2>
+          </div>
+        </div>
+        <p class="cat-detail-desc" id="catDetailDesc"></p>
+        <div class="cat-detail-meta">
+          <span id="catDetailCount">0 productos</span>
+          <span>Stock inmediato · Entrega en terreno</span>
+        </div>
+        <div class="cat-detail-products" id="catDetailProducts">
+                                <p class="cat-detail-empty">Los productos de esta categoría se están actualizando. Escríbenos y te cotizamos.</p>
+                  </div>
+        <div class="cat-detail-actions">
+          <a class="btn y" id="catDetailWa" href="https://wa.me/56992550408?text=Hola%20SEO%20Repuestos%20SPA%2C%20quisiera%20cotizar%20con%20ustedes." target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#wa"/></svg> Cotizar la categoría
+          </a>
+          <button type="button" class="btn line" id="catDetailPdf">
+            <svg aria-hidden="true"><use href="#download"/></svg> Descargar PDF
+          </button>
+        </div>
+        <p class="cat-detail-note">Precios referenciales. Confirma stock y disponibilidad con Sergio.</p>
+      </div>
+    </div>
+  </dialog>
+  
+  
+  <div class="toast" id="catToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="catalogo.js" defer></script>
+</body>
+</html>
