@@ -620,6 +620,7 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   background: var(--y);
   box-shadow: 2px 2px 0 #111;
 }
+.products-lead-wrap { display: contents; }
 .products-lead {
   max-width: 100%;
   margin: clamp(6px, 1.2vh, 14px) auto 0;
@@ -781,7 +782,6 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   gap: 10px;
   padding: 4px 0 8px;
 }
-.brands-marquee-mobile { display: none; }
 .products-brands .marquee-track {
   gap: 12px;
   padding-right: 12px;
@@ -1111,6 +1111,7 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
+.brands-marquee-mobile { display: none; }
 .marquee-row { display: flex; width: 100%; overflow: hidden; }
 .marquee-track {
   display: flex;
@@ -1942,6 +1943,149 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
 /* En tablets el catálogo se mantiene en 3 columnas para que las fotos respiren */
 @media (min-width: 600px) and (max-width: 899px) {
   .catalog-types { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
+}
+
+/* Ajuste móvil integral: todo cabe en pantalla salvo Contacto, que conserva scroll */
+@media (max-width: 899px) {
+  .scene {
+    padding-top: calc(var(--pt) + var(--header-h) + 4px);
+    padding-bottom: calc(var(--pb) + var(--dock-h) + 6px);
+  }
+  .scene.scene-hero {
+    padding-top: calc(var(--pt) + clamp(8px, 1.6dvh, 16px));
+    padding-bottom: calc(var(--pb) + var(--dock-h) + 6px);
+  }
+  body[data-s="4"] .scene.scene-contact {
+    padding-top: calc(var(--pt) + 10px);
+    padding-bottom: calc(var(--pb) + var(--dock-h) + 6px);
+  }
+  .scene:not(.scene-contact) .scene-inner {
+    justify-content: flex-start;
+    overflow-y: hidden;
+    overscroll-behavior: none;
+    padding-bottom: 0;
+  }
+  .scene.scene-hero .scene-inner { justify-content: flex-start; }
+  .scene.scene-contact .scene-inner {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 16px;
+  }
+
+  /* Portada */
+  .hero-cover { gap: clamp(6px, 1.3dvh, 12px); }
+  .hero-logo { width: min(56vw, 230px); }
+  .hero-plus { font-size: clamp(2rem, 10.4vw, 3.6rem); }
+  .hero-years { font-size: clamp(.95rem, 6.6vw, 2.2rem); }
+  .hero-sub { max-width: 46ch; font-size: clamp(.86rem, 3.8vw, 1rem); line-height: 1.42; }
+  .hero-meta { gap: 7px; }
+  .hero-contact.big { min-height: 50px; padding: 12px 24px; font-size: .95rem; }
+  .hero-pill { padding: 8px 14px; font-size: .68rem; }
+  .hero-pill b { font-size: .88rem; }
+  .hero-photo { height: clamp(72px, 12.5dvh, 116px); border-radius: 14px; }
+
+  /* Productos */
+  .products-inner { gap: clamp(8px, 2dvh, 18px); padding-top: 0; }
+  .products-title { font-size: clamp(1.4rem, 6vw, 1.95rem); line-height: .98; }
+  .products-title::after { width: 56px; height: 4px; margin-top: 6px; }
+  .product-types { padding: 1px 2px 2px; gap: 6px; }
+  .product-type { min-height: 46px; padding: 6px 11px 6px 7px; gap: 7px; border-radius: 12px; box-shadow: 2px 2px 0 var(--y); }
+  .pt-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .pt-icon svg { width: 17px; height: 17px; }
+  .pt-label strong { font-size: .7rem; }
+  .pt-arrow { width: 13px; height: 13px; }
+  .products-lead-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .products-lead { width: 100%; margin: 0; font-size: clamp(.92rem, 3.9vw, 1.04rem); line-height: 1.42; }
+  .products-brands {
+    flex: 0 0 auto;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: clamp(40px, 8dvh, 68px);
+    padding: 0;
+  }
+  .products-brands .brands-marquee { padding: 0; }
+  .products-brands .marquee-track { gap: 10px; padding-right: 10px; }
+  .products-brands .brand-pill {
+    width: clamp(120px, 33vw, 152px);
+    height: clamp(52px, 7.4dvh, 64px);
+    padding: 8px 14px;
+    border-radius: 14px;
+  }
+  .brands-marquee-mobile .marquee-track { animation-duration: 34s; }
+
+  /* Cobertura */
+  .coverage-layout {
+    justify-content: flex-start !important;
+    gap: clamp(7px, 1.5dvh, 12px) !important;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .coverage-copy { gap: clamp(4px, 1dvh, 8px); }
+  .coverage-copy .eyebrow { margin-bottom: 0; font-size: .64rem; }
+  .coverage-title { font-size: clamp(1.4rem, 6.3vw, 2rem); line-height: .98; }
+  .coverage-title::after { width: 56px; height: 4px; margin-top: 6px; }
+  .coverage-route { font-size: clamp(.92rem, 4vw, 1.05rem); font-weight: 700; line-height: 1.1; }
+  .coverage-copy .sub { max-width: none; margin-top: 0; font-size: clamp(.84rem, 3.5vw, .94rem); line-height: 1.4; opacity: .88; }
+  .region-badges { gap: 6px; margin-top: 0; }
+  .region-badges span { gap: 5px; padding: 4px 10px 4px 4px; font-size: .68rem; box-shadow: 2px 2px 0 #111; }
+  .region-badges b { width: 20px; height: 20px; border-radius: 6px; font-size: .58rem; }
+  .map-card {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 8px 9px;
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 #111;
+  }
+  .map-topline { margin-bottom: 4px; }
+  .map-topline > span:first-child { font-size: .6rem; letter-spacing: .05em; }
+  .map-viewport { border-radius: 13px; }
+  .map-bottom { gap: 6px; padding-top: 5px; padding-right: 48px; }
+  .map-hint { font-size: .55rem; letter-spacing: .02em; }
+  .map-credit { font-size: .5rem; }
+
+  /* Catálogo */
+  .tires-inner { padding-top: 0 !important; }
+  .tires-head { gap: 5px; margin-bottom: 8px; }
+  .tires-head .eyebrow { margin-bottom: 0; font-size: .66rem; }
+  .tires-title { font-size: clamp(1.45rem, 6.3vw, 2rem); line-height: .98; }
+  .tires-title::after { width: 56px; height: 4px; margin-top: 6px; }
+  .tires-head .sub { margin-top: 3px; font-size: .84rem; line-height: 1.35; opacity: .78; }
+  .tire-types-foot { margin-top: 8px; gap: 5px 12px; font-size: .68rem; }
+  .tire-types-foot a { font-size: .7rem; }
+  .catalog-footer-cta { margin-top: 8px; gap: 6px 16px; }
+  .catalog-footer-cta .btn { min-height: 44px; padding: 10px 18px; font-size: .86rem; }
+  .catalog-preview-link { font-size: .7rem; }
+
+  /* Contacto: se mantiene desplazable */
+  .contact-wrap { gap: 14px; }
+}
+
+@media (max-width: 599px) {
+  .catalog-types {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: min(46dvh, 360px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 9px;
+    max-width: 460px;
+    margin: 4px auto 0;
+    align-content: stretch;
+  }
+  .catalog-type { aspect-ratio: auto; min-height: 0; border-radius: 16px; box-shadow: 4px 4px 0 var(--y); }
+  .catalog-type-label { padding: 7px 9px 0; font-size: clamp(.68rem, 3vw, .78rem); line-height: 1.08; }
+  .catalog-type-tag { padding: 3px 9px 7px; font-size: .52rem; }
+}
+
+@media (max-width: 899px) and (orientation: landscape) {
+  .scene:not(.scene-contact) .scene-inner { overflow-y: auto; }
 }
 
 /* Hover solo en punteros finos */
