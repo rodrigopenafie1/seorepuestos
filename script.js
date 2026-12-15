@@ -13,6 +13,10 @@
   var bubble = $('#bub');
   var bubbleText = $('#bubbleText');
   var pageProgress = $('#pageProgress');
+  var scrollHint = $('#scrollHint');
+  var scrollHintTimer = null;
+  var scrollHintHideTimer = null;
+  var contactHintShown = false;
   var themeMeta = $('meta[name="theme-color"]');
   var current = -1;
   var busy = false;
@@ -183,10 +187,41 @@
     }, 1900);
   }
 
+  function showContactScrollHint() {
+    if (!scrollHint || contactHintShown || reduced) return;
+    if (window.innerWidth >= 900) return;
+    if (document.body.classList.contains('is-loading')) {
+      scrollHintTimer = window.setTimeout(showContactScrollHint, 1900);
+      return;
+    }
+    var contactScene = scenes[4];
+    var inner = contactScene && contactScene.querySelector('.scene-inner');
+    if (!inner || inner.scrollHeight <= inner.clientHeight + 6) return;
+    window.clearTimeout(scrollHintTimer);
+    window.clearTimeout(scrollHintHideTimer);
+    scrollHintTimer = window.setTimeout(function () {
+      if (current !== 4) return;
+      contactHintShown = true;
+      scrollHint.classList.remove('is-visible');
+      void scrollHint.offsetWidth;
+      scrollHint.classList.add('is-visible');
+      scrollHintHideTimer = window.setTimeout(function () {
+        scrollHint.classList.remove('is-visible');
+      }, 2800);
+    }, 500);
+  }
+
   function setScene(index, cardIndex) {
     current = index;
     document.body.dataset.s = index;
     updateTheme(index);
+
+    if (index === 4) showContactScrollHint();
+    else {
+      window.clearTimeout(scrollHintTimer);
+      window.clearTimeout(scrollHintHideTimer);
+      if (scrollHint) scrollHint.classList.remove('is-visible');
+    }
 
     scenes.forEach(function (scene, sceneIndex) {
       var active = sceneIndex === index;
@@ -808,6 +843,13 @@
         renderCatalogPreview(categories);
       })
       .catch(function () {});
+  }
+
+  /* Cache: contenido siempre fresco; mascota y video se conservan en Cache Storage */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+    });
   }
 
   /* Inicio */
