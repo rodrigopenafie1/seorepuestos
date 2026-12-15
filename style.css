@@ -781,6 +781,7 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   gap: 10px;
   padding: 4px 0 8px;
 }
+.brands-marquee-mobile { display: none; }
 .products-brands .marquee-track {
   gap: 12px;
   padding-right: 12px;
@@ -1638,6 +1639,9 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
 
 /* Mobile-only adjustments */
 @media (max-width: 899px) {
+  .brands-marquee-desktop { display: none; }
+  .brands-marquee-mobile { display: flex; }
+  .brands-marquee-mobile .marquee-track { animation-duration: 38s; }
   body:not([data-s="0"]) { --fox-w: 54px; --fox-r: 8px; --fox-b: calc(var(--dock-h) + 10px + var(--pb)); }
   .products-title { font-size: clamp(1.5rem, 6.4vw, 2.1rem); }
   .products-lead { font-size: clamp(1rem, 4vw, 1.25rem); line-height: 1.45; }
