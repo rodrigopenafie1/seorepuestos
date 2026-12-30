@@ -6,4 +6,7 @@ services:
       - "8082:80"
     volumes:
       - .:/var/www/html
+    command: >
+      sh -c "chmod 777 /var/www/html/data /var/www/html/img/catalogo &&
+      exec apache2-foreground"
     restart: unless-stopped

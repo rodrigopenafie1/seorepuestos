@@ -756,7 +756,7 @@
         var img = document.createElement('img');
         img.src = category.imagen;
         img.alt = '';
-        img.loading = index === 0 ? 'eager' : 'lazy';
+        img.loading = 'eager';
         img.decoding = 'async';
         media.appendChild(img);
 

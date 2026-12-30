@@ -1,5 +1,5 @@
 {
-    "actualizado": "2026-12-30T15:57:51+00:00",
+    "actualizado": "2026-12-30T19:47:25+00:00",
     "categorias": [
         {
             "id": "c-7935afa69652",
@@ -153,21 +153,21 @@
         {
             "id": "c-5be32f59751b",
             "titulo": "Cámaras",
-            "descripcion": "Cámaras de aire para neumáticos de camiones, buses, autos, camionetas y maquinaria agrícola. Consulta medidas y disponibilidad con stock inmediato.",
-            "imagen": "img/fotos_seo/26.jpeg",
+            "descripcion": "Cámaras de freno de aire para camiones, buses y vehículos de carga. Actuadores y recámaras con stock inmediato para mantener tu flota frenando de forma segura.",
+            "imagen": "img/fotos_seo/camaras.webp",
             "creado": "2026-12-30T15:57:51+00:00",
             "productos": [
                 {
                     "id": "p-950feed2001d",
-                    "titulo": "Cámaras para camión y bus",
-                    "descripcion": "Cámaras de aire para neumáticos de camiones, buses y vehículos de carga. Consulta medidas y stock disponible.",
+                    "titulo": "Cámaras de freno para camión y bus",
+                    "descripcion": "Cámaras de freno de aire para camiones y buses. Consulta tipo, medidas y stock disponible.",
                     "precio": "",
                     "imagen": ""
                 },
                 {
                     "id": "p-9b6e6bfa2c4b",
-                    "titulo": "Cámaras para maquinaria agrícola",
-                    "descripcion": "Cámaras y protectores para neumáticos de maquinaria agrícola, industrial y de movimiento de tierra. Consulta medidas disponibles.",
+                    "titulo": "Cámaras de freno para maquinaria",
+                    "descripcion": "Cámaras de freno para maquinaria agrícola, industrial y de movimiento de tierra. Consulta modelos disponibles.",
                     "precio": "",
                     "imagen": ""
                 }

@@ -1253,6 +1253,16 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   object-fit: cover;
   transition: transform .5s var(--ease);
 }
+.catalog-type-media img[src$="camaras.webp"],
+.catalog-type-media img[src$="baterias.webp"],
+.catalog-type-media img[src$="balata_pastilla.webp"] {
+  padding: clamp(6px, 1vw, 11px);
+  background: #fff;
+  object-fit: contain;
+}
+.catalog-type-media:has(img[src$="camaras.webp"])::after,
+.catalog-type-media:has(img[src$="baterias.webp"])::after,
+.catalog-type-media:has(img[src$="balata_pastilla.webp"])::after { display: none; }
 .catalog-type-label {
   display: block;
   padding: 10px 12px 0;
