@@ -1,5 +1,5 @@
 /* ------------------------------
-   SEO REPUESTOS SPA · Sistema Editorial Unificado
+   SEO RESPUESTA SPA · Sistema Editorial Unificado
    Tipografía: Space Grotesk + Plus Jakarta Sans
 --------------------------------- */
 :root {
@@ -424,7 +424,7 @@ body.hero-video-ready .hero-wheel-bg svg { animation-play-state: paused; }
   max-width: 64ch;
   font-size: clamp(1.1rem, 1.65vw, 1.38rem);
   line-height: 1.55;
-  color: rgba(255, 255, 255, .8);
+  color: rgba(255, 255, 255);
 }
 .hero-sub strong { color: var(--y); font-weight: 800; white-space: nowrap; }
 .hero-meta {
@@ -1833,7 +1833,7 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
   .hero-sub { max-width: 64ch; font-size: clamp(1.12rem, 1.55vw, 1.38rem); }
   .hero-contact.big { min-height: 62px; padding-inline: 38px; font-size: 1.12rem; min-width: 270px; }
   .hero-photos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(12px, 1.3vw, 18px);
     padding-right: 0;
   }
