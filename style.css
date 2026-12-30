@@ -980,6 +980,7 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   line-height: 1.15;
 }
 .coverage-cta { display: none; }
+.coverage-benefits { display: none; }
 
 .map-card {
   position: relative;
@@ -1015,6 +1016,8 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
 .real-map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .map-stage { position: absolute; inset: 0; }
 .map { width: 100%; height: 100%; overflow: visible; }
+.coverage-route-line { fill: none; stroke: #111; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 11; opacity: .32; pointer-events: none; }
+.map-hint-pointer { display: none; }
 .map-pin { cursor: pointer; }
 .map-pin .pin-shadow { fill: #000; opacity: .26; filter: url(#pinBlur); }
 .map-pin .pin-shape { transition: transform .2s var(--ease); }
@@ -1206,7 +1209,7 @@ body:not([data-s="0"]) .chip { pointer-events: none; }
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 1060px;
+  max-width: 1180px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
@@ -1738,7 +1741,7 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
   .dock button { font-size: .7rem; }
 
   /* Productos en Tablet */
-  .catalog-types { grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); max-width: 1060px; }
+  .catalog-types { grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); max-width: 1180px; }
   .product-types {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1868,22 +1871,68 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
   /* Cobertura Desktop */
   .coverage-layout {
     display: grid !important;
-    grid-template-columns: minmax(0, .92fr) minmax(390px, 1.08fr);
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
     align-items: center;
-    gap: clamp(24px, 3.6vw, 56px) !important;
+    gap: clamp(22px, 3vw, 46px) !important;
     overflow: hidden;
     padding-bottom: 0;
   }
-  .coverage-copy { gap: 13px; }
+  .coverage-copy {
+    position: relative;
+    align-items: flex-start;
+    text-align: left;
+    gap: clamp(9px, 1.35vh, 13px);
+    padding: clamp(20px, 2.2vw, 32px);
+    border: 1.5px solid rgba(17, 17, 17, .16);
+    border-radius: 28px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .16));
+    box-shadow: 10px 10px 0 rgba(17, 17, 17, .1);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+  }
+  .coverage-copy::after {
+    content: "III · IV";
+    position: absolute;
+    right: 18px;
+    bottom: -10px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(4rem, 6.5vw, 6.5rem);
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: -.05em;
+    color: #111;
+    opacity: .055;
+    pointer-events: none;
+  }
+  .coverage-copy > * { position: relative; z-index: 1; }
   .coverage-title { font-size: min(5.4vh, 3.6vw); }
-  .coverage-lead { font-size: .92rem; line-height: 1.52; }
-  .coverage-regions { gap: 12px; }
-  .region-card { padding: 13px 15px; border-radius: 18px; }
+  .coverage-route { max-width: none; font-size: clamp(1.2rem, 1.9vw, 1.75rem); font-weight: 700; line-height: 1.15; }
+  .coverage-lead { max-width: 52ch; font-size: .9rem; line-height: 1.5; }
+  .region-badges { display: none; }
+  .coverage-regions { gap: 10px; }
+  .region-card { padding: 12px 14px; border-radius: 18px; }
   .region-card-head h3 { font-size: 1rem; }
   .region-cities span { font-size: .72rem; padding: 4px 9px; }
-  .coverage-cta { display: flex; margin-top: 2px; }
+  .coverage-benefits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .coverage-benefits span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1.5px solid rgba(17, 17, 17, .18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .38);
+    font-size: .7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .coverage-benefits i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #111; }
+  .coverage-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .coverage-cta-note { font-size: .72rem; font-weight: 700; color: rgba(17, 17, 17, .68); }
   .coverage-btn { background: #111; color: var(--y) !important; border-color: #111; box-shadow: 4px 4px 0 rgba(255, 255, 255, .85); }
-  .map-card { width: 100%; height: 100%; max-height: 640px; padding: 11px 13px; border-radius: 26px; }
+  .map-card { width: 100%; max-width: 660px; height: clamp(430px, 64vh, 600px); max-height: 600px; padding: 11px 13px; border-radius: 26px; justify-self: center; }
+  .map-hint-touch { display: none; }
+  .map-hint-pointer { display: inline; }
 
   /* Marcas Desktop */
   .brands-inner { padding-bottom: 4px; }
@@ -1968,6 +2017,26 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
   .brands-marquee .brand-pill { height: 74px; padding: 12px 18px; }
   .coverage-copy { gap: 9px; }
   .region-card { padding: 9px 12px; }
+  .coverage-copy { gap: 6px; padding: 14px 16px; border-radius: 22px; }
+  .coverage-copy::after { font-size: 4.6rem; }
+  .coverage-title { font-size: min(4.8vh, 2.9vw); }
+  .coverage-route { font-size: clamp(1.02rem, 1.35vw, 1.18rem); line-height: 1.2; }
+  .coverage-lead { font-size: .78rem; line-height: 1.36; }
+  .coverage-regions { gap: 6px; }
+  .region-card { padding: 7px 9px; border-radius: 13px; }
+  .region-card-head { gap: 6px; margin-bottom: 4px; }
+  .region-roman { width: 22px; height: 22px; font-size: .62rem; border-radius: 6px; }
+  .region-card-head small { font-size: .52rem; }
+  .region-card-head h3 { font-size: .82rem; }
+  .region-cities { gap: 3px; }
+  .region-cities span { font-size: .6rem; padding: 2px 6px; }
+  .coverage-benefits { gap: 5px; }
+  .coverage-benefits span { font-size: .62rem; padding: 4px 7px; gap: 4px; }
+  .coverage-cta { gap: 8px; margin-top: 0; }
+  .coverage-cta-note { display: none; }
+  .coverage-btn { min-height: 42px; padding: 8px 14px; font-size: .82rem; gap: 7px; }
+  .coverage-btn svg { width: 16px; height: 16px; }
+  .map-card { height: clamp(380px, 62vh, 500px); max-height: 500px; }
   .contact-wrap { gap: 12px; }
   .contact-title { font-size: clamp(2.2rem, 7.8vh, 4rem); }
   .contact-cta-panel { padding: 18px 18px; gap: 8px; }
@@ -2089,13 +2158,20 @@ body[data-s="4"] .scene.scene-contact { padding-top: calc(var(--pt) + clamp(10px
     padding-bottom: 0;
     overflow: hidden;
   }
-  .coverage-copy { gap: clamp(4px, 1dvh, 8px); }
+  .coverage-copy {
+    align-items: center;
+    text-align: center;
+    gap: clamp(4px, 1dvh, 8px);
+  }
+  .coverage-title::after { margin-inline: auto; }
+  .coverage-lead, .coverage-regions, .coverage-benefits, .coverage-cta { display: none; }
+  .coverage-route-line { display: none; }
   .coverage-copy .eyebrow { margin-bottom: 0; font-size: .64rem; }
   .coverage-title { font-size: clamp(1.4rem, 6.3vw, 2rem); line-height: .98; }
   .coverage-title::after { width: 56px; height: 4px; margin-top: 6px; }
   .coverage-route { font-size: clamp(.92rem, 4vw, 1.05rem); font-weight: 700; line-height: 1.1; }
   .coverage-copy .sub { max-width: none; margin-top: 0; font-size: clamp(.84rem, 3.5vw, .94rem); line-height: 1.4; opacity: .88; }
-  .region-badges { gap: 6px; margin-top: 0; }
+  .region-badges { justify-content: center; gap: 6px; margin-top: 0; }
   .region-badges span { gap: 5px; padding: 4px 10px 4px 4px; font-size: .68rem; box-shadow: 2px 2px 0 #111; }
   .region-badges b { width: 20px; height: 20px; border-radius: 6px; font-size: .58rem; }
   .map-card {

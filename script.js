@@ -519,7 +519,6 @@
       }
     });
   });
-
   reducedQuery.addEventListener('change', function (event) {
     reduced = event.matches;
     if (reduced) {
@@ -730,7 +729,7 @@
     var box = $('#catalogPreview');
     if (!box) return;
     var total = categories.length;
-    box.style.setProperty('--cols', String(Math.max(3, Math.min(5, total))));
+    box.style.setProperty('--cols', String(Math.max(3, Math.min(6, total))));
     box.innerHTML = '';
 
     if (total === 0) {
@@ -746,7 +745,7 @@
       empty.appendChild(document.createTextNode('.'));
       box.appendChild(empty);
     } else {
-      categories.slice(0, 5).forEach(function (category, index) {
+      categories.slice(0, 6).forEach(function (category, index) {
         var count = category.productos.length;
         var link = document.createElement('a');
         link.className = 'catalog-type catalog-type-link';

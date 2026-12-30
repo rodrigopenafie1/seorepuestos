@@ -1,5 +1,5 @@
 {
-    "actualizado": "2026-12-13T22:46:12+00:00",
+    "actualizado": "2026-12-30T15:57:51+00:00",
     "categorias": [
         {
             "id": "c-7935afa69652",
@@ -151,6 +151,29 @@
             ]
         },
         {
+            "id": "c-5be32f59751b",
+            "titulo": "Cámaras",
+            "descripcion": "Cámaras de aire para neumáticos de camiones, buses, autos, camionetas y maquinaria agrícola. Consulta medidas y disponibilidad con stock inmediato.",
+            "imagen": "img/fotos_seo/26.jpeg",
+            "creado": "2026-12-30T15:57:51+00:00",
+            "productos": [
+                {
+                    "id": "p-950feed2001d",
+                    "titulo": "Cámaras para camión y bus",
+                    "descripcion": "Cámaras de aire para neumáticos de camiones, buses y vehículos de carga. Consulta medidas y stock disponible.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-9b6e6bfa2c4b",
+                    "titulo": "Cámaras para maquinaria agrícola",
+                    "descripcion": "Cámaras y protectores para neumáticos de maquinaria agrícola, industrial y de movimiento de tierra. Consulta medidas disponibles.",
+                    "precio": "",
+                    "imagen": ""
+                }
+            ]
+        },
+        {
             "id": "c-82fea33f04ae",
             "titulo": "Lubricantes",
             "descripcion": "Aceites de motor, transmisión e hidráulicos, además de grasas y aditivos. Lubricación confiable para camiones y buses que trabajan todos los días.",
@@ -174,54 +197,10 @@
             ]
         },
         {
-            "id": "c-7ff84cd9fdbc",
-            "titulo": "Frenos y balatas",
-            "descripcion": "Balatas, discos, tambores y kits de freno para vehículos de carga y transporte de pasajeros. Frenado seguro con repuestos de marcas reconocidas.",
-            "imagen": "img/fotos_seo/balata_frasle.jpg",
-            "creado": "2026-12-13T20:00:00+00:00",
-            "productos": [
-                {
-                    "id": "p-d3e622d19e3c",
-                    "titulo": "Balatas delanteras para camión",
-                    "descripcion": "Juego de balatas para eje delantero de camiones y buses. Compuesto de alto rendimiento y frenado parejo con carga.",
-                    "precio": "",
-                    "imagen": ""
-                },
-                {
-                    "id": "p-200feadbed43",
-                    "titulo": "Balatas traseras para camión",
-                    "descripcion": "Balatas para eje trasero, resistentes al calor y al desgaste en operación continua.",
-                    "precio": "",
-                    "imagen": ""
-                },
-                {
-                    "id": "p-41baca8bc0e2",
-                    "titulo": "Disco de freno para bus",
-                    "descripcion": "Disco ventilado para buses de transporte de pasajeros. Buena disipación térmica y durabilidad.",
-                    "precio": "",
-                    "imagen": ""
-                },
-                {
-                    "id": "p-fd8a01f44cb0",
-                    "titulo": "Tambor de freno para camión",
-                    "descripcion": "Tambor de freno de alta resistencia para ejes de carga. Acabado balanceado para evitar vibraciones.",
-                    "precio": "",
-                    "imagen": ""
-                },
-                {
-                    "id": "p-466617ca43ca",
-                    "titulo": "Kit de válvulas y resortes de freno",
-                    "descripcion": "Kit de reparación para sistema de freno de aire. Incluye válvulas, resortes y sellos para mantenimiento preventivo.",
-                    "precio": "",
-                    "imagen": ""
-                }
-            ]
-        },
-        {
             "id": "c-d9acb7912301",
             "titulo": "Filtros",
             "descripcion": "Filtros de aceite, aire, combustible y separadores de agua. Protege el motor y alarga la vida de tu equipo con recambios de calidad.",
-            "imagen": "img/fotos_seo/filtro_fleetguard.jpg",
+            "imagen": "img/fotos_seo/filtro_tecfil.webp",
             "creado": "2026-12-13T20:00:00+00:00",
             "productos": [
                 {
@@ -256,6 +235,73 @@
                     "id": "p-2656e5a6ebf8",
                     "titulo": "Filtro de aire secundario",
                     "descripcion": "Filtro de seguridad para el sistema de admisión. Refuerza la protección del motor en faena.",
+                    "precio": "",
+                    "imagen": ""
+                }
+            ]
+        },
+        {
+            "id": "c-ec45fd50ce54",
+            "titulo": "Baterías",
+            "descripcion": "Baterías de alto rendimiento para camiones, buses, maquinaria agrícola y equipos de movimiento de tierra. Consulta modelos y stock disponible.",
+            "imagen": "img/fotos_seo/baterias.webp",
+            "creado": "2026-12-30T15:57:51+00:00",
+            "productos": [
+                {
+                    "id": "p-dd9dd24d2e25",
+                    "titulo": "Baterías para camión y bus",
+                    "descripcion": "Baterías de alto rendimiento para camiones y buses. Consulta amperaje, medidas y stock disponible.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-359d59137ac6",
+                    "titulo": "Baterías para maquinaria",
+                    "descripcion": "Baterías para maquinaria agrícola, minería y equipos de movimiento de tierra. Consulta modelos disponibles.",
+                    "precio": "",
+                    "imagen": ""
+                }
+            ]
+        },
+        {
+            "id": "c-7ff84cd9fdbc",
+            "titulo": "Repuestos",
+            "descripcion": "Repuestos, frenos y balatas para camiones, buses y maquinaria pesada: balatas, discos, tambores, kits de freno y componentes de recambio. Consulta stock y disponibilidad.",
+            "imagen": "img/fotos_seo/balata_pastilla.webp",
+            "creado": "2026-12-13T20:00:00+00:00",
+            "productos": [
+                {
+                    "id": "p-d3e622d19e3c",
+                    "titulo": "Balatas delanteras para camión",
+                    "descripcion": "Juego de balatas para eje delantero de camiones y buses. Compuesto de alto rendimiento y frenado parejo con carga.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-200feadbed43",
+                    "titulo": "Balatas traseras para camión",
+                    "descripcion": "Balatas para eje trasero, resistentes al calor y al desgaste en operación continua.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-41baca8bc0e2",
+                    "titulo": "Disco de freno para bus",
+                    "descripcion": "Disco ventilado para buses de transporte de pasajeros. Buena disipación térmica y durabilidad.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-fd8a01f44cb0",
+                    "titulo": "Tambor de freno para camión",
+                    "descripcion": "Tambor de freno de alta resistencia para ejes de carga. Acabado balanceado para evitar vibraciones.",
+                    "precio": "",
+                    "imagen": ""
+                },
+                {
+                    "id": "p-466617ca43ca",
+                    "titulo": "Kit de válvulas y resortes de freno",
+                    "descripcion": "Kit de reparación para sistema de freno de aire. Incluye válvulas, resortes y sellos para mantenimiento preventivo.",
                     "precio": "",
                     "imagen": ""
                 }
